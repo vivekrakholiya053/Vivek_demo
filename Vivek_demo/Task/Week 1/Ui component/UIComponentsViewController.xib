@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="UIComponentsViewController" customModule="Vivek_demo" customModuleProvider="target">
+            <connections>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="FOO-Pm-Sad">
+                    <rect key="frame" x="0.0" y="59" width="393" height="793"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="SVZ-1x-gXM">
+                            <rect key="frame" x="0.0" y="0.0" width="393" height="670"/>
+                            <subviews>
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="ni9-3E-2W2">
+                                    <rect key="frame" x="10" y="10" width="373" height="650"/>
+                                    <subviews>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MVa-u4-tNP">
+                                            <rect key="frame" x="0.0" y="0.0" width="373" height="50"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="50" id="A82-hC-O23"/>
+                                            </constraints>
+                                            <state key="normal" title="Button"/>
+                                            <buttonConfiguration key="configuration" style="plain" title="Button/Label" cornerStyle="medium">
+                                                <backgroundConfiguration key="background">
+                                                    <color key="backgroundColor" systemColor="systemGray5Color"/>
+                                                </backgroundConfiguration>
+                                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
+                                                <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            </buttonConfiguration>
+                                            <connections>
+                                                <action selector="btnLbl:" destination="-1" eventType="touchUpInside" id="8zV-CJ-FLW"/>
+                                            </connections>
+                                        </button>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="skZ-Tt-flI">
+                                            <rect key="frame" x="0.0" y="60" width="373" height="50"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="50" id="ClZ-tK-JPu"/>
+                                            </constraints>
+                                            <state key="normal" title="Button"/>
+                                            <buttonConfiguration key="configuration" style="plain" title="Segment" cornerStyle="medium">
+                                                <backgroundConfiguration key="background">
+                                                    <color key="backgroundColor" systemColor="systemGray5Color"/>
+                                                </backgroundConfiguration>
+                                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
+                                                <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            </buttonConfiguration>
+                                            <connections>
+                                                <action selector="btnSegment:" destination="-1" eventType="touchUpInside" id="iL3-rU-J7s"/>
+                                            </connections>
+                                        </button>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="IBj-gl-BKU">
+                                            <rect key="frame" x="0.0" y="120" width="373" height="50"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="50" id="5VB-vm-Tp8"/>
+                                            </constraints>
+                                            <state key="normal" title="Button"/>
+                                            <buttonConfiguration key="configuration" style="plain" title="Text Field" cornerStyle="medium">
+                                                <backgroundConfiguration key="background">
+                                                    <color key="backgroundColor" systemColor="systemGray5Color"/>
+                                                </backgroundConfiguration>
+                                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
+                                                <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            </buttonConfiguration>
+                                            <connections>
+                                                <action selector="btnTextField:" destination="-1" eventType="touchUpInside" id="1yx-01-MaS"/>
+                                            </connections>
+                                        </button>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MRr-xf-C6M">
+                                            <rect key="frame" x="0.0" y="180" width="373" height="50"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="50" id="uSk-mC-TBv"/>
+                                            </constraints>
+                                            <state key="normal" title="Button"/>
+                                            <buttonConfiguration key="configuration" style="plain" title="Switch" cornerStyle="medium">
+                                                <backgroundConfiguration key="background">
+                                                    <color key="backgroundColor" systemColor="systemGray5Color"/>
+                                                </backgroundConfiguration>
+                                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
+                                                <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            </buttonConfiguration>
+                                            <connections>
+                                                <action selector="btnSwitch:" destination="-1" eventType="touchUpInside" id="GiW-PD-sc5"/>
+                                            </connections>
+                                        </button>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="flB-GP-BN3">
+                                            <rect key="frame" x="0.0" y="240" width="373" height="50"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="50" id="xrc-br-LyH"/>
+                                            </constraints>
+                                            <state key="normal" title="Button"/>
+                                            <buttonConfiguration key="configuration" style="plain" title="ImageView" cornerStyle="medium">
+                                                <backgroundConfiguration key="background">
+                                                    <color key="backgroundColor" systemColor="systemGray5Color"/>
+                                                </backgroundConfiguration>
+                                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
+                                                <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            </buttonConfiguration>
+                                            <connections>
+                                                <action selector="btnImage:" destination="-1" eventType="touchUpInside" id="xkP-dh-ckS"/>
+                                            </connections>
+                                        </button>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ri0-j0-P6C">
+                                            <rect key="frame" x="0.0" y="300" width="373" height="50"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="50" id="B7p-cp-Nrv"/>
+                                            </constraints>
+                                            <state key="normal" title="Button"/>
+                                            <buttonConfiguration key="configuration" style="plain" title="Table View" cornerStyle="medium">
+                                                <backgroundConfiguration key="background">
+                                                    <color key="backgroundColor" systemColor="systemGray5Color"/>
+                                                </backgroundConfiguration>
+                                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
+                                                <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            </buttonConfiguration>
+                                            <connections>
+                                                <action selector="btnTable:" destination="-1" eventType="touchUpInside" id="Tah-jV-drr"/>
+                                            </connections>
+                                        </button>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="r6k-Uq-yvG">
+                                            <rect key="frame" x="0.0" y="360" width="373" height="50"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="50" id="Eam-lz-KW5"/>
+                                            </constraints>
+                                            <state key="normal" title="Button"/>
+                                            <buttonConfiguration key="configuration" style="plain" title="CollectionView" cornerStyle="medium">
+                                                <backgroundConfiguration key="background">
+                                                    <color key="backgroundColor" systemColor="systemGray5Color"/>
+                                                </backgroundConfiguration>
+                                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
+                                                <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            </buttonConfiguration>
+                                            <connections>
+                                                <action selector="btnCollection:" destination="-1" eventType="touchUpInside" id="78W-TP-37a"/>
+                                            </connections>
+                                        </button>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="oY9-8Z-Qgs">
+                                            <rect key="frame" x="0.0" y="420" width="373" height="50"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="50" id="OF1-fG-c1q"/>
+                                            </constraints>
+                                            <state key="normal" title="Button"/>
+                                            <buttonConfiguration key="configuration" style="plain" title="Date Picker" cornerStyle="medium">
+                                                <backgroundConfiguration key="background">
+                                                    <color key="backgroundColor" systemColor="systemGray5Color"/>
+                                                </backgroundConfiguration>
+                                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
+                                                <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            </buttonConfiguration>
+                                            <connections>
+                                                <action selector="btnDatePicker:" destination="-1" eventType="touchUpInside" id="gDw-AZ-2tJ"/>
+                                            </connections>
+                                        </button>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bZX-N9-eII">
+                                            <rect key="frame" x="0.0" y="480" width="373" height="50"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="50" id="djO-nQ-xU6"/>
+                                            </constraints>
+                                            <state key="normal" title="Button"/>
+                                            <buttonConfiguration key="configuration" style="plain" title="Navigation Bar" cornerStyle="medium">
+                                                <backgroundConfiguration key="background">
+                                                    <color key="backgroundColor" systemColor="systemGray5Color"/>
+                                                </backgroundConfiguration>
+                                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
+                                                <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            </buttonConfiguration>
+                                            <connections>
+                                                <action selector="btnNavigation:" destination="-1" eventType="touchUpInside" id="gKz-Gz-Zks"/>
+                                            </connections>
+                                        </button>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8P6-zc-4CT">
+                                            <rect key="frame" x="0.0" y="540" width="373" height="50"/>
+                                            <state key="normal" title="Button"/>
+                                            <buttonConfiguration key="configuration" style="plain" title="Stack" cornerStyle="medium">
+                                                <backgroundConfiguration key="background">
+                                                    <color key="backgroundColor" systemColor="systemGray5Color"/>
+                                                </backgroundConfiguration>
+                                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
+                                                <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            </buttonConfiguration>
+                                            <connections>
+                                                <action selector="btnStackComponent:" destination="-1" eventType="touchUpInside" id="dRK-83-dx3"/>
+                                            </connections>
+                                        </button>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="vON-YC-o49">
+                                            <rect key="frame" x="0.0" y="600" width="373" height="50"/>
+                                            <state key="normal" title="Button"/>
+                                            <buttonConfiguration key="configuration" style="plain" title="Alert" cornerStyle="medium">
+                                                <backgroundConfiguration key="background">
+                                                    <color key="backgroundColor" systemColor="systemGray5Color"/>
+                                                </backgroundConfiguration>
+                                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
+                                                <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            </buttonConfiguration>
+                                            <connections>
+                                                <action selector="btnAlert:" destination="-1" eventType="touchUpInside" id="48w-ck-81o"/>
+                                            </connections>
+                                        </button>
+                                    </subviews>
+                                </stackView>
+                            </subviews>
+                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            <constraints>
+                                <constraint firstItem="ni9-3E-2W2" firstAttribute="top" secondItem="SVZ-1x-gXM" secondAttribute="top" constant="10" id="099-LN-TvY"/>
+                                <constraint firstAttribute="bottom" secondItem="ni9-3E-2W2" secondAttribute="bottom" constant="10" id="jd9-Y6-GR8"/>
+                                <constraint firstItem="ni9-3E-2W2" firstAttribute="leading" secondItem="SVZ-1x-gXM" secondAttribute="leading" constant="10" id="qNS-Zl-8SK"/>
+                                <constraint firstAttribute="trailing" secondItem="ni9-3E-2W2" secondAttribute="trailing" constant="10" id="v3k-Hb-Oml"/>
+                            </constraints>
+                        </view>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="SVZ-1x-gXM" firstAttribute="top" secondItem="FOO-Pm-Sad" secondAttribute="top" id="0J8-s2-Hdb"/>
+                        <constraint firstItem="SVZ-1x-gXM" firstAttribute="leading" secondItem="FOO-Pm-Sad" secondAttribute="leading" id="3oZ-b3-Tc5"/>
+                        <constraint firstAttribute="trailing" secondItem="SVZ-1x-gXM" secondAttribute="trailing" id="6b5-9a-mTf"/>
+                        <constraint firstItem="SVZ-1x-gXM" firstAttribute="width" secondItem="FOO-Pm-Sad" secondAttribute="width" id="803-xu-Wwi"/>
+                        <constraint firstItem="SVZ-1x-gXM" firstAttribute="bottom" secondItem="FOO-Pm-Sad" secondAttribute="bottom" id="lKU-cv-VtN"/>
+                    </constraints>
+                    <viewLayoutGuide key="contentLayoutGuide" id="xuq-f1-hxC"/>
+                    <viewLayoutGuide key="frameLayoutGuide" id="2Mn-Uh-sPC"/>
+                </scrollView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="FOO-Pm-Sad" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="DsX-PV-wrb"/>
+                <constraint firstItem="FOO-Pm-Sad" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="ImA-Mh-AJh"/>
+                <constraint firstAttribute="bottom" secondItem="FOO-Pm-Sad" secondAttribute="bottom" id="fg5-hB-rQm"/>
+                <constraint firstItem="FOO-Pm-Sad" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="r18-Pp-HOM"/>
+            </constraints>
+            <point key="canvasLocation" x="29.770992366412212" y="-11.267605633802818"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemGray5Color">
+            <color red="0.8980392157" green="0.8980392157" blue="0.91764705879999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

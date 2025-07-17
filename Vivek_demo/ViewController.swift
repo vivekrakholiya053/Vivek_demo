@@ -1,0 +1,65 @@
+//
+//  ViewController.swift
+//  Vivek_demo
+//
+//  Created by DREAMWORLD on 01/07/25.
+//
+
+import UIKit
+
+class ViewController: UIViewController {
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        self.title = "Demo App"
+    }
+
+    @IBAction func week1(_ sender: UIButton) {
+        
+        let week1VC = Week1ViewController()
+        self.navigationController?.pushViewController(week1VC, animated: true)
+    }
+    
+    @IBAction func week2(_ sender: UIButton) {
+        let week2VC = Week2ViewController()
+        self.navigationController?.pushViewController(week2VC, animated: true)
+    }
+    
+    @IBAction func week3(_ sender: UIButton) {
+        let week3VC = Week3ViewController()
+        self.navigationController?.pushViewController(week3VC, animated: true)
+    }
+    
+//    override func viewWillAppear(_ animated: Bool) {
+//        super.viewWillAppear(animated)
+//        print("ViewWillAppear")
+//    }
+//    
+//    override func viewDidAppear(_ animated: Bool) {
+//        super.viewDidAppear(animated)
+//        print("viewDidAppear")
+//    }
+//    
+//    override func viewWillLayoutSubviews() {
+//        super.viewWillLayoutSubviews()
+//        print("View will layout subview")
+//    }
+//    
+//    override func viewDidLayoutSubviews() {
+//        super.viewDidLayoutSubviews()
+//        print("View did layout Subview")
+//    }
+//    
+//    override func viewWillDisappear(_ animated: Bool) {
+//        super.viewWillDisappear(animated)
+//        print("view will disppear")
+//    }
+//    
+//    override func viewDidDisappear(_ animated: Bool) {
+//        super.viewDidDisappear(animated)
+//        print("View did disappear")
+//    }
+//    
+//    
+}
+

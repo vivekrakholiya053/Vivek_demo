@@ -1,0 +1,34 @@
+//
+//  Week3ViewController.swift
+//  Vivek_demo
+//
+//  Created by DREAMWORLD on 14/07/25.
+//
+
+import UIKit
+
+class Week3ViewController: UIViewController {
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+    }
+
+
+    @IBAction func btnSqliteDB(_ sender: UIButton) {
+        let storyboard = UIStoryboard(name: "SQliteViewController", bundle: nil)
+        if let sqliteVC = storyboard.instantiateViewController(withIdentifier: "SQliteViewController") as? SQliteViewController
+        {
+            self.navigationController?.pushViewController(sqliteVC, animated: true)
+        }
+    }
+    
+    @IBAction func btnLocalDB(_ sender: UIButton) {
+        let storyboard = UIStoryboard(name: "localDBViewController", bundle: nil)
+        if let localVC = storyboard.instantiateViewController(withIdentifier: "localDBViewController") as? localDBViewController
+        {
+            self.navigationController?.pushViewController(localVC, animated: true)
+        }
+    }
+    
+}

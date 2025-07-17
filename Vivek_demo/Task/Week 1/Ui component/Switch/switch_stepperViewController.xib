@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="switch_stepperViewController" customModule="Vivek_demo" customModuleProvider="target">
+            <connections>
+                <outlet property="lbl" destination="wpV-VR-395" id="OSV-0a-ADO"/>
+                <outlet property="lbl2" destination="Olm-02-qEJ" id="YWe-bw-iyM"/>
+                <outlet property="mySlider" destination="cFB-W6-Sfh" id="ZHj-gi-jPr"/>
+                <outlet property="myStepper" destination="JKR-ZD-IMr" id="Hmf-TN-9V0"/>
+                <outlet property="mySwitch" destination="Iya-Ay-RWj" id="yVW-8J-SO9"/>
+                <outlet property="tabbar" destination="51y-DU-46U" id="bC7-9r-L9b"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Iya-Ay-RWj">
+                    <rect key="frame" x="172" y="109" width="49" height="31"/>
+                    <connections>
+                        <action selector="btnSwitch:" destination="-1" eventType="valueChanged" id="ZSM-hd-3uy"/>
+                    </connections>
+                </switch>
+                <stepper opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" maximumValue="100" translatesAutoresizingMaskIntoConstraints="NO" id="JKR-ZD-IMr">
+                    <rect key="frame" x="150" y="170" width="93" height="32"/>
+                    <connections>
+                        <action selector="btnStepper:" destination="-1" eventType="valueChanged" id="ps4-zy-myJ"/>
+                    </connections>
+                </stepper>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="wpV-VR-395">
+                    <rect key="frame" x="30" y="232" width="333" height="40"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="40" id="KcO-Ms-aKK"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Olm-02-qEJ">
+                    <rect key="frame" x="30" y="361" width="333" height="40"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="40" id="vOV-n7-j5A"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="1" minValue="0.0" maxValue="10" translatesAutoresizingMaskIntoConstraints="NO" id="cFB-W6-Sfh">
+                    <rect key="frame" x="48" y="302" width="297" height="31"/>
+                    <connections>
+                        <action selector="slider:" destination="-1" eventType="valueChanged" id="goU-ED-m58"/>
+                    </connections>
+                </slider>
+                <tabBar contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="51y-DU-46U">
+                    <rect key="frame" x="0.0" y="769" width="393" height="49"/>
+                    <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <items>
+                        <tabBarItem systemItem="favorites" id="tHl-QJ-cQr"/>
+                        <tabBarItem tag="1" systemItem="more" id="1IE-PU-1XA"/>
+                        <tabBarItem tag="2" systemItem="contacts" id="EEm-w0-ZBs"/>
+                        <tabBarItem tag="3" systemItem="history" id="rq3-Hh-LDz"/>
+                    </items>
+                </tabBar>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="Iya-Ay-RWj" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="50" id="91Y-gX-8Ti"/>
+                <constraint firstItem="JKR-ZD-IMr" firstAttribute="top" secondItem="Iya-Ay-RWj" secondAttribute="bottom" constant="30" id="CPZ-00-cRC"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="JKR-ZD-IMr" secondAttribute="trailing" constant="150" id="CsX-tW-eEl"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Iya-Ay-RWj" secondAttribute="trailing" constant="174" id="DP2-vN-MGY"/>
+                <constraint firstItem="Olm-02-qEJ" firstAttribute="trailing" secondItem="wpV-VR-395" secondAttribute="trailing" id="Fc2-Yf-2Ua"/>
+                <constraint firstItem="Olm-02-qEJ" firstAttribute="leading" secondItem="wpV-VR-395" secondAttribute="leading" id="Lih-IB-K1Z"/>
+                <constraint firstItem="Iya-Ay-RWj" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="172" id="MU6-GP-76f"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="wpV-VR-395" secondAttribute="trailing" constant="30" id="UDW-zp-u7H"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="cFB-W6-Sfh" secondAttribute="trailing" constant="50" id="VTE-mT-rv5"/>
+                <constraint firstItem="cFB-W6-Sfh" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="50" id="Vhe-Gi-8nf"/>
+                <constraint firstItem="cFB-W6-Sfh" firstAttribute="top" secondItem="wpV-VR-395" secondAttribute="bottom" constant="30" id="Yr3-3V-v38"/>
+                <constraint firstItem="wpV-VR-395" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="30" id="diC-4y-Tq9"/>
+                <constraint firstItem="JKR-ZD-IMr" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="150" id="en2-ZQ-Fhu"/>
+                <constraint firstItem="Olm-02-qEJ" firstAttribute="top" secondItem="cFB-W6-Sfh" secondAttribute="bottom" constant="29" id="pma-NP-Abw"/>
+                <constraint firstItem="wpV-VR-395" firstAttribute="top" secondItem="JKR-ZD-IMr" secondAttribute="bottom" constant="30" id="x1O-ey-law"/>
+            </constraints>
+            <point key="canvasLocation" x="26.717557251908396" y="-11.267605633802818"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

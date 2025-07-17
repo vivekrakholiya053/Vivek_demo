@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--View Controller-->
+        <scene sceneID="f2V-Fk-4Pi">
+            <objects>
+                <viewController id="vfW-Jf-s8A" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="caB-eo-LJe">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Contact" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="gnE-0z-YTd">
+                                <rect key="frame" x="46.666666666666657" y="406" width="300" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="300" id="FAK-Nt-XWc"/>
+                                    <constraint firstAttribute="height" constant="40" id="lPs-71-kKH"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="30"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="ebN-u1-XwY"/>
+                        <color key="backgroundColor" red="0.25581055879999998" green="0.6557891965" blue="0.93639421460000005" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="gnE-0z-YTd" firstAttribute="centerX" secondItem="caB-eo-LJe" secondAttribute="centerX" id="56h-O8-6IN"/>
+                            <constraint firstItem="gnE-0z-YTd" firstAttribute="centerY" secondItem="caB-eo-LJe" secondAttribute="centerY" id="9iU-XM-DDy"/>
+                        </constraints>
+                    </view>
+                    <tabBarItem key="tabBarItem" badgeValue="10" systemItem="contacts" id="hPg-Nq-8X3"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Rio-aj-Y7p" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-898" y="610"/>
+        </scene>
+        <!--Search-->
+        <scene sceneID="3lu-SF-WYy">
+            <objects>
+                <viewController id="zt2-K3-sAQ" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="2c1-r4-qnI">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Search" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZWN-YZ-CET">
+                                <rect key="frame" x="46.666666666666657" y="406" width="300" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="300" id="EmY-n1-V2V"/>
+                                    <constraint firstAttribute="height" constant="40" id="hzs-nT-Rag"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="30"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="jfP-F3-pFJ"/>
+                        <color key="backgroundColor" red="0.25581055879999998" green="0.6557891965" blue="0.93639421460000005" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="ZWN-YZ-CET" firstAttribute="centerX" secondItem="2c1-r4-qnI" secondAttribute="centerX" id="Rs8-t1-5hO"/>
+                            <constraint firstItem="ZWN-YZ-CET" firstAttribute="centerY" secondItem="2c1-r4-qnI" secondAttribute="centerY" id="oyj-oK-PB3"/>
+                        </constraints>
+                    </view>
+                    <tabBarItem key="tabBarItem" title="Search" id="asw-N3-bQS">
+                        <imageReference key="image" image="magnifyingglass" catalog="system" symbolScale="large"/>
+                        <offsetWrapper key="titlePositionAdjustment" horizontal="0.0" vertical="0.0"/>
+                    </tabBarItem>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="nuw-FC-poc" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="372" y="201"/>
+        </scene>
+        <!--Home-->
+        <scene sceneID="BsV-SJ-e2e">
+            <objects>
+                <viewController id="fjr-db-QfL" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="8wh-zt-g1w">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Home" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7nn-py-IWT">
+                                <rect key="frame" x="46.666666666666657" y="406" width="300" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="QE1-kF-Vxn"/>
+                                    <constraint firstAttribute="width" constant="300" id="Wb1-7t-vu1"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="30"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="fT3-Tz-jSf"/>
+                        <color key="backgroundColor" red="0.25581055879999998" green="0.6557891965" blue="0.93639421460000005" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="7nn-py-IWT" firstAttribute="centerY" secondItem="8wh-zt-g1w" secondAttribute="centerY" id="Rjk-id-68e"/>
+                            <constraint firstItem="7nn-py-IWT" firstAttribute="centerX" secondItem="8wh-zt-g1w" secondAttribute="centerX" id="XfC-Vd-enE"/>
+                        </constraints>
+                    </view>
+                    <tabBarItem key="tabBarItem" title="Home" image="house.fill" catalog="system" id="f9s-6e-GsR"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="K5q-6P-jkn" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="372" y="-481"/>
+        </scene>
+        <!--Message-->
+        <scene sceneID="fYX-D3-xcA">
+            <objects>
+                <viewController id="9aj-2r-aNm" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="knq-df-7KT">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Message" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5cd-Bi-ta8">
+                                <rect key="frame" x="46.666666666666657" y="406" width="300" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="JqD-a1-7iC"/>
+                                    <constraint firstAttribute="width" constant="300" id="ZKN-KP-6GE"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="30"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="rQV-qx-Aij"/>
+                        <color key="backgroundColor" red="0.25581055879999998" green="0.6557891965" blue="0.93639421460000005" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="5cd-Bi-ta8" firstAttribute="centerY" secondItem="knq-df-7KT" secondAttribute="centerY" id="BKT-Hv-P87"/>
+                            <constraint firstItem="5cd-Bi-ta8" firstAttribute="centerX" secondItem="knq-df-7KT" secondAttribute="centerX" id="gbt-C9-TIo"/>
+                        </constraints>
+                    </view>
+                    <tabBarItem key="tabBarItem" title="Message" image="message.fill" catalog="system" id="qDy-Ak-pZe"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="SXZ-Bq-iBQ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1888" y="4"/>
+        </scene>
+        <!--Tab Bar Controller-->
+        <scene sceneID="lrR-dx-KHi">
+            <objects>
+                <tabBarController storyboardIdentifier="customTabbar" id="7y3-s0-8xf" sceneMemberID="viewController">
+                    <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" shadowImage="cameraRotate" id="Ev2-g5-wcJ">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="49"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <color key="backgroundColor" systemColor="viewFlipsideBackgroundColor"/>
+                        <color key="barTintColor" systemColor="systemGreenColor"/>
+                        <color key="selectedImageTintColor" red="0.25581055879999998" green="0.6557891965" blue="0.93639421460000005" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    </tabBar>
+                    <connections>
+                        <segue destination="fjr-db-QfL" kind="relationship" relationship="viewControllers" id="xYg-6P-8y6"/>
+                        <segue destination="zt2-K3-sAQ" kind="relationship" relationship="viewControllers" id="M5l-OQ-wEV"/>
+                        <segue destination="9aj-2r-aNm" kind="relationship" relationship="viewControllers" id="1Fg-x3-93g"/>
+                        <segue destination="vfW-Jf-s8A" kind="relationship" relationship="viewControllers" id="dfx-hh-INH"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="5gH-Yi-x20" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-898" y="-166"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="cameraRotate" width="512" height="512"/>
+        <image name="house.fill" catalog="system" width="128" height="104"/>
+        <image name="magnifyingglass" catalog="system" width="128" height="117"/>
+        <image name="message.fill" catalog="system" width="128" height="114"/>
+        <systemColor name="systemGreenColor">
+            <color red="0.20392156862745098" green="0.7803921568627451" blue="0.34901960784313724" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="viewFlipsideBackgroundColor">
+            <color red="0.12156862745098039" green="0.12941176470588237" blue="0.14117647058823529" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>
