@@ -1,13 +1,13 @@
 //
-//  SwipeRightViewController.swift
+//  ImageOpenViewController.swift
 //  Vivek_demo
 //
-//  Created by DREAMWORLD on 17/07/25.
+//  Created by DREAMWORLD on 18/07/25.
 //
 
 import UIKit
 
-class SwipeRightViewController: UIViewController {
+class ImageOpenViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
