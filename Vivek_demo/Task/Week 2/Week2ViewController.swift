@@ -12,7 +12,13 @@ class Week2ViewController: UIViewController, UIImagePickerControllerDelegate & U
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationController?.setNavigationBarHidden(true, animated: true)
 
+    }
+    
+    
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
     }
     @IBAction func btnTabbar(_ sender: UIButton) {
         

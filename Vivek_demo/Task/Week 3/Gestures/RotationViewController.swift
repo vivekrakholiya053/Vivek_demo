@@ -9,21 +9,23 @@ import UIKit
 
 class RotationViewController: UIViewController {
 
+    @IBOutlet weak var imageVIew: UIImageView!
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationController?.setNavigationBarHidden(true, animated: true)
 
-        // Do any additional setup after loading the view.
+        let rotate = UIRotationGestureRecognizer(target: self, action: #selector(rotateGesture(sender: )))
+        imageVIew.addGestureRecognizer(rotate)
     }
     
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    @objc func rotateGesture(sender:UIRotationGestureRecognizer)
+    {
+        sender.view?.transform = (sender.view?.transform.rotated(by: sender.rotation))!
+        sender.rotation = 0
     }
-    */
 
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
 }

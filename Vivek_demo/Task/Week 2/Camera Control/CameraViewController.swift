@@ -10,6 +10,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
 
     var imgArr: [UIImage] = []
 
+    @IBOutlet weak var btnBack: UIButton!
     @IBOutlet weak var flashimgView: UIImageView!
     @IBOutlet weak var btnReload: UIImageView!
     @IBOutlet weak var btnimageView: UIImageView!
@@ -52,13 +53,19 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationController?.setNavigationBarHidden(true, animated: true)
+
         setupGesture()
         setUpCapyureSession()
         setupDevice()
         setupPreviewLayer()
         startRunningCaptureSession()
     }
-
+    
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
     func setupDevice() {
         let deviceDiscoverySession = AVCaptureDevice.DiscoverySession(deviceTypes: [.builtInWideAngleCamera], mediaType: AVMediaType.video, position: .unspecified)
         let devices = deviceDiscoverySession.devices
@@ -138,6 +145,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
         }
     }
     func startRunningCaptureSession() {
+        view.bringSubviewToFront(btnBack)
         view.bringSubviewToFront(optionView)
         view.bringSubviewToFront(cameraView)
         view.bringSubviewToFront(optionView)
@@ -157,14 +165,13 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
             mergeVideoSegments()
         }
        
-        // Always turn off torch when switching to photo mode
         if let device = currentCamera, device.hasTorch {
             do {
                 try device.lockForConfiguration()
                 device.torchMode = .off
                 device.unlockForConfiguration()
-                flashimgView.image = UIImage(named: "flash-off") // Update UI to reflect torch off
-                flashOn = false // Update flashOn state
+                flashimgView.image = UIImage(named: "flash-off")
+                flashOn = false
             } catch {
                 print("Error turning off torch when switching to photo mode: \(error)")
             }
@@ -200,7 +207,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
     }
 
     @IBAction func btnTapped(_ sender: UIButton) {
-        if btnTap { // Photo capture
+        if btnTap { 
             if let photoOutput = photoOutput {
                 let photoSettings = AVCapturePhotoSettings(format: [AVVideoCodecKey: AVVideoCodecType.jpeg])
                 photoSettings.isHighResolutionPhotoEnabled = true
@@ -272,7 +279,6 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
             print("flash button off")
             flashimgView.image = UIImage(named: "flash-off")
             flashOn = false
-            // If in video mode and recording, turn off the torch
             if !btnTap && isRecording {
                 if let device = currentCamera, device.hasTorch {
                     do {
@@ -289,7 +295,6 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
             print("flash button on")
             flashimgView.image = UIImage(named: "flash")
             flashOn = true
-            // If in video mode and recording, turn on the torch
             if !btnTap && isRecording {
                 if let device = currentCamera, device.hasTorch && device.isTorchAvailable {
                     do {
@@ -324,7 +329,6 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
         } else { // Video mode
             if isRecording {
                 if isPaused {
-                    // Resume recording
                     isPaused = false
                     btnReload.image = UIImage(named: "pause")
                     let formatter = DateFormatter()
@@ -433,7 +437,6 @@ extension CameraViewController: AVCapturePhotoCaptureDelegate {
         btnimageView.image = capturedImage
         imgArr.append(capturedImage)
        
-        // If flash was on for photo capture, turn it off after capturing
         if flashOn {
             if let device = currentCamera, device.hasTorch {
                 do {
@@ -452,45 +455,37 @@ extension CameraViewController: AVCapturePhotoCaptureDelegate {
     func fileOutput(_ output: AVCaptureFileOutput, didFinishRecordingTo outputFileURL: URL, from connections: [AVCaptureConnection], error: (any Error)?) {
         if let error = error {
             print("Error recording video: \(error)")
-            // Handle error, maybe clear segments if the last one failed
             return
         }
 
         print("Video segment recorded to: \(outputFileURL.lastPathComponent)")
 
-        // Always add the finished segment to the array
         videoSegments.append(outputFileURL)
         print("Segment added to array for merging. Total segments: \(videoSegments.count)")
 
-        // If recording was fully stopped (not just paused) AND a pause occurred, then merge.
-        // If recording was fully stopped AND NO pause occurred, save directly.
-        if !isRecording && !isPaused { // This means the user fully stopped recording (not a pause)
+ 
+        if !isRecording && !isPaused {
             if didPauseDuringRecording {
-                // If there were pauses, merge all segments
                 if !videoSegments.isEmpty {
                     mergeVideoSegments()
                 } else {
                     print("Unexpected: Recording stopped with didPauseDuringRecording true but no segments. This should not happen if recording was just stopped.")
                 }
             } else {
-                // No pauses, save the single segment directly
                 print("Continuous recording stopped. Saving single video: \(outputFileURL.path)")
                 self.videoURL = outputFileURL
-                self.recorderdURL = outputFileURL // For gallery preview
-                UISaveVideoAtPathToSavedPhotosAlbum(outputFileURL.path, nil, nil, nil) // Save to Photos
+                self.recorderdURL = outputFileURL
+                UISaveVideoAtPathToSavedPhotosAlbum(outputFileURL.path, nil, nil, nil) 
 
                 if let videoVC = self.storyboard?.instantiateViewController(withIdentifier: "VideoViewController") as? VideoViewController {
                     videoVC.videoURL = outputFileURL
                     self.navigationController?.pushViewController(videoVC, animated: true)
                 }
-                // Clear segments as this was a single, non-merged video
                 self.videoSegments.removeAll()
             }
-            // Reset the flag for the next recording session
             didPauseDuringRecording = false
         }
-        // IMPORTANT: videoSegments.removeAll() should NOT be here.
-        // It must only happen after mergeVideoSegments() successfully completes its export.
+      
     }
 }
 
@@ -545,7 +540,7 @@ extension CameraViewController {
 
             guard !validAssetsToMerge.isEmpty else {
                 print("No valid assets to merge after loading. Cannot merge.")
-                self.videoSegments.forEach { url in // Clean up any potentially partially loaded files
+                self.videoSegments.forEach { url in
                     do {
                         try FileManager.default.removeItem(at: url)
                     } catch {
@@ -560,7 +555,7 @@ extension CameraViewController {
             guard let compositionVideoTrack = composition.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid),
                   let compositionAudioTrack = composition.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) else {
                 print("Failed to create mutable composition tracks.")
-                self.videoSegments.removeAll() // Clear segments as we can't merge
+                self.videoSegments.removeAll()
                 self.didPauseDuringRecording = false
                 return
             }
@@ -591,7 +586,6 @@ extension CameraViewController {
                             maxNaturalSize.height = max(maxNaturalSize.height, finalVideoSize.height)
                         }
 
-                        // Apply the segment's transform. This is crucial for correct orientation.
                         layerInstruction.setTransform(transform, at: currentTime)
 
                         instruction.layerInstructions = [layerInstruction]
@@ -599,8 +593,7 @@ extension CameraViewController {
 
                     } catch {
                         print("Error inserting video track from \(asset.url.lastPathComponent): \(error.localizedDescription)")
-                        // Consider what to do here: skip this segment or fail the whole merge?
-                        // For now, it will likely lead to an incomplete merge.
+
                     }
                 } else {
                     print("No video track found for asset at \(asset.url.lastPathComponent).")
@@ -703,7 +696,7 @@ extension CameraViewController {
                         self.didPauseDuringRecording = false
                     case .cancelled:
                         print("Video merging cancelled.")
-                        self.videoSegments.forEach { url in // Clean up remaining segments on cancel
+                        self.videoSegments.forEach { url in 
                             try? FileManager.default.removeItem(at: url)
                         }
                         self.videoSegments.removeAll()

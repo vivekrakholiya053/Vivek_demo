@@ -24,7 +24,14 @@ class Delegate2ViewController: UIViewController,UITextFieldDelegate {
         super.viewDidLoad()
         txtContactNo.keyboardType = .numberPad
         txtContactNo.delegate = self
+        navigationController?.setNavigationBarHidden(true, animated: true)
     }
+    
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
+    
     @IBAction func btnSave(_ sender: UIButton) {
         checkEmpty()
         delegate?.dataPassing(name: txtName.text ?? "", contactNo: txtContactNo.text ?? "", city: txtCity.text ?? "")
@@ -32,24 +39,27 @@ class Delegate2ViewController: UIViewController,UITextFieldDelegate {
         
     }
     
-    func checkEmpty()
-    {
-        var message = ""
-        if txtName.text?.isEmpty == true   {
-            message = "Name field is empty..!"
+    func checkEmpty() -> Bool {
+        if txtName.text?.isEmpty == true {
+            showAlert(message: "Name field is empty..!")
+            return false
+        } else if txtContactNo.text?.isEmpty == true {
+            showAlert(message: "Contact No field is empty..!")
+            return false
+        } else if txtCity.text?.isEmpty == true {
+            showAlert(message: "City field is empty..!")
+            return false
         }
-        else if txtContactNo.text?.isEmpty == true {
-            message = "Contact No field is empty..!"
-            
-        }
-        else if txtCity.text?.isEmpty == true{
-            message = "City No field is empty..!"
-        }
-        let alert = UIAlertController(title: "Alert", message: message, preferredStyle: .alert)
-            let doneButton = UIAlertAction(title: "Okay", style: .default)
-            alert.addAction(doneButton)
-            self.present(alert,animated: true)
+        return true
     }
+
+    func showAlert(message: String) {
+        let alert = UIAlertController(title: "Alert", message: message, preferredStyle: .alert)
+        let doneButton = UIAlertAction(title: "Okay", style: .default)
+        alert.addAction(doneButton)
+        self.present(alert, animated: true)
+    }
+    
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
         let currenText = textField.text ?? ""
         guard let stringRange = Range(range,in: currenText)

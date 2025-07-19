@@ -11,10 +11,14 @@ class Week1ViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        
+        navigationController?.setNavigationBarHidden(true, animated: true)
+
     }
     
-
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
     @IBAction func btnUIComponents(_ sender: UIButton) {
         
         let uiVC = UIComponentsViewController()

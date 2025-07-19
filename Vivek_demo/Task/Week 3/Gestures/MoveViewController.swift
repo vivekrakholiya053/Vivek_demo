@@ -9,21 +9,27 @@ import UIKit
 
 class MoveViewController: UIViewController {
 
+    @IBOutlet weak var imageView: UIImageView!
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationController?.setNavigationBarHidden(true, animated: true)
 
-        // Do any additional setup after loading the view.
+        let move  = UIPanGestureRecognizer(target: self, action: #selector(moveGesture(sender: )))
+        imageView.addGestureRecognizer(move)
     }
     
 
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    @objc func moveGesture(sender:UIPanGestureRecognizer)
+    {
+        let translation = sender.translation(in: imageView)
+        sender.view?.center = CGPoint(x: ((sender.view?.center.x)!) + translation.x, y: ((sender.view?.center.y)!) + translation.y)
+        
+        sender.setTranslation(CGPoint.zero, in: imageView)
     }
-    */
-
+    
+    
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
 }

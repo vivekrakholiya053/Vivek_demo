@@ -11,10 +11,15 @@ class TabbarViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationController?.setNavigationBarHidden(true, animated: true)
 
     }
 
-
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
+    
     @IBAction func btnCustomTabbar(_ sender: UIButton) {
         let storyboard = UIStoryboard(name: "CustomTabbar", bundle: nil)
         if let tabbarVC = storyboard.instantiateViewController(withIdentifier: "customTabbar") as? UITabBarController

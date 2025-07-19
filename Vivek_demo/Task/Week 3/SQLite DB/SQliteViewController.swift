@@ -17,6 +17,8 @@ class SQliteViewController: UIViewController{
         super.viewDidLoad()
         tableView.delegate = self
         tableView.dataSource = self
+        navigationController?.setNavigationBarHidden(true, animated: true)
+
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -26,6 +28,11 @@ class SQliteViewController: UIViewController{
 //        navigationItem.setHidesBackButton(true, animated: true)
 
     }
+    
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
     @IBAction func btnAdd(_ sender: UIButton) {
 
         let regiVC = self.storyboard?.instantiateViewController(withIdentifier: "RegistrationViewController") as! RegistrationViewController

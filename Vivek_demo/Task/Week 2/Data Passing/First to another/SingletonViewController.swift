@@ -15,12 +15,16 @@ class SingletonViewController: UIViewController {
     @IBOutlet weak var lblName: UILabel!
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationController?.setNavigationBarHidden(true, animated: true)
 
-        lblName.text = Singleton.sharedInstance.name
-        lblContactNo.text = Singleton.sharedInstance.contactNo
-        lblCity.text = Singleton.sharedInstance.city
+        lblName.text = "Name = \(Singleton.sharedInstance.name)"
+        lblContactNo.text = "Contact No = \(Singleton.sharedInstance.contactNo)"
+        lblCity.text = "City = \(Singleton.sharedInstance.city)"
     }
     
 
-
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
 }

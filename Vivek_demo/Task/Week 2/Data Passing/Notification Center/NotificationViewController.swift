@@ -9,22 +9,30 @@ import UIKit
 
 class NotificationViewController: UIViewController {
     
+    
+    @IBOutlet weak var lblEmail: UILabel!
+    @IBOutlet weak var lblName: UILabel!
     @IBOutlet weak var imgView: UIImageView!
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationController?.setNavigationBarHidden(true, animated: true)
         NotificationCenter.default.addObserver(self, selector: #selector(Play(notification: )), name: .play, object: nil)
         
         NotificationCenter.default.addObserver(self, selector: #selector(Pause(notification: )), name: .pause, object: nil)
         
+        NotificationCenter.default.addObserver(self, selector: #selector(passData(notification: )), name: .dict, object: nil)
+        
+    }
+    
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
     }
     @objc func Play(notification : Notification)
-    
     {
         imgView.image = UIImage(named: "play")
     }
     
     @objc func Pause(notification : Notification)
-    
     {
         imgView.image = UIImage(named: "pause")
     }
@@ -34,15 +42,16 @@ class NotificationViewController: UIViewController {
         self.navigationController?.pushViewController(home1Vc, animated: true)
     }
     
-    
+    @objc func passData(notification:Notification)
+    {
+        lblName.text = notification.userInfo!["name"] as? String
+        lblEmail.text = notification.userInfo!["email"] as? String
+    }
 }
 
 extension Notification.Name
-
 {
-    
     static let play = Notification.Name("Play")
-    
     static let pause = Notification.Name("Pause")
-    
+    static let dict = Notification.Name("dictionary")
 }

@@ -12,7 +12,7 @@ class UIComponentsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        self.title = "Ui Components"
+        navigationController?.setNavigationBarHidden(true, animated: true)
 //        self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Back", style: .plain, target: self, action: #selector(backButton))
         
     }
@@ -24,7 +24,10 @@ class UIComponentsViewController: UIViewController {
         self.dismiss(animated: true)
     }
 
-
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
     @IBAction func btnLbl(_ sender: UIButton) {
         
         let btn = ButtonLabelViewController()

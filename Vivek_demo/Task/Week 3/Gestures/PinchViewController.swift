@@ -9,21 +9,24 @@ import UIKit
 
 class PinchViewController: UIViewController {
 
+    @IBOutlet weak var imageView: UIImageView!
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationController?.setNavigationBarHidden(true, animated: true)
 
-        // Do any additional setup after loading the view.
+        let pinch = UIPinchGestureRecognizer(target: self, action: #selector(pinchGesture(sender: )))
+        imageView.addGestureRecognizer(pinch)
     }
     
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    @objc func pinchGesture(sender:UIPinchGestureRecognizer)
+    {
+        print("zoom in")
+        sender.view?.transform = (sender.view?.transform.scaledBy(x: sender.scale, y: sender.scale))!
+        sender.scale = 1.0
     }
-    */
 
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
 }

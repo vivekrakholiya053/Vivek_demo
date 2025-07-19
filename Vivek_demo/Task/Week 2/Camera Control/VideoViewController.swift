@@ -34,8 +34,8 @@ class VideoViewController: UIViewController {
 
     func setupView() {
         playButton.layer.cornerRadius = 25
-        playButton.isHidden = true // Initially hide play button, as video plays on load
-        pauseButton.layer.cornerRadius = 25 // Assuming you want a consistent style
+        playButton.isHidden = true 
+        pauseButton.layer.cornerRadius = 25
     }
     
     func playVideo() {
@@ -47,7 +47,7 @@ class VideoViewController: UIViewController {
         playerLayer?.videoGravity = .resizeAspect
         videoView.layer.addSublayer(playerLayer!)
         player?.play()
-        view.bringSubviewToFront(playButton) // Ensure buttons are on top of the video layer
+        view.bringSubviewToFront(playButton)
         view.bringSubviewToFront(pauseButton)
     }
     

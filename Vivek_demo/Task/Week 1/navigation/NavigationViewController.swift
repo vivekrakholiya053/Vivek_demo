@@ -11,17 +11,21 @@ class NavigationViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.title = "Navigation Push/Pop"
+        navigationController?.setNavigationBarHidden(true, animated: true)
 
         // Do any additional setup after loading the view.
 
     }
 
+    
     @objc func backTapped() {
         self.dismiss(animated: true)
     }
   
 
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
     
     @IBAction func btnNavigate(_ sender: UIButton) {
         let secondVc = SecondViewController()

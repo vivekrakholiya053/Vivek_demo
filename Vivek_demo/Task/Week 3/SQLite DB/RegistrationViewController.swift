@@ -29,11 +29,15 @@ class RegistrationViewController: UITableViewController,UITextFieldDelegate, UII
         imgView.layer.cornerRadius = imgView.frame.size.width / 2
         imgView.clipsToBounds = true
         
-       
+        navigationController?.setNavigationBarHidden(true, animated: true)
+
         
     }
 
-
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         textField.resignFirstResponder()
         return true

@@ -19,8 +19,40 @@
             <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Sme-JL-uwe">
+                    <rect key="frame" x="0.0" y="59" width="393" height="50"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hYl-lr-D1A">
+                            <rect key="frame" x="8" y="11" width="38" height="28"/>
+                            <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain">
+                                <backgroundConfiguration key="background" image="back"/>
+                            </buttonConfiguration>
+                            <connections>
+                                <action selector="btnBack:" destination="-1" eventType="touchUpInside" id="V3F-oT-KSx"/>
+                            </connections>
+                        </button>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Data Passing" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="WBp-oF-krk">
+                            <rect key="frame" x="126.66666666666667" y="10" width="139.66666666666663" height="30"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                    <viewLayoutGuide key="safeArea" id="T2L-v1-ooq"/>
+                    <constraints>
+                        <constraint firstAttribute="bottom" secondItem="hYl-lr-D1A" secondAttribute="bottom" constant="11" id="21r-Ap-gvG"/>
+                        <constraint firstAttribute="height" constant="50" id="GZU-W5-3Qf"/>
+                        <constraint firstItem="WBp-oF-krk" firstAttribute="top" secondItem="T2L-v1-ooq" secondAttribute="top" constant="10" id="TDR-b7-Ekx"/>
+                        <constraint firstItem="hYl-lr-D1A" firstAttribute="leading" secondItem="Sme-JL-uwe" secondAttribute="leading" constant="8" id="a6n-MY-nCr"/>
+                        <constraint firstItem="T2L-v1-ooq" firstAttribute="bottom" secondItem="WBp-oF-krk" secondAttribute="bottom" constant="10" id="f35-1g-Oeb"/>
+                        <constraint firstItem="hYl-lr-D1A" firstAttribute="top" secondItem="Sme-JL-uwe" secondAttribute="top" constant="11" id="q0W-In-FgC"/>
+                        <constraint firstItem="WBp-oF-krk" firstAttribute="centerX" secondItem="Sme-JL-uwe" secondAttribute="centerX" id="qRk-Am-IG8"/>
+                    </constraints>
+                </view>
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="TgU-Zr-V50">
-                    <rect key="frame" x="10" y="109" width="373" height="230"/>
+                    <rect key="frame" x="10" y="134" width="373" height="230"/>
                     <subviews>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="WGg-QN-G94">
                             <rect key="frame" x="0.0" y="0.0" width="373" height="50"/>
@@ -96,14 +128,18 @@
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
-                <constraint firstItem="TgU-Zr-V50" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="50" id="DUv-Rt-dXT"/>
+                <constraint firstItem="Sme-JL-uwe" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="a06-La-Lbi"/>
                 <constraint firstItem="TgU-Zr-V50" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="10" id="aTu-2Q-fJ1"/>
+                <constraint firstItem="TgU-Zr-V50" firstAttribute="top" secondItem="Sme-JL-uwe" secondAttribute="bottom" constant="25" id="b1g-uF-2Q1"/>
+                <constraint firstItem="Sme-JL-uwe" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="btc-lj-Sar"/>
+                <constraint firstItem="Sme-JL-uwe" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="cf3-uV-vZi"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="TgU-Zr-V50" secondAttribute="trailing" constant="10" id="yXZ-Cu-K7g"/>
             </constraints>
             <point key="canvasLocation" x="1" y="-11"/>
         </view>
     </objects>
     <resources>
+        <image name="back" width="64" height="64"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

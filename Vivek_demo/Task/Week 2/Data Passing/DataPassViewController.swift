@@ -11,11 +11,15 @@ class DataPassViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationController?.setNavigationBarHidden(true, animated: true)
 
         // Do any additional setup after loading the view.
     }
     
-
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
     @IBAction func btnSimpleWay(_ sender: UIButton) {
         let storyboard = UIStoryboard(name: "FromViewController", bundle: nil)
         if let instanceVC = storyboard.instantiateViewController(withIdentifier: "FromViewController") as? FromViewController

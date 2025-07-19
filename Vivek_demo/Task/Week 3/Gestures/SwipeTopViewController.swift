@@ -11,7 +11,9 @@ class SwipeTopViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationController?.setNavigationBarHidden(true, animated: true)
 
+        
         let swipeTop = UISwipeGestureRecognizer(target: self, action: #selector(swipeTop(sender:)))
         swipeTop.direction = .up
         swipeTop.numberOfTouchesRequired = 1
@@ -52,6 +54,11 @@ class SwipeTopViewController: UIViewController {
     {
         print("Bottom Swipe")
         GlobalData.toastView(messsage: "Bottom Swipe", view: self.view)
+    }
+    
+    
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
     }
 }
 public class GlobalData{

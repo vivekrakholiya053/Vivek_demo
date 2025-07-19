@@ -11,10 +11,14 @@ class Week3ViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationController?.setNavigationBarHidden(true, animated: true)
 
     }
 
-
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
     @IBAction func btnSqliteDB(_ sender: UIButton) {
         let storyboard = UIStoryboard(name: "SQliteViewController", bundle: nil)
         if let sqliteVC = storyboard.instantiateViewController(withIdentifier: "SQliteViewController") as? SQliteViewController
@@ -28,6 +32,14 @@ class Week3ViewController: UIViewController {
         if let localVC = storyboard.instantiateViewController(withIdentifier: "localDBViewController") as? localDBViewController
         {
             self.navigationController?.pushViewController(localVC, animated: true)
+        }
+    }
+    
+    @IBAction func btnGestures(_ sender: UIButton) {
+        let storyboard = UIStoryboard(name: "GesturesViewController", bundle: nil)
+        if let gesVC = storyboard.instantiateViewController(withIdentifier: "GesturesViewController") as? GesturesViewController
+        {
+            self.navigationController?.pushViewController(gesVC, animated: true)
         }
     }
     

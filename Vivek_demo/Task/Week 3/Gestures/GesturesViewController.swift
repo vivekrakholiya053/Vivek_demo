@@ -11,19 +11,49 @@ class GesturesViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationController?.setNavigationBarHidden(true, animated: true)
 
-        // Do any additional setup after loading the view.
+        
     }
     
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
     }
-    */
-
+    
+    @IBAction func btnSwipe(_ sender: UIButton) {
+        if let topVC = self.storyboard?.instantiateViewController(withIdentifier: "SwipeTopViewController") as? SwipeTopViewController
+        {
+            self.navigationController?.pushViewController(topVC, animated: true)
+        }
+    }
+    
+    @IBAction func btnPinch(_ sender: UIButton) {
+        if let pinchVC = self.storyboard?.instantiateViewController(withIdentifier: "PinchViewController") as? PinchViewController
+        {
+            self.navigationController?.pushViewController(pinchVC, animated: true)
+        }
+    }
+    
+    
+    @IBAction func btnRotate(_ sender: UIButton) {
+        if let rotateVC = self.storyboard?.instantiateViewController(withIdentifier: "RotationViewController") as? RotationViewController
+        {
+            self.navigationController?.pushViewController(rotateVC, animated: true)
+        }
+    }
+    
+    @IBAction func btnMove(_ sender: UIButton) {
+        if let moveVC = self.storyboard?.instantiateViewController(withIdentifier: "MoveViewController") as? MoveViewController
+        {
+            self.navigationController?.pushViewController(moveVC, animated: true)
+        }
+    }
+    
+    @IBAction func btnTap(_ sender: UIButton) {
+        if let moveVC = self.storyboard?.instantiateViewController(withIdentifier: "TapViewController") as? TapViewController
+        {
+            self.navigationController?.pushViewController(moveVC, animated: true)
+        }
+    }
+    
 }

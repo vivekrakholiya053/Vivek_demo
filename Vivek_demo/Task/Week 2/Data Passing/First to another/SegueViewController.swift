@@ -19,6 +19,7 @@ class SegueViewController: UIViewController {
     var city : String = ""
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationController?.setNavigationBarHidden(true, animated: true)
 
         lblName.text = "Name = \(name)"
         lblContactNo.text = "Contact No = \(contactNo)"
@@ -26,6 +27,9 @@ class SegueViewController: UIViewController {
     }
     
 
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
     
 
 }

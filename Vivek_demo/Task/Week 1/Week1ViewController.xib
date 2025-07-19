@@ -2,6 +2,7 @@
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
+        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -19,7 +20,7 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="wJn-o7-Iju">
-                    <rect key="frame" x="10" y="109" width="373" height="110"/>
+                    <rect key="frame" x="10" y="134" width="373" height="110"/>
                     <subviews>
                         <button opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="251" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7qK-kf-fdS">
                             <rect key="frame" x="0.0" y="0.0" width="373" height="50"/>
@@ -57,18 +58,54 @@
                         </button>
                     </subviews>
                 </stackView>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dkm-Mm-tnX">
+                    <rect key="frame" x="0.0" y="59" width="393" height="50"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rfd-Qe-xpX">
+                            <rect key="frame" x="8" y="11" width="38" height="28"/>
+                            <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain">
+                                <backgroundConfiguration key="background" image="back"/>
+                            </buttonConfiguration>
+                            <connections>
+                                <action selector="btnBack:" destination="-1" eventType="touchUpInside" id="hIy-NO-JIG"/>
+                            </connections>
+                        </button>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Week 1" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="XA2-gC-WTT">
+                            <rect key="frame" x="157.66666666666666" y="10" width="77.666666666666657" height="30"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                    <viewLayoutGuide key="safeArea" id="gx3-ym-xcE"/>
+                    <constraints>
+                        <constraint firstItem="rfd-Qe-xpX" firstAttribute="leading" secondItem="Dkm-Mm-tnX" secondAttribute="leading" constant="8" id="2BF-sj-9Lv"/>
+                        <constraint firstItem="XA2-gC-WTT" firstAttribute="centerX" secondItem="Dkm-Mm-tnX" secondAttribute="centerX" id="2kK-2d-ant"/>
+                        <constraint firstItem="XA2-gC-WTT" firstAttribute="top" secondItem="gx3-ym-xcE" secondAttribute="top" constant="10" id="68X-v0-2QP"/>
+                        <constraint firstAttribute="height" constant="50" id="MhL-1b-uTO"/>
+                        <constraint firstItem="gx3-ym-xcE" firstAttribute="bottom" secondItem="XA2-gC-WTT" secondAttribute="bottom" constant="10" id="RrT-Ou-WhU"/>
+                        <constraint firstItem="rfd-Qe-xpX" firstAttribute="top" secondItem="Dkm-Mm-tnX" secondAttribute="top" constant="11" id="dDN-Np-TwI"/>
+                        <constraint firstAttribute="bottom" secondItem="rfd-Qe-xpX" secondAttribute="bottom" constant="11" id="ylo-Vb-O5d"/>
+                    </constraints>
+                </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
-                <constraint firstItem="wJn-o7-Iju" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="50" id="Caa-J9-vMS"/>
+                <constraint firstItem="Dkm-Mm-tnX" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="10H-CY-Ygn"/>
+                <constraint firstItem="Dkm-Mm-tnX" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="EZX-6v-Lxa"/>
                 <constraint firstItem="wJn-o7-Iju" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="10" id="Hge-55-cxb"/>
+                <constraint firstItem="Dkm-Mm-tnX" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="WGj-aw-GoP"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="wJn-o7-Iju" secondAttribute="trailing" constant="10" id="dnH-Jw-1cF"/>
+                <constraint firstItem="wJn-o7-Iju" firstAttribute="top" secondItem="Dkm-Mm-tnX" secondAttribute="bottom" constant="25" id="rBd-Ru-Yx3"/>
             </constraints>
-            <point key="canvasLocation" x="-237" y="-108"/>
+            <point key="canvasLocation" x="-237.40458015267174" y="-108.45070422535211"/>
         </view>
     </objects>
     <resources>
+        <image name="back" width="64" height="64"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

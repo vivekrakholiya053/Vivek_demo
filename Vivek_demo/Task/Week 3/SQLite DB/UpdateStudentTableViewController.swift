@@ -21,6 +21,7 @@ class UpdateStudentTableViewController: UITableViewController,UIImagePickerContr
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationController?.setNavigationBarHidden(true, animated: true)
 
         txtUname.text = name
         txtEmail.text = email
@@ -35,6 +36,12 @@ class UpdateStudentTableViewController: UITableViewController,UIImagePickerContr
         imgView.addGestureRecognizer(guester)
 
     }
+    
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
+ 
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         textField.resignFirstResponder()
         return true
