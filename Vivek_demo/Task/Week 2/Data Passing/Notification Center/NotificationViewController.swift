@@ -44,8 +44,11 @@ class NotificationViewController: UIViewController {
     
     @objc func passData(notification:Notification)
     {
-        lblName.text = notification.userInfo!["name"] as? String
-        lblEmail.text = notification.userInfo!["email"] as? String
+        if let userInfo = notification.userInfo!["UserInfo"] as? [String:String]
+        {
+            lblName.text = userInfo["name"]
+            lblEmail.text = userInfo["Email"]
+        }
     }
 }
 

@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="X8d-nt-415">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="X8d-nt-415">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--Demo Application-->
+        <!--View Controller-->
         <scene sceneID="tne-QT-ifu">
             <objects>
                 <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="Vivek_demo" customModuleProvider="target" sceneMemberID="viewController">
@@ -18,7 +18,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="NlH-qb-IMC">
-                                <rect key="frame" x="0.0" y="103" width="393" height="749"/>
+                                <rect key="frame" x="0.0" y="212" width="393" height="640"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ixH-rc-Lke">
                                         <rect key="frame" x="0.0" y="0.0" width="393" height="730"/>
@@ -225,17 +225,38 @@
                                 <viewLayoutGuide key="contentLayoutGuide" id="Dsw-ZO-Kas"/>
                                 <viewLayoutGuide key="frameLayoutGuide" id="RkV-Mu-59Y"/>
                             </scrollView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="1I0-yg-tgN">
+                                <rect key="frame" x="0.0" y="162" width="393" height="50"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Demo Application" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kHb-Dn-kRU">
+                                        <rect key="frame" x="101.00000000000001" y="10" width="191.33333333333337" height="30"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <viewLayoutGuide key="safeArea" id="T4I-ih-O1a"/>
+                                <constraints>
+                                    <constraint firstItem="kHb-Dn-kRU" firstAttribute="top" secondItem="T4I-ih-O1a" secondAttribute="top" constant="10" id="JiI-0u-HCq"/>
+                                    <constraint firstItem="kHb-Dn-kRU" firstAttribute="centerX" secondItem="1I0-yg-tgN" secondAttribute="centerX" id="RIk-4V-rEI"/>
+                                    <constraint firstItem="T4I-ih-O1a" firstAttribute="bottom" secondItem="kHb-Dn-kRU" secondAttribute="bottom" constant="10" id="ciZ-5I-heS"/>
+                                    <constraint firstAttribute="height" constant="50" id="l46-29-JTn"/>
+                                </constraints>
+                            </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="NlH-qb-IMC" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="TTn-M0-Qmo"/>
                             <constraint firstAttribute="bottom" secondItem="NlH-qb-IMC" secondAttribute="bottom" id="Zmn-tR-L3m"/>
-                            <constraint firstItem="NlH-qb-IMC" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="dJY-Sl-9bA"/>
+                            <constraint firstItem="NlH-qb-IMC" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="50" id="dJY-Sl-9bA"/>
+                            <constraint firstItem="1I0-yg-tgN" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="iYU-T8-AWl"/>
+                            <constraint firstItem="1I0-yg-tgN" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="pAI-FW-RWC"/>
+                            <constraint firstItem="1I0-yg-tgN" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="r8m-iQ-sDc"/>
                             <constraint firstItem="NlH-qb-IMC" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="v9T-mO-ZOh"/>
                         </constraints>
                     </view>
-                    <navigationItem key="navigationItem" title="Demo Application" id="PMZ-Vt-Ggh"/>
+                    <navigationItem key="navigationItem" id="PMZ-Vt-Ggh"/>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
@@ -247,7 +268,7 @@
                 <navigationController automaticallyAdjustsScrollViewInsets="NO" id="X8d-nt-415" sceneMemberID="viewController">
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="fuP-s0-pOI">
-                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <rect key="frame" x="0.0" y="118" width="393" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <nil name="viewControllers"/>

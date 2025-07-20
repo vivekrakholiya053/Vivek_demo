@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -19,7 +20,7 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Ow8-FM-yWW">
-                    <rect key="frame" x="30" y="159" width="333" height="40"/>
+                    <rect key="frame" x="30" y="218" width="333" height="40"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="40" id="YE6-qW-kvI"/>
                     </constraints>
@@ -32,7 +33,7 @@
                     </connections>
                 </button>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="pUp-Hg-Yon">
-                    <rect key="frame" x="30" y="231" width="333" height="40"/>
+                    <rect key="frame" x="30" y="290" width="333" height="40"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="40" id="6Fr-1u-WM3"/>
                     </constraints>
@@ -44,21 +45,54 @@
                         <action selector="btnActionSheet:" destination="-1" eventType="touchUpInside" id="4ce-Tx-nS7"/>
                     </connections>
                 </button>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Okk-hk-Pk3">
+                    <rect key="frame" x="0.0" y="118" width="393" height="50"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bBh-YB-lck">
+                            <rect key="frame" x="8" y="11" width="38" height="28"/>
+                            <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain">
+                                <backgroundConfiguration key="background" image="back"/>
+                            </buttonConfiguration>
+                        </button>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Alert Box" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LCc-wQ-obw">
+                            <rect key="frame" x="148" y="10" width="97" height="30"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                    <viewLayoutGuide key="safeArea" id="qVy-QH-44P"/>
+                    <constraints>
+                        <constraint firstItem="LCc-wQ-obw" firstAttribute="top" secondItem="qVy-QH-44P" secondAttribute="top" constant="10" id="DDc-dX-amr"/>
+                        <constraint firstItem="LCc-wQ-obw" firstAttribute="centerX" secondItem="Okk-hk-Pk3" secondAttribute="centerX" id="JBU-2o-IwB"/>
+                        <constraint firstItem="qVy-QH-44P" firstAttribute="bottom" secondItem="LCc-wQ-obw" secondAttribute="bottom" constant="10" id="bTr-et-yE8"/>
+                        <constraint firstAttribute="height" constant="50" id="cLg-py-zYr"/>
+                        <constraint firstAttribute="bottom" secondItem="bBh-YB-lck" secondAttribute="bottom" constant="11" id="eTh-n8-Onp"/>
+                        <constraint firstItem="bBh-YB-lck" firstAttribute="leading" secondItem="Okk-hk-Pk3" secondAttribute="leading" constant="8" id="o3O-Gw-eyc"/>
+                        <constraint firstItem="bBh-YB-lck" firstAttribute="top" secondItem="Okk-hk-Pk3" secondAttribute="top" constant="11" id="zsY-Kb-exe"/>
+                    </constraints>
+                </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
                 <constraint firstItem="Ow8-FM-yWW" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="100" id="8OO-Yx-2FG"/>
+                <constraint firstItem="Okk-hk-Pk3" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="DFG-hb-LUa"/>
                 <constraint firstItem="pUp-Hg-Yon" firstAttribute="leading" secondItem="Ow8-FM-yWW" secondAttribute="leading" id="DKm-r8-dVd"/>
                 <constraint firstItem="pUp-Hg-Yon" firstAttribute="trailing" secondItem="Ow8-FM-yWW" secondAttribute="trailing" id="cK6-Rx-wot"/>
+                <constraint firstItem="Okk-hk-Pk3" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="gaD-Gp-nRv"/>
+                <constraint firstItem="Okk-hk-Pk3" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="kQb-W4-aF9"/>
                 <constraint firstItem="pUp-Hg-Yon" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="30" id="liP-Ap-OcQ"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="pUp-Hg-Yon" secondAttribute="trailing" constant="30" id="vtB-D7-rcl"/>
                 <constraint firstItem="pUp-Hg-Yon" firstAttribute="top" secondItem="Ow8-FM-yWW" secondAttribute="bottom" constant="32" id="ys9-CC-f0n"/>
             </constraints>
-            <point key="canvasLocation" x="11" y="-11"/>
+            <point key="canvasLocation" x="9.9236641221374047" y="-11.267605633802818"/>
         </view>
     </objects>
     <resources>
+        <image name="back" width="64" height="64"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

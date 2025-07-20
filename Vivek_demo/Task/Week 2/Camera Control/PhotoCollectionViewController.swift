@@ -47,7 +47,7 @@ UIImagePickerControllerDelegate & UINavigationControllerDelegate {
     }
      
     @IBAction func btnVideo(_ sender: UIButton) {
-        let videoVC = self.storyboard?.instantiateViewController(withIdentifier: "VideoViewController") as! VideoViewController
+        let videoVC = self.storyboard?.instantiateViewController(withIdentifier: "VideoPlayerViewController") as! VideoPlayerViewController
         self.navigationController?.pushViewController(videoVC, animated: true)
     }
 }

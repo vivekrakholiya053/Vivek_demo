@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -20,7 +21,7 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="Rhg-wX-vdD">
-                    <rect key="frame" x="0.0" y="59" width="393" height="759"/>
+                    <rect key="frame" x="0.0" y="218" width="393" height="566"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="vzb-0m-EmU">
                         <size key="itemSize" width="128" height="128"/>
@@ -29,19 +30,52 @@
                         <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
                     </collectionViewFlowLayout>
                 </collectionView>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="r7r-w4-Dio">
+                    <rect key="frame" x="0.0" y="118" width="393" height="50"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="e8U-eI-TkH">
+                            <rect key="frame" x="8" y="11" width="38" height="28"/>
+                            <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain">
+                                <backgroundConfiguration key="background" image="back"/>
+                            </buttonConfiguration>
+                        </button>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="CollectionView" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="a35-20-tDo">
+                            <rect key="frame" x="117.00000000000001" y="10" width="159.33333333333337" height="30"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                    <viewLayoutGuide key="safeArea" id="3fl-iV-bW0"/>
+                    <constraints>
+                        <constraint firstItem="3fl-iV-bW0" firstAttribute="bottom" secondItem="a35-20-tDo" secondAttribute="bottom" constant="10" id="6zt-mr-CYd"/>
+                        <constraint firstItem="e8U-eI-TkH" firstAttribute="top" secondItem="r7r-w4-Dio" secondAttribute="top" constant="11" id="8SW-zz-bWc"/>
+                        <constraint firstAttribute="bottom" secondItem="e8U-eI-TkH" secondAttribute="bottom" constant="11" id="Chh-e4-fdQ"/>
+                        <constraint firstAttribute="height" constant="50" id="Lnj-cP-Nwj"/>
+                        <constraint firstItem="a35-20-tDo" firstAttribute="centerX" secondItem="r7r-w4-Dio" secondAttribute="centerX" id="Q71-Pj-NK6"/>
+                        <constraint firstItem="e8U-eI-TkH" firstAttribute="leading" secondItem="r7r-w4-Dio" secondAttribute="leading" constant="8" id="lfP-HS-GG8"/>
+                        <constraint firstItem="a35-20-tDo" firstAttribute="top" secondItem="3fl-iV-bW0" secondAttribute="top" constant="10" id="o66-4q-dtZ"/>
+                    </constraints>
+                </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
-                <constraint firstItem="Rhg-wX-vdD" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="B9R-1V-8wx"/>
+                <constraint firstItem="r7r-w4-Dio" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="CwU-YC-qPL"/>
+                <constraint firstItem="Rhg-wX-vdD" firstAttribute="top" secondItem="r7r-w4-Dio" secondAttribute="bottom" constant="50" id="FKT-qW-lZr"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Rhg-wX-vdD" secondAttribute="bottom" id="T84-7O-wwi"/>
                 <constraint firstItem="Rhg-wX-vdD" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="dBE-mK-oI1"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Rhg-wX-vdD" secondAttribute="trailing" id="e27-Ds-KFW"/>
+                <constraint firstItem="r7r-w4-Dio" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="fv1-s2-bRA"/>
+                <constraint firstItem="r7r-w4-Dio" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="low-5y-DfJ"/>
             </constraints>
             <point key="canvasLocation" x="26.717557251908396" y="-11.267605633802818"/>
         </view>
     </objects>
     <resources>
+        <image name="back" width="64" height="64"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

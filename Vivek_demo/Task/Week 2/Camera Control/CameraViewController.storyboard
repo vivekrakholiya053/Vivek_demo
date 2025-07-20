@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Y6W-OH-hqX">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Y6W-OH-hqX">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="collection view cell content view" minToolsVersion="11.0"/>
@@ -142,7 +142,7 @@
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PcA-bx-rtk">
-                                <rect key="frame" x="0.0" y="59" width="393" height="50"/>
+                                <rect key="frame" x="0.0" y="118" width="393" height="50"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ddY-ls-jHh">
                                         <rect key="frame" x="8" y="11" width="38" height="28"/>
@@ -165,7 +165,7 @@
                                 </constraints>
                             </view>
                             <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="00:00" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iLa-ZH-rcd">
-                                <rect key="frame" x="166.66666666666666" y="133" width="60" height="25"/>
+                                <rect key="frame" x="166.66666666666666" y="192" width="60" height="25"/>
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="60" id="BzV-g2-pym"/>
@@ -216,10 +216,10 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="ErC-MY-tml">
-                                <rect key="frame" x="0.0" y="109" width="393" height="666.66666666666663"/>
+                                <rect key="frame" x="0.0" y="168" width="393" height="573.66666666666663"/>
                             </imageView>
                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="LSV-2W-XOs">
-                                <rect key="frame" x="0.0" y="783.66666666666663" width="393" height="34.333333333333371"/>
+                                <rect key="frame" x="0.0" y="749.66666666666663" width="393" height="34.333333333333371"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lDM-aO-U2V">
                                         <rect key="frame" x="0.0" y="0.0" width="191.66666666666666" height="34.333333333333336"/>
@@ -269,7 +269,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <navigationBar contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="FjM-at-u0n">
-                                <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                                <rect key="frame" x="0.0" y="118" width="393" height="44"/>
                                 <items>
                                     <navigationItem title="Photos" id="skD-Um-Xxe">
                                         <barButtonItem key="leftBarButtonItem" style="plain" systemItem="cancel" id="MWX-MS-BtI">
@@ -292,7 +292,7 @@
                                 </items>
                             </navigationBar>
                             <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="JDt-TT-hO6">
-                                <rect key="frame" x="0.0" y="103" width="393" height="666"/>
+                                <rect key="frame" x="0.0" y="162" width="393" height="573"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="ey6-ch-39s">
                                     <size key="itemSize" width="184" height="185"/>
@@ -366,7 +366,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="jZg-Q9-Cxz">
-                                <rect key="frame" x="0.0" y="59" width="393" height="759"/>
+                                <rect key="frame" x="0.0" y="118" width="393" height="666"/>
                             </imageView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="orH-W9-bgd"/>
@@ -386,81 +386,89 @@
             </objects>
             <point key="canvasLocation" x="2456" y="-35"/>
         </scene>
-        <!--View Controller-->
+        <!--Video Collection View Controller-->
         <scene sceneID="CWc-jY-hym">
             <objects>
-                <viewController id="5nM-Sl-HJa" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="VideoCollectionViewController" id="5nM-Sl-HJa" customClass="VideoCollectionViewController" customModule="Vivek_demo" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="hVj-pE-AyE">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <navigationBar contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fDi-Qo-iH9">
+                                <rect key="frame" x="0.0" y="118" width="393" height="44"/>
+                                <items>
+                                    <navigationItem title="Videos" id="HMf-N7-0jO"/>
+                                </items>
+                            </navigationBar>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="w0J-xf-hmz">
+                                <rect key="frame" x="0.0" y="172" width="393" height="612"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="SsS-wq-wUS">
+                                    <size key="itemSize" width="128" height="128"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                                <cells>
+                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="cell" id="OnY-x5-QIh" customClass="VideoCollectionViewCell" customModule="Vivek_demo" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="0.0" width="127.99999999999997" height="128"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="cyU-dQ-37O">
+                                            <rect key="frame" x="0.0" y="0.0" width="127.99999999999997" height="128"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="2OB-wL-Xab">
+                                                    <rect key="frame" x="0.0" y="0.0" width="128" height="128"/>
+                                                </imageView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="2OB-wL-Xab" firstAttribute="leading" secondItem="cyU-dQ-37O" secondAttribute="leading" id="1yO-eN-5Rp"/>
+                                                <constraint firstAttribute="bottom" secondItem="2OB-wL-Xab" secondAttribute="bottom" id="F1i-9S-eJf"/>
+                                                <constraint firstAttribute="trailing" secondItem="2OB-wL-Xab" secondAttribute="trailing" id="gsT-HS-UpV"/>
+                                                <constraint firstItem="2OB-wL-Xab" firstAttribute="top" secondItem="cyU-dQ-37O" secondAttribute="top" id="tkG-Dd-kGQ"/>
+                                            </constraints>
+                                        </collectionViewCellContentView>
+                                        <connections>
+                                            <outlet property="imageView" destination="2OB-wL-Xab" id="UMe-ly-iQy"/>
+                                        </connections>
+                                    </collectionViewCell>
+                                </cells>
+                            </collectionView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="hKf-WO-7Qn"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                    </view>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="8ie-ed-Wff" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="3260" y="-35"/>
-        </scene>
-        <!--Video View Controller-->
-        <scene sceneID="lT8-Fb-Fj4">
-            <objects>
-                <viewController storyboardIdentifier="VideoViewController" id="bsN-G4-ct1" customClass="VideoViewController" customModule="Vivek_demo" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="cK8-eK-3fQ">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cE2-Ej-UyB">
-                                <rect key="frame" x="0.0" y="59" width="393" height="759"/>
-                                <subviews>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ogg-rG-bgZ">
-                                        <rect key="frame" x="0.0" y="318" width="393" height="78"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="78" id="wfG-bF-xkg"/>
-                                        </constraints>
-                                        <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="plain" image="play" title=""/>
-                                        <connections>
-                                            <action selector="btnPlay:" destination="bsN-G4-ct1" eventType="touchUpInside" id="8FY-t2-rQF"/>
-                                        </connections>
-                                    </button>
-                                </subviews>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                <constraints>
-                                    <constraint firstItem="ogg-rG-bgZ" firstAttribute="leading" secondItem="cE2-Ej-UyB" secondAttribute="leading" id="8LE-cA-u5j"/>
-                                    <constraint firstItem="ogg-rG-bgZ" firstAttribute="top" secondItem="cE2-Ej-UyB" secondAttribute="top" constant="318" id="fVz-wj-Rc0"/>
-                                    <constraint firstAttribute="trailing" secondItem="ogg-rG-bgZ" secondAttribute="trailing" id="kkX-fj-Aiz"/>
-                                </constraints>
-                            </view>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="yCF-nK-Hdk">
-                                <rect key="frame" x="0.0" y="59" width="393" height="14"/>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title=""/>
-                                <connections>
-                                    <action selector="btnPause:" destination="bsN-G4-ct1" eventType="touchUpInside" id="5ao-e4-Duc"/>
-                                </connections>
-                            </button>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="rvY-gm-re4"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="cE2-Ej-UyB" firstAttribute="leading" secondItem="rvY-gm-re4" secondAttribute="leading" id="6lB-ie-BAd"/>
-                            <constraint firstItem="yCF-nK-Hdk" firstAttribute="top" secondItem="rvY-gm-re4" secondAttribute="top" id="EHm-r8-MfA"/>
-                            <constraint firstItem="cE2-Ej-UyB" firstAttribute="top" secondItem="rvY-gm-re4" secondAttribute="top" id="GnU-J8-bKh"/>
-                            <constraint firstItem="yCF-nK-Hdk" firstAttribute="leading" secondItem="rvY-gm-re4" secondAttribute="leading" id="Ib2-U7-Un2"/>
-                            <constraint firstItem="cE2-Ej-UyB" firstAttribute="trailing" secondItem="rvY-gm-re4" secondAttribute="trailing" id="Qkl-Vs-Y1D"/>
-                            <constraint firstItem="rvY-gm-re4" firstAttribute="bottom" secondItem="cE2-Ej-UyB" secondAttribute="bottom" id="m7V-UK-e9I"/>
-                            <constraint firstItem="yCF-nK-Hdk" firstAttribute="trailing" secondItem="rvY-gm-re4" secondAttribute="trailing" id="mZM-e6-DXi"/>
+                            <constraint firstItem="hKf-WO-7Qn" firstAttribute="bottom" secondItem="w0J-xf-hmz" secondAttribute="bottom" id="PXZ-h4-hat"/>
+                            <constraint firstItem="fDi-Qo-iH9" firstAttribute="top" secondItem="hKf-WO-7Qn" secondAttribute="top" id="XMi-Ju-Whv"/>
+                            <constraint firstItem="fDi-Qo-iH9" firstAttribute="leading" secondItem="hKf-WO-7Qn" secondAttribute="leading" id="idm-Ui-yGk"/>
+                            <constraint firstItem="fDi-Qo-iH9" firstAttribute="trailing" secondItem="hKf-WO-7Qn" secondAttribute="trailing" id="isx-ND-4qW"/>
+                            <constraint firstItem="hKf-WO-7Qn" firstAttribute="trailing" secondItem="w0J-xf-hmz" secondAttribute="trailing" id="jOg-gG-Ucz"/>
+                            <constraint firstItem="w0J-xf-hmz" firstAttribute="leading" secondItem="hKf-WO-7Qn" secondAttribute="leading" id="x2H-ry-zul"/>
+                            <constraint firstItem="w0J-xf-hmz" firstAttribute="top" secondItem="fDi-Qo-iH9" secondAttribute="bottom" constant="10" id="ySF-hN-DIe"/>
                         </constraints>
                     </view>
                     <connections>
-                        <outlet property="pauseButton" destination="yCF-nK-Hdk" id="c0k-o2-jSn"/>
-                        <outlet property="playButton" destination="ogg-rG-bgZ" id="I5L-5x-mjg"/>
-                        <outlet property="videoView" destination="cE2-Ej-UyB" id="ceP-dS-cgk"/>
+                        <outlet property="collectionView" destination="w0J-xf-hmz" id="rbt-fL-rKh"/>
                     </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="8ie-ed-Wff" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3258.7786259541986" y="-35.211267605633807"/>
+        </scene>
+        <!--Video Player View Controller-->
+        <scene sceneID="lT8-Fb-Fj4">
+            <objects>
+                <viewController storyboardIdentifier="VideoPlayerViewController" id="bsN-G4-ct1" customClass="VideoPlayerViewController" customModule="Vivek_demo" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="cK8-eK-3fQ">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="rvY-gm-re4"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Zor-BN-yp0" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="4085" y="-35"/>
+            <point key="canvasLocation" x="4084.7328244274809" y="-35.211267605633807"/>
         </scene>
     </scenes>
     <resources>
@@ -469,7 +477,6 @@
         <image name="circle" catalog="system" width="128" height="123"/>
         <image name="flash" width="64" height="64"/>
         <image name="gallary" width="64" height="64"/>
-        <image name="play" width="64" height="64"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

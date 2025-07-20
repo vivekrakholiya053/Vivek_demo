@@ -11,7 +11,8 @@ class ViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.title = "Demo App"
+        self.navigationController?.setNavigationBarHidden(true, animated: true)
+
     }
 
     @IBAction func week1(_ sender: UIButton) {
