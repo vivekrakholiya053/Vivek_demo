@@ -18,15 +18,7 @@ class Notification2ViewController: UIViewController {
         self.navigationController?.popViewController(animated: true)
     }
     
-    @IBAction func btnPlay(_ sender: UIButton) {
-        NotificationCenter.default.post(name: .play, object: nil)
-        self.navigationController?.popViewController(animated: true)
-    }
-    
-    @IBAction func btnPause(_ sender: UIButton) {
-        NotificationCenter.default.post(name: .pause, object: nil)
-        self.navigationController?.popViewController(animated: true)
-    }
+
     
     @IBAction func btnPassData(_ sender: UIButton) {
         let dict = ["userInfo" : ["name":"vivek","email":"vivek@gmail.com"]]

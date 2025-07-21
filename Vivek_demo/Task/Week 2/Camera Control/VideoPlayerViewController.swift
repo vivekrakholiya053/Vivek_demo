@@ -43,7 +43,7 @@ class VideoPlayerViewController: UIViewController {
             contentView.layer.addSublayer(playerLayer)
         }
         
-        NotificationCenter.default.addObserver(self,selector: #selector(playerDidFinishPlaying),name: .AVPlayerItemDidPlayToEndTime,                             object: player?.currentItem)
+        NotificationCenter.default.addObserver(self,selector: #selector(playerDidFinishPlaying),name: .AVPlayerItemDidPlayToEndTime,object: player?.currentItem)
         player?.play()
 
         let taponPlayer = UITapGestureRecognizer(target: self, action: #selector(tapOnPlayer(sender: )))

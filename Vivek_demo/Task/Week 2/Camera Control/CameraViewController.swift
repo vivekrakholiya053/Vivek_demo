@@ -45,9 +45,8 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
     override func viewDidLoad() {
         super.viewDidLoad()
         navigationController?.setNavigationBarHidden(true, animated: true)
-        setupGesture()
-        setUpCapyureSession()
         setupDevice()
+        setUpCapyureSession()
         setupPreviewLayer()
         startRunningCaptureSession()
     }
@@ -74,16 +73,24 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
     }
     
     func setupPreviewLayer() {
+        // Ensure the session is stopped before reconfiguring
+        captureSession.stopRunning()
+
+        // Remove existing inputs and outputs
+        for input in captureSession.inputs {
+            captureSession.removeInput(input)
+        }
+        for output in captureSession.outputs {
+            captureSession.removeOutput(output)
+        }
+        
         do {
-            let captureDeviceInput = try AVCaptureDeviceInput(device: currentCamera!)
-            
-            for input in captureSession.inputs {
-                captureSession.removeInput(input)
+            // Add video input
+            guard let currentCamera = currentCamera else {
+                print("No current camera available.")
+                return
             }
-            for output in captureSession.outputs {
-                captureSession.removeOutput(output)
-            }
-            
+            let captureDeviceInput = try AVCaptureDeviceInput(device: currentCamera)
             if captureSession.canAddInput(captureDeviceInput) {
                 captureSession.addInput(captureDeviceInput)
             } else {
@@ -91,6 +98,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
                 return
             }
             
+            // Add audio input
             if let audioDevice = AVCaptureDevice.default(for: .audio) {
                 do {
                     let audioInput = try AVCaptureDeviceInput(device: audioDevice)
@@ -106,6 +114,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
                 print("No default audio device found.")
             }
             
+            // Add photo output
             photoOutput = AVCapturePhotoOutput()
             if captureSession.canAddOutput(photoOutput!) {
                 captureSession.addOutput(photoOutput!)
@@ -113,30 +122,36 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
                 print("Failed to add photo output.")
             }
             
+            // Add movie output
             if captureSession.canAddOutput(movieOutput) {
                 captureSession.addOutput(movieOutput)
             } else {
                 print("Failed to add movie output.")
             }
             
-            cameraPreviewLayer = AVCaptureVideoPreviewLayer(session: captureSession)
-            view.layer.addSublayer(cameraPreviewLayer!)
-            cameraPreviewLayer?.videoGravity = .resizeAspectFill
+            // Set up preview layer
+            if cameraPreviewLayer == nil {
+                cameraPreviewLayer = AVCaptureVideoPreviewLayer(session: captureSession)
+                view.layer.addSublayer(cameraPreviewLayer!)
+                cameraPreviewLayer?.videoGravity = .resizeAspectFill
+            }
             cameraPreviewLayer?.frame = view.layer.frame
             
         } catch {
             print("Error setting up preview layer or inputs: \(error.localizedDescription)")
         }
+        
+        // Start running the session again after reconfiguration
+        captureSession.startRunning()
     }
     
     func startRunningCaptureSession() {
+        // Bring UI elements to front after setting up camera layer
         view.bringSubviewToFront(btnBack)
         view.bringSubviewToFront(optionView)
-        view.bringSubviewToFront(cameraView)
-        view.bringSubviewToFront(optionView)
-        view.bringSubviewToFront(cameraView)
+        view.bringSubviewToFront(cameraView) // This seems redundant if cameraView is the preview container
         view.bringSubviewToFront(lblTimer)
-        captureSession.startRunning()
+        // captureSession.startRunning() // Already called in setupPreviewLayer
     }
     
     @IBAction func btnCameraTapped(_ sender: UIButton) {
@@ -193,17 +208,26 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
     }
     
     @IBAction func btnTapped(_ sender: UIButton) {
-        if btnTap {
+        if btnTap { // Photo capture
             if let photoOutput = photoOutput {
                 let photoSettings = AVCapturePhotoSettings(format: [AVVideoCodecKey: AVVideoCodecType.jpeg])
                 photoSettings.isHighResolutionPhotoEnabled = true
                 photoSettings.flashMode = flashon ? .on : .off
-                photoOutput.isHighResolutionCaptureEnabled = true
+                
+                // Set photo orientation based on device orientation
+                if let photoOutputConnection = photoOutput.connection(with: .video) {
+                    if photoOutputConnection.isVideoOrientationSupported {
+                        if let orientation = self.photoOutputOrientation() {
+                            photoOutputConnection.videoOrientation = orientation
+                        }
+                    }
+                }
+                
                 photoOutput.capturePhoto(with: photoSettings, delegate: self)
             } else {
                 print("photoOutput is nil, cannot capture photo.")
             }
-        } else {
+        } else { // Video recording
             guard let device = currentCamera, device.hasTorch else {
                 print("Torch not available on this device")
                 handleVideoRecording()
@@ -234,6 +258,15 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
                         try? FileManager.default.removeItem(at: outputFileURL)
                     }
                     
+                    // Set video orientation for recording
+                    if let movieOutputConnection = movieOutput.connection(with: .video) {
+                        if movieOutputConnection.isVideoOrientationSupported {
+                            if let orientation = self.videoOutputOrientation() {
+                                movieOutputConnection.videoOrientation = orientation
+                            }
+                        }
+                    }
+
                     movieOutput.startRecording(to: outputFileURL, recordingDelegate: self)
                     isRecording = true
                     isPaused = false
@@ -270,6 +303,15 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
                 try? FileManager.default.removeItem(at: outputFileURL)
             }
             
+            // Set video orientation for recording
+            if let movieOutputConnection = movieOutput.connection(with: .video) {
+                if movieOutputConnection.isVideoOrientationSupported {
+                    if let orientation = self.videoOutputOrientation() {
+                        movieOutputConnection.videoOrientation = orientation
+                    }
+                }
+            }
+
             movieOutput.startRecording(to: outputFileURL, recordingDelegate: self)
             isRecording = true
             isPaused = false
@@ -328,24 +370,14 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
     @IBAction func btnRotate(_ sender: UIButton) {
         print("Rotate button tapped")
         
-        if btnTap {
-            captureSession.beginConfiguration()
-            for input in captureSession.inputs {
-                if let deviceInput = input as? AVCaptureDeviceInput {
-                    captureSession.removeInput(deviceInput)
-                    break
-                }
-            }
-            
+        // Ensure capture session is not running during configuration changes for stability
+        captureSession.stopRunning()
+        
+        if btnTap { // Photo mode camera rotation
             currentCamera = (currentCamera?.position == .back) ? frontCamera : backCamera
-            if let newInput = try? AVCaptureDeviceInput(device: currentCamera!) {
-                if captureSession.canAddInput(newInput) {
-                    captureSession.addInput(newInput)
-                }
-            }
-            captureSession.commitConfiguration()
+            setupPreviewLayer() // Reconfigure the session for the new camera
             btnReload.image = UIImage(named: "cameraRotate")
-        } else {
+        } else { // Video mode camera rotation or pause/resume
             if isRecording {
                 if isPaused {
                     isPaused = false
@@ -360,6 +392,15 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
                         try? FileManager.default.removeItem(at: outputFileURL)
                     }
                     
+                    // Set video orientation for recording
+                    if let movieOutputConnection = movieOutput.connection(with: .video) {
+                        if movieOutputConnection.isVideoOrientationSupported {
+                            if let orientation = self.videoOutputOrientation() {
+                                movieOutputConnection.videoOrientation = orientation
+                            }
+                        }
+                    }
+
                     movieOutput.startRecording(to: outputFileURL, recordingDelegate: self)
                     startTimer()
                     print("Recording resumed.")
@@ -375,26 +416,17 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
                 if !videoSegments.isEmpty {
                     print("Cannot rotate camera while segments are pending merge. Merging now.")
                     mergeVideoSegments()
-                } else {
-                    captureSession.beginConfiguration()
-                    for input in captureSession.inputs {
-                        if let currentInput = input as? AVCaptureDeviceInput {
-                            captureSession.removeInput(currentInput)
-                            break
-                        }
-                    }
-                    currentCamera = (currentCamera?.position == .back) ? frontCamera : backCamera
-                    if let newInput = try? AVCaptureDeviceInput(device: currentCamera!) {
-                        if captureSession.canAddInput(newInput) {
-                            captureSession.addInput(newInput)
-                        }
-                    }
-                    captureSession.commitConfiguration()
-                    btnReload.image = UIImage(named: "cameraRotate")
-                    print("Camera rotated in video mode (not recording).")
                 }
+                
+                // Reconfigure session for camera switch in video mode (when not recording)
+                currentCamera = (currentCamera?.position == .back) ? frontCamera : backCamera
+                setupPreviewLayer() // Reconfigure the session for the new camera
+                btnReload.image = UIImage(named: "cameraRotate")
+                print("Camera rotated in video mode (not recording).")
             }
         }
+        // Always restart the session after making changes
+        captureSession.startRunning()
     }
     
     func startTimer() {
@@ -438,6 +470,27 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
         imgArr.append(image)
     }
 
+    // Helper to determine photo output orientation
+    func photoOutputOrientation() -> AVCaptureVideoOrientation? {
+        switch UIDevice.current.orientation {
+        case .portrait: return .portrait
+        case .portraitUpsideDown: return .portraitUpsideDown
+        case .landscapeLeft: return .landscapeRight // iOS quirk
+        case .landscapeRight: return .landscapeLeft // iOS quirk
+        default: return nil
+        }
+    }
+    
+    // Helper to determine video output orientation
+    func videoOutputOrientation() -> AVCaptureVideoOrientation? {
+        switch UIDevice.current.orientation {
+        case .portrait: return .portrait
+        case .portraitUpsideDown: return .portraitUpsideDown
+        case .landscapeLeft: return .landscapeRight // iOS quirk for video
+        case .landscapeRight: return .landscapeLeft // iOS quirk for video
+        default: return nil
+        }
+    }
 }
 
 extension CameraViewController: AVCapturePhotoCaptureDelegate {
@@ -448,34 +501,68 @@ extension CameraViewController: AVCapturePhotoCaptureDelegate {
         }
         
         guard let imageData = photo.fileDataRepresentation() else {
-                    print("Failed to get image data from AVCapturePhoto.")
-                    return
-                }
-
-                var capturedImage = UIImage(data: imageData)
-
-                if let image = capturedImage, currentCamera == frontCamera {
-                    if let ciImage = CIImage(data: imageData) {
-                        let context = CIContext(options: nil)
-                        if let cgImage = context.createCGImage(ciImage, from: ciImage.extent) {
-                            capturedImage = UIImage(cgImage: cgImage, scale: image.scale, orientation: .leftMirrored)
-                        }
+            print("Failed to get image data from AVCapturePhoto.")
+            return
+        }
+        
+        var capturedImage = UIImage(data: imageData)
+        
+        // Adjust orientation and mirroring for front camera
+        if let image = capturedImage, currentCamera?.position == .front {
+            // Apply mirroring and correct orientation if needed
+            if let ciImage = CIImage(data: imageData) {
+                let context = CIContext(options: nil)
+                if let cgImage = context.createCGImage(ciImage, from: ciImage.extent) {
+                    // Determine the correct orientation based on device orientation
+                    let orientation: UIImage.Orientation
+                    switch UIDevice.current.orientation {
+                    case .portrait:
+                        orientation = .leftMirrored // This makes front camera photos appear correct in portrait
+                    case .landscapeLeft:
+                        orientation = .upMirrored
+                    case .landscapeRight:
+                        orientation = .downMirrored
+                    case .portraitUpsideDown:
+                        orientation = .rightMirrored
+                    default:
+                        orientation = .upMirrored // Fallback or handle appropriately
                     }
+                    capturedImage = UIImage(cgImage: cgImage, scale: image.scale, orientation: orientation)
                 }
-
-                guard let finalImage = capturedImage else {
-                    print("Failed to create final UIImage after processing.")
-                    return
+            }
+        } else if let image = capturedImage, currentCamera?.position == .back {
+            // For back camera, ensure correct orientation is applied based on device
+            if let ciImage = CIImage(data: imageData) {
+                let context = CIContext(options: nil)
+                if let cgImage = context.createCGImage(ciImage, from: ciImage.extent) {
+                    let orientation: UIImage.Orientation
+                    switch UIDevice.current.orientation {
+                    case .portrait:
+                        orientation = .up
+                    case .landscapeLeft:
+                        orientation = .left
+                    case .landscapeRight:
+                        orientation = .right
+                    case .portraitUpsideDown:
+                        orientation = .down
+                    default:
+                        orientation = .up
+                    }
+                    capturedImage = UIImage(cgImage: cgImage, scale: image.scale, orientation: orientation)
                 }
+            }
+        }
         
-
-                UIImageWriteToSavedPhotosAlbum(finalImage, nil, nil, nil)
-                print("Photo captured successfully and saved to album!")
-
-                btnimageView.image = finalImage
-                imgArr.append(finalImage)
-
+        guard let finalImage = capturedImage else {
+            print("Failed to create final UIImage after processing.")
+            return
+        }
         
+        UIImageWriteToSavedPhotosAlbum(finalImage, nil, nil, nil)
+        print("Photo captured successfully and saved to album!")
+        
+        btnimageView.image = finalImage
+        imgArr.append(finalImage)
         
         if flashon {
             if let device = currentCamera, device.hasTorch {
@@ -484,7 +571,7 @@ extension CameraViewController: AVCapturePhotoCaptureDelegate {
                     device.torchMode = .off
                     device.unlockForConfiguration()
                     flashimgView.image = UIImage(named: "flash-off")
-                    flashon = false
+                    flashon = false // Reset flash state visually
                 } catch {
                     print("Error turning off torch after photo capture: \(error)")
                 }
@@ -725,17 +812,20 @@ extension CameraViewController {
                                 }
                             }
                         }
-                        
                     case .failed:
-                        if let error = exportSession.error as NSError? {
-                            print("Video merging failed: \(error.localizedDescription), UserInfo: \(error.userInfo)")
+                        print("Video merging failed: \(exportSession.error?.localizedDescription ?? "Unknown error")")
+                        if let exportError = exportSession.error as NSError? {
+                            print("Export error code: \(exportError.code)")
+                            print("Export error domain: \(exportError.domain)")
+                            if let underlyingError = exportError.userInfo[NSUnderlyingErrorKey] as? NSError {
+                                print("Underlying error: \(underlyingError.localizedDescription)")
+                            }
                         }
-                        self.cleanupTemporaryFiles() // Clean up on failure
+                        self.cleanupTemporaryFiles()
                     case .cancelled:
                         print("Video merging cancelled.")
-                        self.cleanupTemporaryFiles() // Clean up on cancel
+                        self.cleanupTemporaryFiles()
                     default:
-                        print("Video merging status: \(exportSession.status.rawValue)")
                         break
                     }
                 }
@@ -743,46 +833,16 @@ extension CameraViewController {
         }
     }
     
+    // Helper function to clean up temporary video segments
     func cleanupTemporaryFiles() {
-        self.videoSegments.forEach { url in
+        for url in videoSegments {
             do {
                 try FileManager.default.removeItem(at: url)
-                print("Deleted temporary segment file: \(url.lastPathComponent)")
+                print("Cleaned up temporary file: \(url.lastPathComponent)")
             } catch {
-                print("Error deleting temporary segment file: \(error.localizedDescription)")
+                print("Error cleaning up temporary file \(url.lastPathComponent): \(error.localizedDescription)")
             }
         }
-        self.videoSegments.removeAll()
-        self.didPauseDuringRecording = false
-    }
-}
-extension CameraViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
-    @objc func openGallary(tapgestureRecognizer: UITapGestureRecognizer) {
-        
-        if !imgArr.isEmpty {
-            if let nextVC = storyboard?.instantiateViewController(withIdentifier: "PhotoCollectionViewController") as? PhotoCollectionViewController {
-                nextVC.receivedImages = imgArr
-                self.navigationController?.pushViewController(nextVC, animated: true)
-                return
-            }
-        }
-        if !recordedVideos.isEmpty {
-            if let videoCollectionVC = storyboard?.instantiateViewController(withIdentifier: "VideoCollectionViewController") as? VideoCollectionViewController {
-                videoCollectionVC.videoURLs = recordedVideos
-                self.navigationController?.pushViewController(videoCollectionVC, animated: true)
-                return
-            }
-        }
-        
-        print("No photos or videos recorded yet to open gallery.")
-        let alert = UIAlertController(title: "No Media", message: "Capture some photos or videos first!", preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
-        present(alert, animated: true, completion: nil)
-    }
-    
-    func setupGesture() {
-        btnimageView.isUserInteractionEnabled = true
-        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(openGallary))
-        btnimageView.addGestureRecognizer(tapGesture)
+        videoSegments.removeAll()
     }
 }

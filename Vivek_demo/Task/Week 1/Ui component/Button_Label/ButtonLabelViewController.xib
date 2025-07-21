@@ -71,6 +71,9 @@
                             <buttonConfiguration key="configuration" style="plain">
                                 <backgroundConfiguration key="background" image="back"/>
                             </buttonConfiguration>
+                            <connections>
+                                <action selector="btnBack:" destination="-1" eventType="touchUpInside" id="boj-3Q-ykg"/>
+                            </connections>
                         </button>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Button / Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="H7F-lq-NgJ">
                             <rect key="frame" x="122.33333333333333" y="10" width="148.66666666666669" height="30"/>

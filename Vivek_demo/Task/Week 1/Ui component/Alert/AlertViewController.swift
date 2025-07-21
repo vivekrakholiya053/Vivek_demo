@@ -28,7 +28,11 @@ class AlertViewController: UIViewController {
         self.present(alert, animated: true)
         
     }
-
+    
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
     @IBAction func btnActionSheet(_ sender: UIButton) {
         let alert = UIAlertController(title: "Alert Box", message: "Are sure want to delete?", preferredStyle: .actionSheet)
         

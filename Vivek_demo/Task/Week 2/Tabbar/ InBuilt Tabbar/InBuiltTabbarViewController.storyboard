@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -21,7 +21,7 @@
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="s3z-AR-lF3">
-                                        <rect key="frame" x="0.0" y="0.0" width="393" height="50"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="36"/>
                                         <subviews>
                                             <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="44D-go-cTY">
                                                 <rect key="frame" x="8" y="11" width="38" height="28"/>
@@ -35,7 +35,7 @@
                                                 </connections>
                                             </button>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Custom Tabbar" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="WOT-2V-Qtr">
-                                                <rect key="frame" x="114.66666666666669" y="10" width="164" height="30"/>
+                                                <rect key="frame" x="114.66666666666669" y="210" width="164" height="30"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="25"/>
                                                 <nil key="textColor"/>
                                                 <nil key="highlightedColor"/>
@@ -43,13 +43,11 @@
                                         </subviews>
                                         <viewLayoutGuide key="safeArea" id="V5F-i5-R3G"/>
                                         <constraints>
-                                            <constraint firstAttribute="height" constant="50" id="DMf-wI-pUq"/>
                                             <constraint firstAttribute="bottom" secondItem="44D-go-cTY" secondAttribute="bottom" constant="11" id="LI8-KN-XDF"/>
-                                            <constraint firstItem="WOT-2V-Qtr" firstAttribute="top" secondItem="V5F-i5-R3G" secondAttribute="top" constant="10" id="eSj-d5-xDX"/>
+                                            <constraint firstItem="WOT-2V-Qtr" firstAttribute="top" secondItem="V5F-i5-R3G" secondAttribute="top" constant="92" id="VjP-qy-z3a"/>
                                             <constraint firstItem="WOT-2V-Qtr" firstAttribute="centerX" secondItem="s3z-AR-lF3" secondAttribute="centerX" id="hxP-12-qM5"/>
                                             <constraint firstItem="44D-go-cTY" firstAttribute="leading" secondItem="s3z-AR-lF3" secondAttribute="leading" constant="8" id="qX4-2h-DDj"/>
                                             <constraint firstItem="44D-go-cTY" firstAttribute="top" secondItem="s3z-AR-lF3" secondAttribute="top" constant="11" id="vb4-08-DQw"/>
-                                            <constraint firstItem="V5F-i5-R3G" firstAttribute="bottom" secondItem="WOT-2V-Qtr" secondAttribute="bottom" constant="10" id="wIR-vb-wyk"/>
                                         </constraints>
                                     </view>
                                 </subviews>
@@ -63,7 +61,7 @@
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rRR-qf-5Fa">
-                                <rect key="frame" x="10" y="748" width="373" height="60"/>
+                                <rect key="frame" x="10" y="714" width="373" height="60"/>
                                 <subviews>
                                     <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="P4c-zy-Rne">
                                         <rect key="frame" x="0.0" y="0.0" width="373" height="60"/>
@@ -249,7 +247,7 @@
                             </buttonConfiguration>
                         </button>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Custom Tabbar" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RJf-mC-q9l">
-                            <rect key="frame" x="114.66666666666669" y="69" width="164" height="30"/>
+                            <rect key="frame" x="114.66666666666669" y="128" width="164" height="30"/>
                             <fontDescription key="fontDescription" type="system" pointSize="25"/>
                             <nil key="textColor"/>
                             <nil key="highlightedColor"/>
@@ -288,7 +286,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Zpn-Zs-PwD">
-                                <rect key="frame" x="0.0" y="59" width="393" height="50"/>
+                                <rect key="frame" x="0.0" y="118" width="393" height="50"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tqX-zm-UJq">
                                         <rect key="frame" x="8" y="11" width="38" height="28"/>
@@ -345,7 +343,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="OWL-Lb-BkF">
-                                <rect key="frame" x="0.0" y="59" width="393" height="50"/>
+                                <rect key="frame" x="0.0" y="118" width="393" height="50"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1b3-K0-BdQ">
                                         <rect key="frame" x="8" y="11" width="38" height="28"/>
@@ -402,7 +400,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PzY-Rb-cP8">
-                                <rect key="frame" x="0.0" y="59" width="393" height="50"/>
+                                <rect key="frame" x="0.0" y="118" width="393" height="50"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="mu7-Cx-dfE">
                                         <rect key="frame" x="8" y="11" width="38" height="28"/>
@@ -459,7 +457,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Ahx-vC-S31">
-                                <rect key="frame" x="0.0" y="59" width="393" height="50"/>
+                                <rect key="frame" x="0.0" y="118" width="393" height="50"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="h1n-dF-3qd">
                                         <rect key="frame" x="8" y="11" width="38" height="28"/>
@@ -509,7 +507,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="FIl-OB-Syx">
-                                <rect key="frame" x="0.0" y="59" width="393" height="50"/>
+                                <rect key="frame" x="0.0" y="118" width="393" height="50"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gpg-2n-h2g">
                                         <rect key="frame" x="8" y="11" width="38" height="28"/>

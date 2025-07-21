@@ -40,6 +40,9 @@
                             <buttonConfiguration key="configuration" style="plain">
                                 <backgroundConfiguration key="background" image="back"/>
                             </buttonConfiguration>
+                            <connections>
+                                <action selector="btnBack:" destination="-1" eventType="touchUpInside" id="npV-nX-3uL"/>
+                            </connections>
                         </button>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="CollectionView" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="a35-20-tDo">
                             <rect key="frame" x="117.00000000000001" y="10" width="159.33333333333337" height="30"/>

@@ -14,7 +14,11 @@ class NavigationBarViewController: UIViewController {
 
 
     }
-
+    
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
     @IBAction func btnAdd(_ sender: UIBarButtonItem) {
         let addUser = UIAction(title: "Add User",image: UIImage(systemName: "plus")){
             _ in

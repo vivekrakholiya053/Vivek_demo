@@ -22,7 +22,10 @@
             
         }
 
-
+        @IBAction func btnBack(_ sender: UIButton) {
+            self.navigationController?.popViewController(animated: true)
+        }
+        
         func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
             return Arr.count
         }
@@ -42,17 +45,6 @@
             let index = tableView.cellForRow(at: indexPath)
             index?.contentView.backgroundColor = .white
         }
-        
-        
-//        func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-//            if indexPath.row == 0
-//            {
-//                return 150
-//            }
-//            else{
-//                return 60
-//            }
-//        }
         
         func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
             let deleteAction  = UIContextualAction(style: .destructive, title: "Delete"){ _,_,_ in}

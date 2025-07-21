@@ -29,8 +29,7 @@ class NavigationViewController: UIViewController {
     
     @IBAction func btnNavigate(_ sender: UIButton) {
         let secondVc = SecondViewController()
-        let secondController = UINavigationController(rootViewController: secondVc)
-        secondController.modalPresentationStyle = .fullScreen
-        self.present(secondController, animated: true)
+        
+        self.navigationController?.pushViewController(secondVc, animated: true)
     }
 }

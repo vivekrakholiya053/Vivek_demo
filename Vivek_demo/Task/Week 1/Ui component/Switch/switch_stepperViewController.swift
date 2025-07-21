@@ -28,6 +28,9 @@ class switch_stepperViewController: UIViewController, UITabBarDelegate {
     }
 
 
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
     
     @IBAction func btnSwitch(_ sender: UISwitch) {
         

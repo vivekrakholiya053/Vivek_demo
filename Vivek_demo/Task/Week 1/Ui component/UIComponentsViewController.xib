@@ -127,7 +127,7 @@
                                                 <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             </buttonConfiguration>
                                             <connections>
-                                                <action selector="btnTable:" destination="-1" eventType="touchUpInside" id="Tah-jV-drr"/>
+                                                <action selector="btnTable:" destination="-1" eventType="touchUpInside" id="snw-NK-Hg3"/>
                                             </connections>
                                         </button>
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="r6k-Uq-yvG">

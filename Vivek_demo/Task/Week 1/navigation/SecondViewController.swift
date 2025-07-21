@@ -19,7 +19,7 @@ class SecondViewController: UIViewController {
    
     @IBAction func btnPop(_ sender: UIButton) {
         
-        self.dismiss(animated: true, completion: nil)
+        self.navigationController?.popViewController(animated: true)
     }
     
 }

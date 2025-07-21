@@ -17,7 +17,10 @@ class ButtonLabelViewController: UIViewController {
 
     }
 
-
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
     @IBAction func btnIncrement(_ sender: UIButton) {
         count += 1
         lbl.text = "Value = \(count)"

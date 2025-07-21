@@ -84,6 +84,9 @@ class TextFieldViewController: UIViewController ,UITextFieldDelegate{
 
     
         
-
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
 
 }

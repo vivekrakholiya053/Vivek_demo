@@ -23,7 +23,10 @@ class ImageViewController: UIViewController{
         openGallary()
     }
     
-
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
 }
 
 extension ImageViewController:UIImagePickerControllerDelegate & UINavigationControllerDelegate

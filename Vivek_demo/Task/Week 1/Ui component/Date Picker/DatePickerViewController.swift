@@ -39,6 +39,9 @@ class DatePickerViewController: UIViewController {
         }
     }
     
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
     
     @IBAction func dateTapped(_ sender: UIDatePicker) {
         let formatter = DateFormatter()
