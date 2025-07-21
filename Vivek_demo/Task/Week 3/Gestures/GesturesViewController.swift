@@ -56,4 +56,11 @@ class GesturesViewController: UIViewController {
         }
     }
     
+    
+    @IBAction func btnEdge(_ sender: UIButton) {
+        if let edgeVC = self.storyboard?.instantiateViewController(withIdentifier: "EdgeSwipeViewController") as? EdgeSwipeViewController
+        {
+            self.navigationController?.pushViewController(edgeVC, animated: true)
+        }
+    }
 }

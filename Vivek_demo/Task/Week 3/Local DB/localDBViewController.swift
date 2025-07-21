@@ -109,51 +109,51 @@ class localDBViewController: UIViewController,UITextFieldDelegate {
         self.present(errorAlert, animated: true)
     }
     
-    @IBAction func btnDownload(_ sender: UIButton) {
-        let index = sender.tag
-            let selectedFile = filesDetails[index]
-
-            guard let fileName = selectedFile.fileName, let fileContent = selectedFile.fileContent else {
-                print("Invalid file data")
-                return
-            }
-
-            // Simulated download using timer
-            var progress = 0
-            Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { timer in
-                progress += 10
-                self.showDownloadProgressNotification(progress: progress)
-
-                if progress >= 100 {
-                    timer.invalidate()
-
-                    let fileManager = FileManager.default
-                    let documentsURL = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first!
-                    let fileURL = documentsURL.appendingPathComponent("\(fileName).txt")
-
-                    do {
-                        try fileContent.write(to: fileURL, atomically: true, encoding: .utf8)
-                        print("File saved at: \(fileURL.path)")
-
-                        // Final notification
-                        let content = UNMutableNotificationContent()
-                        content.title = "Download Complete"
-                        content.body = "\(fileName).txt saved to Files"
-                        content.sound = .default
-
-                        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
-                        UNUserNotificationCenter.current().add(request, withCompletionHandler: nil)
-
-                        // Share file
-                        let activityVC = UIActivityViewController(activityItems: [fileURL], applicationActivities: nil)
-                        self.present(activityVC, animated: true)
-
-                    } catch {
-                        print("Error writing file: \(error)")
-                    }
-                }
-            }
-    }
+//    @IBAction func btnDownload(_ sender: UIButton) {
+//        let index = sender.tag
+//            let selectedFile = filesDetails[index]
+//
+//            guard let fileName = selectedFile.fileName, let fileContent = selectedFile.fileContent else {
+//                print("Invalid file data")
+//                return
+//            }
+//
+//            // Simulated download using timer
+//            var progress = 0
+//            Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { timer in
+//                progress += 10
+//                self.showDownloadProgressNotification(progress: progress)
+//
+//                if progress >= 100 {
+//                    timer.invalidate()
+//
+//                    let fileManager = FileManager.default
+//                    let documentsURL = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first!
+//                    let fileURL = documentsURL.appendingPathComponent("\(fileName).txt")
+//
+//                    do {
+//                        try fileContent.write(to: fileURL, atomically: true, encoding: .utf8)
+//                        print("File saved at: \(fileURL.path)")
+//
+//                        // Final notification
+//                        let content = UNMutableNotificationContent()
+//                        content.title = "Download Complete"
+//                        content.body = "\(fileName).txt saved to Files"
+//                        content.sound = .default
+//
+//                        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
+//                        UNUserNotificationCenter.current().add(request, withCompletionHandler: nil)
+//
+//                        // Share file
+//                        let activityVC = UIActivityViewController(activityItems: [fileURL], applicationActivities: nil)
+//                        self.present(activityVC, animated: true)
+//
+//                    } catch {
+//                        print("Error writing file: \(error)")
+//                    }
+//                }
+//            }
+//    }
     
    
 }
@@ -172,8 +172,8 @@ extension localDBViewController:UITableViewDelegate,UITableViewDataSource
         } else {
             cell.lblFiles.text = "Unnamed File.txt"
         }
-//        cell.btnDownload.tag = indexPath.row
-//        cell.btnDownload.addTarget(self, action: #selector(downloadFile(_:)), for: .touchUpInside)
+        cell.btnDownload.tag = indexPath.row
+        cell.btnDownload.addTarget(self, action: #selector(downloadFile(_:)), for: .touchUpInside)
         return cell
     }
     
@@ -197,42 +197,42 @@ extension localDBViewController:UITableViewDelegate,UITableViewDataSource
         self.navigationController?.pushViewController(updateFileVc, animated: true)
     }
     
-//    @objc func downloadFile(_ sender: UIButton) {
-//        let index = sender.tag
-//        let selectedFile = filesDetails[index]
-//        
-//        guard let fileName = selectedFile.fileName, let fileContent = selectedFile.fileContent else {
-//            print("Invalid file data")
-//            return
-//        }
-//        
-//        let fileManager = FileManager.default
-//        let documentsURL = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first!
-//        let fileURL = documentsURL.appendingPathComponent("\(fileName).txt")
-//        
-//        do {
-//            try fileContent.write(to: fileURL, atomically: true, encoding: .utf8)
-//            print("File saved at: \(fileURL.path)")
-//            
-//            let activityVC = UIActivityViewController(activityItems: [fileURL], applicationActivities: nil)
-//            self.present(activityVC, animated: true)
-//            
-//        } catch {
-//            print("Error writing file: \(error)")
-//        }
-//    }
+    @objc func downloadFile(_ sender: UIButton) {
+        let index = sender.tag
+        let selectedFile = filesDetails[index]
+        
+        guard let fileName = selectedFile.fileName, let fileContent = selectedFile.fileContent else {
+            print("Invalid file data")
+            return
+        }
+        
+        let fileManager = FileManager.default
+        let documentsURL = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first!
+        let fileURL = documentsURL.appendingPathComponent("\(fileName).txt")
+        
+        do {
+            try fileContent.write(to: fileURL, atomically: true, encoding: .utf8)
+            print("File saved at: \(fileURL.path)")
+            
+            let activityVC = UIActivityViewController(activityItems: [fileURL], applicationActivities: nil)
+            self.present(activityVC, animated: true)
+            
+        } catch {
+            print("Error writing file: \(error)")
+        }
+    }
 
     
-    func showDownloadProgressNotification(progress: Int) {
-        let content = UNMutableNotificationContent()
-        content.title = "Downloading File"
-        content.body = "Progress: \(progress)%"
-        content.sound = .default
-        content.threadIdentifier = "fileDownload"
-
-        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
-        UNUserNotificationCenter.current().add(request, withCompletionHandler: nil)
-    }
+//    func showDownloadProgressNotification(progress: Int) {
+//        let content = UNMutableNotificationContent()
+//        content.title = "Downloading File"
+//        content.body = "Progress: \(progress)%"
+//        content.sound = .default
+//        content.threadIdentifier = "fileDownload"
+//
+//        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
+//        UNUserNotificationCenter.current().add(request, withCompletionHandler: nil)
+//    }
     
 
 }

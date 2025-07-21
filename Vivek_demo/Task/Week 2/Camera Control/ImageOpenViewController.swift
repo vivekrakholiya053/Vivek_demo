@@ -20,5 +20,8 @@ class ImageOpenViewController: UIViewController {
     }
     
 
-
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
 }

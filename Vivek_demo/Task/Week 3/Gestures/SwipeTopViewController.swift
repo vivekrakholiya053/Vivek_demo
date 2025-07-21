@@ -9,6 +9,7 @@ import UIKit
 
 class SwipeTopViewController: UIViewController {
 
+    @IBOutlet weak var imgView: UIImageView!
     override func viewDidLoad() {
         super.viewDidLoad()
         navigationController?.setNavigationBarHidden(true, animated: true)
@@ -17,22 +18,22 @@ class SwipeTopViewController: UIViewController {
         let swipeTop = UISwipeGestureRecognizer(target: self, action: #selector(swipeTop(sender:)))
         swipeTop.direction = .up
         swipeTop.numberOfTouchesRequired = 1
-        self.view.addGestureRecognizer(swipeTop)
+        imgView.addGestureRecognizer(swipeTop)
         
         let swipeRight = UISwipeGestureRecognizer(target: self, action: #selector(swiprRight(sender:)))
         swipeRight.direction = .right
         swipeRight.numberOfTouchesRequired = 1
-        self.view.addGestureRecognizer(swipeRight)
-        
+        imgView.addGestureRecognizer(swipeRight)
+
         let swipeLeft = UISwipeGestureRecognizer(target: self, action: #selector(swipeLeft(sender:)))
         swipeLeft.direction = .left
         swipeLeft.numberOfTouchesRequired = 1
-        self.view.addGestureRecognizer(swipeLeft)
-        
+        imgView.addGestureRecognizer(swipeLeft)
+
         let swipeDown = UISwipeGestureRecognizer(target: self, action: #selector(swipeDown(sender:)))
         swipeDown.direction = .down
         swipeDown.numberOfTouchesRequired = 1
-        self.view.addGestureRecognizer(swipeDown)
+        imgView.addGestureRecognizer(swipeDown)
     }
 
     @objc func swipeTop(sender : UISwipeGestureRecognizer)

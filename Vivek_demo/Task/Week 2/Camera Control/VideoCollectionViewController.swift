@@ -1,20 +1,62 @@
 import UIKit
-import AVFoundation // For generating video thumbnails
-import AVKit // For playing videos
+import AVFoundation
+import AVKit
+
 
 class VideoCollectionViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout {
 
     @IBOutlet weak var collectionView: UICollectionView!
-    var videoURLs: [URL] = [] // This array will hold the video URLs passed from CameraViewController
+    var videoURLs: [URL] = []
+    var receivedImages = [UIImage]()
+    var onThumbnailsLoaded: (() -> Void)?
 
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         collectionView.delegate = self
         collectionView.dataSource = self
         navigationItem.setHidesBackButton(true, animated: true)
-        collectionView.register(UINib(nibName: "VideoCollectionViewCell", bundle: nil), forCellWithReuseIdentifier: "VideoCell")
+        if let layout = collectionView.collectionViewLayout as? UICollectionViewFlowLayout {
+            layout.estimatedItemSize = .zero
+        }
+
     }
-    
+
+    @IBAction func btnCancel(_ sender: UIBarButtonItem) {
+        self.navigationController?.popViewController(animated: true)
+    }
+
+    @IBAction func btnPhotos(_ sender: UIButton) {
+        print("btn Photos clicked..!")
+
+        guard let photoVc = self.storyboard?.instantiateViewController(identifier: "PhotoCollectionViewController") as? PhotoCollectionViewController else {
+            print("Error: Could not instantiate PhotoCollectionViewController. Check its Storyboard ID.")
+            return
+        }
+        var capturedPhotos: [UIImage] = []
+
+        if let cameraVC = self.navigationController?.viewControllers.first(where: { $0 is CameraViewController }) as? CameraViewController {
+            capturedPhotos = cameraVC.imgArr
+        } else {
+           
+            if !receivedImages.isEmpty {
+                capturedPhotos = receivedImages
+            }
+        }
+
+        if capturedPhotos.isEmpty {
+            print("No photos found to display.")
+            let alert = UIAlertController(title: "No Photos", message: "No photos have been captured yet.", preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
+            present(alert, animated: true, completion: nil)
+            return
+        }
+
+        photoVc.receivedImages = capturedPhotos
+
+        self.navigationController?.pushViewController(photoVc, animated: true)
+    }
+
 
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         return videoURLs.count
@@ -22,17 +64,23 @@ class VideoCollectionViewController: UIViewController, UICollectionViewDataSourc
 
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "VideoCell", for: indexPath) as! VideoCollectionViewCell
-        let videoURL = videoURLs[indexPath.row]
-        
-        DispatchQueue.global().async {
-            if let thumbnail = self.generateThumbnail(for: videoURL) {
-                DispatchQueue.main.async {
-                    cell.imageView.image = thumbnail
+            let videoURL = videoURLs[indexPath.row]
+            
+            DispatchQueue.global().async {
+                if let thumbnail = self.generateThumbnail(for: videoURL) {
+                    DispatchQueue.main.async {
+                        cell.imageView.image = thumbnail
+                        
+                        if indexPath.row == self.videoURLs.count - 1 {
+                            self.onThumbnailsLoaded?()
+                            self.onThumbnailsLoaded = nil
+                        }
+                    }
                 }
-            }
         }
         return cell
     }
+    
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         let videoURL = videoURLs[indexPath.row]
@@ -60,7 +108,7 @@ class VideoCollectionViewController: UIViewController, UICollectionViewDataSourc
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
         let itemsPerRow: CGFloat = 4
         let spacing: CGFloat = 2
-        let totalSpacing = (itemsPerRow - 1) * spacing + 30
+        let totalSpacing = (itemsPerRow - 1) * spacing + 30 
         let width = (collectionView.bounds.width - totalSpacing) / itemsPerRow
         return CGSize(width: width, height: width)
     }

@@ -3,15 +3,11 @@ import AVFoundation
 import MobileCoreServices
 
 class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVCaptureFileOutputRecordingDelegate {
-
-    func didSaveVideo(url: URL) {
-        // This function body is intentionally left empty as per the original snippet,
-        // assuming 'recordedVideos' array is managed elsewhere upon video save/merge.
-    }
-
+    
+    
     var imgArr: [UIImage] = []
     var recordedVideos: [URL] = []
-
+    
     @IBOutlet weak var btnBack: UIButton!
     @IBOutlet weak var flashimgView: UIImageView!
     @IBOutlet weak var btnReload: UIImageView!
@@ -22,7 +18,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
     @IBOutlet weak var optionView: UIStackView!
     @IBOutlet weak var cameraView: UIView!
     @IBOutlet weak var lblTimer: UILabel!
-
+    
     var movieOutput = AVCaptureMovieFileOutput()
     let captureSession = AVCaptureSession()
     var videoandImageReview = UIImagePickerController()
@@ -45,7 +41,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
     var videoDevice: AVCaptureDevice?
     var videoSegments: [URL] = []
     var didPauseDuringRecording: Bool = false
-
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         navigationController?.setNavigationBarHidden(true, animated: true)
@@ -55,11 +51,11 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
         setupPreviewLayer()
         startRunningCaptureSession()
     }
-
+    
     @IBAction func btnBack(_ sender: UIButton) {
         self.navigationController?.popViewController(animated: true)
     }
-
+    
     func setupDevice() {
         let deviceDiscoverySession = AVCaptureDevice.DiscoverySession(deviceTypes: [.builtInWideAngleCamera], mediaType: AVMediaType.video, position: .unspecified)
         let devices = deviceDiscoverySession.devices
@@ -72,29 +68,29 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
         }
         currentCamera = backCamera
     }
-
+    
     func setUpCapyureSession() {
         captureSession.sessionPreset = AVCaptureSession.Preset.high
     }
-
+    
     func setupPreviewLayer() {
         do {
             let captureDeviceInput = try AVCaptureDeviceInput(device: currentCamera!)
-
+            
             for input in captureSession.inputs {
                 captureSession.removeInput(input)
             }
             for output in captureSession.outputs {
                 captureSession.removeOutput(output)
             }
-
+            
             if captureSession.canAddInput(captureDeviceInput) {
                 captureSession.addInput(captureDeviceInput)
             } else {
                 print("Failed to add video input.")
                 return
             }
-
+            
             if let audioDevice = AVCaptureDevice.default(for: .audio) {
                 do {
                     let audioInput = try AVCaptureDeviceInput(device: audioDevice)
@@ -109,30 +105,30 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
             } else {
                 print("No default audio device found.")
             }
-
+            
             photoOutput = AVCapturePhotoOutput()
             if captureSession.canAddOutput(photoOutput!) {
                 captureSession.addOutput(photoOutput!)
             } else {
                 print("Failed to add photo output.")
             }
-
+            
             if captureSession.canAddOutput(movieOutput) {
                 captureSession.addOutput(movieOutput)
             } else {
                 print("Failed to add movie output.")
             }
-
+            
             cameraPreviewLayer = AVCaptureVideoPreviewLayer(session: captureSession)
             view.layer.addSublayer(cameraPreviewLayer!)
             cameraPreviewLayer?.videoGravity = .resizeAspectFill
             cameraPreviewLayer?.frame = view.layer.frame
-
+            
         } catch {
             print("Error setting up preview layer or inputs: \(error.localizedDescription)")
         }
     }
-
+    
     func startRunningCaptureSession() {
         view.bringSubviewToFront(btnBack)
         view.bringSubviewToFront(optionView)
@@ -142,10 +138,10 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
         view.bringSubviewToFront(lblTimer)
         captureSession.startRunning()
     }
-
+    
     @IBAction func btnCameraTapped(_ sender: UIButton) {
         print("BtnCamera tapped (Photo Mode)")
-
+        
         if isRecording {
             movieOutput.stopRecording()
             isRecording = false
@@ -154,7 +150,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
         } else if !videoSegments.isEmpty {
             mergeVideoSegments()
         }
-
+        
         if let device = currentCamera, device.hasTorch {
             do {
                 try device.lockForConfiguration()
@@ -166,7 +162,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
                 print("Error turning off torch when switching to photo mode: \(error)")
             }
         }
-
+        
         photoTappedImage.setImage(UIImage(systemName: "circle"), for: .normal)
         btnPhoto.tintColor = .yellow
         btnVideo.tintColor = .white
@@ -175,14 +171,14 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
         btnReload.image = (UIImage(named: "cameraRotate"))
         didPauseDuringRecording = false
     }
-
+    
     @IBAction func btnVideoTapped(_ sender: UIButton) {
         print("btnVideo tapp")
         photoTappedImage.setImage(UIImage(named: "button"), for: .normal)
         btnVideo.tintColor = .yellow
         btnPhoto.tintColor = .white
         btnTap = false
-
+        
         if let device = currentCamera, device.hasTorch {
             do {
                 try device.lockForConfiguration()
@@ -195,7 +191,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
             }
         }
     }
-
+    
     @IBAction func btnTapped(_ sender: UIButton) {
         if btnTap {
             if let photoOutput = photoOutput {
@@ -213,10 +209,10 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
                 handleVideoRecording()
                 return
             }
-
+            
             do {
                 try device.lockForConfiguration()
-
+                
                 if !isRecording {
                     if device.hasTorch && device.isTorchAvailable {
                         if flashon {
@@ -225,7 +221,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
                             device.torchMode = .off
                         }
                     }
-
+                    
                     lblTimer.isHidden = false
                     photoTappedImage.setImage(UIImage(named: "redCircle"), for: .normal)
                     let formatter = DateFormatter()
@@ -233,18 +229,18 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
                     let fileName = "output_\(formatter.string(from: Date())).mov"
                     let outputPath = NSTemporaryDirectory().appending(fileName)
                     let outputFileURL = URL(fileURLWithPath: outputPath)
-
+                    
                     if FileManager.default.fileExists(atPath: outputFileURL.path) {
                         try? FileManager.default.removeItem(at: outputFileURL)
                     }
-
+                    
                     movieOutput.startRecording(to: outputFileURL, recordingDelegate: self)
                     isRecording = true
                     isPaused = false
                     startTimer()
                     btnReload.image = UIImage(named: "pause")
                     didPauseDuringRecording = false
-
+                    
                 } else {
                     print("recording stop ho gaya")
                     movieOutput.stopRecording()
@@ -261,7 +257,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
             }
         }
     }
-
+    
     func handleVideoRecording() {
         if !isRecording {
             let formatter = DateFormatter()
@@ -269,18 +265,18 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
             let fileName = "output_\(formatter.string(from: Date())).mov"
             let outputPath = NSTemporaryDirectory().appending(fileName)
             let outputFileURL = URL(fileURLWithPath: outputPath)
-
+            
             if FileManager.default.fileExists(atPath: outputFileURL.path) {
                 try? FileManager.default.removeItem(at: outputFileURL)
             }
-
+            
             movieOutput.startRecording(to: outputFileURL, recordingDelegate: self)
             isRecording = true
             isPaused = false
             startTimer()
             btnReload.image = UIImage(named: "pause")
             didPauseDuringRecording = false
-
+            
         } else {
             movieOutput.stopRecording()
             isRecording = false
@@ -289,14 +285,14 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
             btnReload.image = UIImage(named: "cameraRotate")
         }
     }
-
-
+    
+    
     @IBAction func btnFlash(_ sender: UIButton) {
         if flashon {
             print("flash button off")
             flashimgView.image = UIImage(named: "flash-off")
             flashon = false
-
+            
             if !btnTap && isRecording {
                 if let device = currentCamera, device.hasTorch {
                     do {
@@ -314,7 +310,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
             print("flash button on")
             flashimgView.image = UIImage(named: "flash")
             flashon = true
-
+            
             if !btnTap && isRecording {
                 if let device = currentCamera, device.hasTorch && device.isTorchAvailable {
                     do {
@@ -328,10 +324,10 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
             }
         }
     }
-
+    
     @IBAction func btnRotate(_ sender: UIButton) {
         print("Rotate button tapped")
-
+        
         if btnTap {
             captureSession.beginConfiguration()
             for input in captureSession.inputs {
@@ -340,7 +336,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
                     break
                 }
             }
-
+            
             currentCamera = (currentCamera?.position == .back) ? frontCamera : backCamera
             if let newInput = try? AVCaptureDeviceInput(device: currentCamera!) {
                 if captureSession.canAddInput(newInput) {
@@ -359,11 +355,11 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
                     let fileName = "output_\(formatter.string(from: Date()))_segment.mov"
                     let outputPath = NSTemporaryDirectory().appending(fileName)
                     let outputFileURL = URL(fileURLWithPath: outputPath)
-
+                    
                     if FileManager.default.fileExists(atPath: outputFileURL.path) {
                         try? FileManager.default.removeItem(at: outputFileURL)
                     }
-
+                    
                     movieOutput.startRecording(to: outputFileURL, recordingDelegate: self)
                     startTimer()
                     print("Recording resumed.")
@@ -400,7 +396,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
             }
         }
     }
-
+    
     func startTimer() {
         lblTimer.isHidden = false
         if recordingTimer == nil {
@@ -413,12 +409,12 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
             }
         }
     }
-
+    
     func pauseTimer() {
         recordingTimer?.invalidate()
         recordingTimer = nil
     }
-
+    
     func stopTimer() {
         recordingTimer?.invalidate()
         recordingTimer = nil
@@ -426,7 +422,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
         recordingDuration = 0
         lblTimer.text = "00:00"
     }
-
+    
     func stopVideoPlayback() {
         player?.pause()
         playerLayer?.removeFromSuperlayer()
@@ -436,11 +432,12 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate, AVC
         btnReload.image = (UIImage(named: "cameraRotate"))
         lblTimer.isHidden = true
     }
-
+    
     func didSaveImage(_ image: UIImage) {
         btnimageView.image = image
         imgArr.append(image)
     }
+
 }
 
 extension CameraViewController: AVCapturePhotoCaptureDelegate {
@@ -449,17 +446,37 @@ extension CameraViewController: AVCapturePhotoCaptureDelegate {
             print("Error capturing photo: \(error)")
             return
         }
+        
+        guard let imageData = photo.fileDataRepresentation() else {
+                    print("Failed to get image data from AVCapturePhoto.")
+                    return
+                }
 
-        guard let imageData = photo.fileDataRepresentation(), let capturedImage = UIImage(data: imageData) else {
-            print("Failed to convert Image data to image")
-            return
-        }
+                var capturedImage = UIImage(data: imageData)
 
-        UIImageWriteToSavedPhotosAlbum(capturedImage, nil, nil, nil)
-        print("Photo captured successfully!")
-        btnimageView.image = capturedImage
-        imgArr.append(capturedImage)
+                if let image = capturedImage, currentCamera == frontCamera {
+                    if let ciImage = CIImage(data: imageData) {
+                        let context = CIContext(options: nil)
+                        if let cgImage = context.createCGImage(ciImage, from: ciImage.extent) {
+                            capturedImage = UIImage(cgImage: cgImage, scale: image.scale, orientation: .leftMirrored)
+                        }
+                    }
+                }
 
+                guard let finalImage = capturedImage else {
+                    print("Failed to create final UIImage after processing.")
+                    return
+                }
+        
+
+                UIImageWriteToSavedPhotosAlbum(finalImage, nil, nil, nil)
+                print("Photo captured successfully and saved to album!")
+
+                btnimageView.image = finalImage
+                imgArr.append(finalImage)
+
+        
+        
         if flashon {
             if let device = currentCamera, device.hasTorch {
                 do {
@@ -474,184 +491,185 @@ extension CameraViewController: AVCapturePhotoCaptureDelegate {
             }
         }
     }
-
+    
     func fileOutput(_ output: AVCaptureFileOutput, didFinishRecordingTo outputFileURL: URL, from connections: [AVCaptureConnection], error: (any Error)?) {
         if let error = error {
-            print("Error recording video: \(error)")
-            return
-        }
-
-        print("Video segment recorded to: \(outputFileURL.lastPathComponent)")
-
-        if isRecording || isPaused {
-            videoSegments.append(outputFileURL)
-            print("Segment added to array for merging. Total segments: \(videoSegments.count)")
-        }
-
-        if !isRecording && !isPaused {
-            if didPauseDuringRecording {
-                if !videoSegments.isEmpty {
-                    mergeVideoSegments()
+            print("Error recording video: \(error.localizedDescription)")
+            
+            if let nsError = error as NSError?, nsError.domain == AVFoundationErrorDomain && nsError.code == -11807 {
+                if let underlyingError = nsError.userInfo[NSUnderlyingErrorKey] as? NSError, underlyingError.domain == NSOSStatusErrorDomain, underlyingError.code == -16411 {
+                    DispatchQueue.main.async {
+                        let alert = UIAlertController(title: "Storage Full", message: "There isn't enough free space on your device to continue recording. Please free up some space and try again.", preferredStyle: .alert)
+                        alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
+                        self.present(alert, animated: true, completion: nil)
+                    }
                 } else {
-                    print("Unexpected: Recording stopped with didPauseDuringRecording true but no segments. This should not happen if recording was just stopped.")
+                    DispatchQueue.main.async {
+                        let alert = UIAlertController(title: "Recording Error", message: "Video recording stopped unexpectedly: \(error.localizedDescription)", preferredStyle: .alert)
+                        alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
+                        self.present(alert, animated: true, completion: nil)
+                    }
                 }
             } else {
-                print("Continuous recording stopped. Saving single video: \(outputFileURL.path)")
-                // Instead of only using self.videoURL/recorderdURL, add to the main array
-                self.recordedVideos.append(outputFileURL)
-                UISaveVideoAtPathToSavedPhotosAlbum(outputFileURL.path, nil, nil, nil)
-
-                // Navigate to VideoCollectionViewController after a single video is saved
-                if let videoCollectionVC = self.storyboard?.instantiateViewController(withIdentifier: "VideoCollectionViewController") as? VideoCollectionViewController {
-                    videoCollectionVC.videoURLs = self.recordedVideos // Pass all recorded videos
-                    self.navigationController?.pushViewController(videoCollectionVC, animated: true)
+                DispatchQueue.main.async {
+                    let alert = UIAlertController(title: "Recording Error", message: "An unexpected error occurred during recording: \(error.localizedDescription)", preferredStyle: .alert)
+                    alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
+                    self.present(alert, animated: true, completion: nil)
                 }
-
-                self.videoSegments.removeAll()
-                didPauseDuringRecording = false
             }
+            
+            if let index = videoSegments.firstIndex(of: outputFileURL) {
+                videoSegments.remove(at: index)
+            }
+            return
         }
+        
+        
+        print("Video segment recorded to: \(outputFileURL.lastPathComponent)")
+        
+        videoSegments.append(outputFileURL)
+        print("Segment added to array for merging. Total segments: \(videoSegments.count)")
+        
+        if !isRecording && !isPaused {
+            print("Recording explicitly stopped. Initiating merge.")
+            mergeVideoSegments()
+        } else if isPaused {
+            print("Recording paused. Waiting for next segment or final stop.")
+        } else if isRecording {
+            print("Continuous recording segment finished. Not merging yet.")
+        }
+    }
+}
+
+extension UIImage{
+    static func convert(from ciImage: CIImage) -> UIImage{
+        let context:CIContext = CIContext.init(options: nil)
+        let cgImage:CGImage = context.createCGImage(ciImage, from: ciImage.extent)!
+        let image:UIImage = UIImage.init(cgImage: cgImage)
+        return image
     }
 }
 
 extension CameraViewController {
     func mergeVideoSegments() {
         guard !videoSegments.isEmpty else {
-            print("No video segments to merge. (Guard)")
+            print("No video segments to merge.")
             return
         }
-
+        
         print("Attempting to merge \(videoSegments.count) video segments...")
-
+        
         let composition = AVMutableComposition()
         let videoComposition = AVMutableVideoComposition()
-        var instructions: [AVMutableVideoCompositionInstruction] = []
-        var currentTime = CMTime.zero
-        let dispatchGroup = DispatchGroup()
+        var videoInstructions: [AVMutableVideoCompositionInstruction] = []
+        
         var assetsToMerge: [AVURLAsset] = []
-
         for url in videoSegments {
             let asset = AVURLAsset(url: url)
             assetsToMerge.append(asset)
-            dispatchGroup.enter()
+        }
+        
+        // Use a DispatchGroup to wait for all assets to be loaded
+        let loadingGroup = DispatchGroup()
+        for asset in assetsToMerge {
+            loadingGroup.enter()
             asset.loadValuesAsynchronously(forKeys: ["tracks", "duration"]) {
-                defer { dispatchGroup.leave() }
                 var error: NSError?
-                let tracksStatus = asset.statusOfValue(forKey: "tracks", error: &error)
-                let durationStatus = asset.statusOfValue(forKey: "duration", error: &error)
-
-                if tracksStatus == .failed || durationStatus == .failed {
-                    print("Failed to load tracks/duration for asset at \(url.lastPathComponent): \(error?.localizedDescription ?? "Unknown error")")
-                } else if tracksStatus == .loaded && durationStatus == .loaded {
-                    print("Successfully loaded tracks/duration for asset at \(url.lastPathComponent).")
+                if asset.statusOfValue(forKey: "tracks", error: &error) == .failed ||
+                    asset.statusOfValue(forKey: "duration", error: &error) == .failed {
+                    print("Failed to load tracks/duration for asset at \(asset.url.lastPathComponent): \(error?.localizedDescription ?? "Unknown error")")
                 }
+                loadingGroup.leave()
             }
         }
-
-        dispatchGroup.notify(queue: .main) { [weak self] in
+        
+        loadingGroup.notify(queue: .main) { [weak self] in
             guard let self = self else { return }
+            
             let validAssetsToMerge = assetsToMerge.filter { asset in
-                let tracksLoaded = asset.statusOfValue(forKey: "tracks", error: nil) == .loaded
-                let durationLoaded = asset.statusOfValue(forKey: "duration", error: nil) == .loaded
-                if !tracksLoaded || !durationLoaded {
-                    print("Skipping asset at \(asset.url.lastPathComponent) due to failed loading.")
-                }
-                return tracksLoaded && durationLoaded
+                return asset.statusOfValue(forKey: "tracks", error: nil) == .loaded &&
+                asset.statusOfValue(forKey: "duration", error: nil) == .loaded
             }
-
+            
             guard !validAssetsToMerge.isEmpty else {
                 print("No valid assets to merge after loading. Cannot merge.")
-                self.videoSegments.forEach { url in
-                    do {
-                        try FileManager.default.removeItem(at: url)
-                    } catch {
-                        print("Error deleting problematic temporary segment file: \(error.localizedDescription)")
-                    }
-                }
-                self.videoSegments.removeAll()
-                self.didPauseDuringRecording = false
+                self.cleanupTemporaryFiles() // Clean up invalid segments
                 return
             }
-
+            
             guard let compositionVideoTrack = composition.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid),
                   let compositionAudioTrack = composition.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) else {
                 print("Failed to create mutable composition tracks.")
-                self.videoSegments.forEach { url in
-                    try? FileManager.default.removeItem(at: url)
-                }
-                self.videoSegments.removeAll()
-                self.didPauseDuringRecording = false
+                self.cleanupTemporaryFiles()
                 return
             }
-
+            
+            var currentTime = CMTime.zero
             var maxNaturalSize = CGSize.zero
+            
             for asset in validAssetsToMerge {
                 if let assetVideoTrack = asset.tracks(withMediaType: .video).first {
                     do {
-                        let timeRange = CMTimeRangeMake(start: .zero, duration: assetVideoTrack.timeRange.duration)
+                        let timeRange = CMTimeRange(start: .zero, duration: assetVideoTrack.timeRange.duration)
                         try compositionVideoTrack.insertTimeRange(timeRange, of: assetVideoTrack, at: currentTime)
+                        
                         let instruction = AVMutableVideoCompositionInstruction()
-                        instruction.timeRange = CMTimeRangeMake(start: currentTime, duration: assetVideoTrack.timeRange.duration)
+                        instruction.timeRange = CMTimeRange(start: currentTime, duration: assetVideoTrack.timeRange.duration)
                         let layerInstruction = AVMutableVideoCompositionLayerInstruction(assetTrack: compositionVideoTrack)
+                        
                         let transform = assetVideoTrack.preferredTransform
                         let videoSize = assetVideoTrack.naturalSize
                         let transformedSize = videoSize.applying(transform)
                         let finalVideoSize = CGSize(width: abs(transformedSize.width), height: abs(transformedSize.height))
-
+                        
                         if maxNaturalSize == .zero {
                             maxNaturalSize = finalVideoSize
                         } else {
                             maxNaturalSize.width = max(maxNaturalSize.width, finalVideoSize.width)
                             maxNaturalSize.height = max(maxNaturalSize.height, finalVideoSize.height)
                         }
-
+                        
+                        // Apply the transform for correct orientation
                         layerInstruction.setTransform(transform, at: currentTime)
                         instruction.layerInstructions = [layerInstruction]
-                        instructions.append(instruction)
+                        videoInstructions.append(instruction)
+                        
                     } catch {
                         print("Error inserting video track from \(asset.url.lastPathComponent): \(error.localizedDescription)")
                     }
                 } else {
-                    print("No video track found for asset at \(asset.url.lastPathComponent).")
+                    print("No video track found for asset at \(asset.url.lastPathComponent). This segment might be ignored for video.")
                 }
-
+                
                 if let assetAudioTrack = asset.tracks(withMediaType: .audio).first {
                     do {
-                        try compositionAudioTrack.insertTimeRange(CMTimeRangeMake(start: .zero, duration: assetAudioTrack.timeRange.duration), of: assetAudioTrack, at: currentTime)
+                        try compositionAudioTrack.insertTimeRange(CMTimeRange(start: .zero, duration: assetAudioTrack.timeRange.duration), of: assetAudioTrack, at: currentTime)
                     } catch {
                         print("Error inserting audio track from \(asset.url.lastPathComponent): \(error.localizedDescription)")
                     }
                 } else {
-                    print("No audio track found for asset at \(asset.url.lastPathComponent).")
+                    print("No audio track found for asset at \(asset.url.lastPathComponent). This segment might be ignored for audio.")
                 }
                 currentTime = CMTimeAdd(currentTime, asset.duration)
             }
-
-            if !instructions.isEmpty {
-                videoComposition.instructions = instructions
-                videoComposition.renderSize = maxNaturalSize
-                videoComposition.frameDuration = CMTimeMake(value: 1, timescale: 30)
-                print("Video composition created with render size: \(videoComposition.renderSize) and \(videoComposition.instructions.count) instructions.")
+            
+            if !videoInstructions.isEmpty {
+                videoComposition.instructions = videoInstructions
+                videoComposition.renderSize = maxNaturalSize // Set render size based on the largest segment
+                videoComposition.frameDuration = CMTime(value: 1, timescale: 30) // Assuming 30 FPS
+                print("Video composition created with render size: \(videoComposition.renderSize) and \(videoInstructions.count) instructions.")
             } else {
-                print("No instructions generated, something went wrong with track processing. Cannot merge.")
-                self.videoSegments.forEach { url in
-                    try? FileManager.default.removeItem(at: url)
-                }
-                self.videoSegments.removeAll()
-                self.didPauseDuringRecording = false
+                print("No video instructions generated. Cannot merge video.")
+                self.cleanupTemporaryFiles()
                 return
             }
-
+            
             guard let exportSession = AVAssetExportSession(asset: composition, presetName: AVAssetExportPresetHighestQuality) else {
                 print("Failed to create export session.")
-                self.videoSegments.forEach { url in
-                    try? FileManager.default.removeItem(at: url)
-                }
-                self.videoSegments.removeAll()
-                self.didPauseDuringRecording = false
+                self.cleanupTemporaryFiles()
                 return
             }
-
+            
             exportSession.videoComposition = videoComposition
             let formatter = DateFormatter()
             formatter.dateFormat = "yyyyMMdd_HHmmss"
@@ -661,7 +679,7 @@ extension CameraViewController {
             exportSession.outputURL = outputURL
             exportSession.outputFileType = .mov
             exportSession.shouldOptimizeForNetworkUse = true
-
+            
             if FileManager.default.fileExists(atPath: outputURL.path) {
                 do {
                     try FileManager.default.removeItem(at: outputURL)
@@ -670,48 +688,52 @@ extension CameraViewController {
                     print("Error removing existing file at output path: \(error.localizedDescription)")
                 }
             }
-
+            
             print("Starting video export to: \(outputURL.lastPathComponent)")
             exportSession.exportAsynchronously {
                 DispatchQueue.main.async {
                     switch exportSession.status {
                     case .completed:
                         print("Video merging completed successfully! Saved to: \(outputURL.path)")
-                        // Add merged video to the main array
                         self.recordedVideos.append(outputURL)
                         UISaveVideoAtPathToSavedPhotosAlbum(outputURL.path, nil, nil, nil)
-                        self.videoSegments.forEach { url in
-                            do {
-                                try FileManager.default.removeItem(at: url)
-                                print("Deleted temporary segment file: \(url.lastPathComponent)")
-                            } catch {
-                                print("Error deleting temporary segment file: \(error.localizedDescription)")
+                        self.cleanupTemporaryFiles()
+                        
+                        let activityIndicator = UIActivityIndicatorView(style: .large)
+                        activityIndicator.center = self.view.center
+                        activityIndicator.color = .white
+                        activityIndicator.hidesWhenStopped = true
+                        self.view.addSubview(activityIndicator)
+                        self.view.bringSubviewToFront(activityIndicator)
+                        
+                        DispatchQueue.main.async {
+                            activityIndicator.startAnimating()
+                            
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                                if let videoCollectionVC = self.storyboard?.instantiateViewController(withIdentifier: "VideoCollectionViewController") as? VideoCollectionViewController {
+                                    videoCollectionVC.videoURLs = self.recordedVideos
+                                    
+                                    videoCollectionVC.onThumbnailsLoaded = {
+                                        DispatchQueue.main.async {
+                                            activityIndicator.stopAnimating()
+                                        }
+                                    }
+                                    
+                                    self.navigationController?.pushViewController(videoCollectionVC, animated: true)
+                                } else {
+                                    activityIndicator.stopAnimating()
+                                }
                             }
                         }
-                        self.videoSegments.removeAll()
-                        self.didPauseDuringRecording = false
-
-                        // Navigate to VideoCollectionViewController after merge
-                        if let videoCollectionVC = self.storyboard?.instantiateViewController(withIdentifier: "VideoCollectionViewController") as? VideoCollectionViewController {
-                            videoCollectionVC.videoURLs = self.recordedVideos // Pass all recorded videos
-                            self.navigationController?.pushViewController(videoCollectionVC, animated: true)
-                        }
+                        
                     case .failed:
                         if let error = exportSession.error as NSError? {
                             print("Video merging failed: \(error.localizedDescription), UserInfo: \(error.userInfo)")
                         }
-                        self.videoSegments.forEach { url in
-                            try? FileManager.default.removeItem(at: url)
-                        }
-                        self.videoSegments.removeAll()
-                        self.didPauseDuringRecording = false
+                        self.cleanupTemporaryFiles() // Clean up on failure
                     case .cancelled:
                         print("Video merging cancelled.")
-                        self.videoSegments.forEach { url in
-                            try? FileManager.default.removeItem(at: url)
-                        }
-                        self.videoSegments.removeAll()
-                        self.didPauseDuringRecording = false
+                        self.cleanupTemporaryFiles() // Clean up on cancel
                     default:
                         print("Video merging status: \(exportSession.status.rawValue)")
                         break
@@ -720,18 +742,23 @@ extension CameraViewController {
             }
         }
     }
-}
-
-extension CameraViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
-    @objc func openGallary(tapgestureRecognizer: UITapGestureRecognizer) {
-        if !recordedVideos.isEmpty {
-            if let videoCollectionVC = storyboard?.instantiateViewController(withIdentifier: "VideoCollectionViewController") as? VideoCollectionViewController {
-                videoCollectionVC.videoURLs = recordedVideos // Pass all recorded videos
-                self.navigationController?.pushViewController(videoCollectionVC, animated: true)
-                return
+    
+    func cleanupTemporaryFiles() {
+        self.videoSegments.forEach { url in
+            do {
+                try FileManager.default.removeItem(at: url)
+                print("Deleted temporary segment file: \(url.lastPathComponent)")
+            } catch {
+                print("Error deleting temporary segment file: \(error.localizedDescription)")
             }
         }
-
+        self.videoSegments.removeAll()
+        self.didPauseDuringRecording = false
+    }
+}
+extension CameraViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
+    @objc func openGallary(tapgestureRecognizer: UITapGestureRecognizer) {
+        
         if !imgArr.isEmpty {
             if let nextVC = storyboard?.instantiateViewController(withIdentifier: "PhotoCollectionViewController") as? PhotoCollectionViewController {
                 nextVC.receivedImages = imgArr
@@ -739,15 +766,23 @@ extension CameraViewController: UIImagePickerControllerDelegate, UINavigationCon
                 return
             }
         }
-
-        if recordedVideos.isEmpty && imgArr.isEmpty {
-            print("No photos or videos recorded yet to open gallery.")
+        if !recordedVideos.isEmpty {
+            if let videoCollectionVC = storyboard?.instantiateViewController(withIdentifier: "VideoCollectionViewController") as? VideoCollectionViewController {
+                videoCollectionVC.videoURLs = recordedVideos
+                self.navigationController?.pushViewController(videoCollectionVC, animated: true)
+                return
+            }
         }
+        
+        print("No photos or videos recorded yet to open gallery.")
+        let alert = UIAlertController(title: "No Media", message: "Capture some photos or videos first!", preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
+        present(alert, animated: true, completion: nil)
     }
-
+    
     func setupGesture() {
-        let gesture = UITapGestureRecognizer(target: self, action: #selector(openGallary(tapgestureRecognizer:)))
-        self.btnimageView.addGestureRecognizer(gesture)
-        self.btnimageView.isUserInteractionEnabled = true
+        btnimageView.isUserInteractionEnabled = true
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(openGallary))
+        btnimageView.addGestureRecognizer(tapGesture)
     }
 }

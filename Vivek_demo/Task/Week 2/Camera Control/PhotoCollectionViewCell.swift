@@ -13,7 +13,7 @@ class PhotoCollectionViewCell: UICollectionViewCell {
     override func awakeFromNib() {
         super.awakeFromNib()
         
-        imageView.layer.cornerRadius = 15
+        imageView.layer.cornerRadius = 5
         imageView.clipsToBounds = true
     }
     
