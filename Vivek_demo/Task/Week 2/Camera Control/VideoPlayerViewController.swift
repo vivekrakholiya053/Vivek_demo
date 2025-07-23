@@ -14,11 +14,8 @@ class VideoPlayerViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupVideoPlayer()
-
-        
     }
     
-   
     @IBAction func btnBack(_ sender: UIButton) {
         self.navigationController?.popViewController(animated: true)
     }
@@ -66,6 +63,7 @@ class VideoPlayerViewController: UIViewController {
     @objc func playerDidFinishPlaying(note: Notification) {
         print("Video finished playing.")
         player?.seek(to: .zero)
+        player?.play()
     }
     
  

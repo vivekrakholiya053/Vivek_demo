@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="Week4ViewController" customModule="Vivek_demo" customModuleProvider="target">
+            <connections>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="LRP-BX-hkl">
+                    <rect key="frame" x="10" y="159" width="373" height="50"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8Kd-Ce-S45">
+                            <rect key="frame" x="0.0" y="0.0" width="373" height="50"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="50" id="wka-7f-XRW"/>
+                            </constraints>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain" title="CRUD with API" cornerStyle="medium">
+                                <backgroundConfiguration key="background">
+                                    <color key="backgroundColor" systemColor="systemGray5Color"/>
+                                </backgroundConfiguration>
+                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
+                                <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </buttonConfiguration>
+                            <connections>
+                                <action selector="btnApi:" destination="-1" eventType="touchUpInside" id="zXF-tP-PuM"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                </stackView>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="whi-u0-2Zk">
+                    <rect key="frame" x="0.0" y="59" width="393" height="50"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cum-vg-2Pv">
+                            <rect key="frame" x="8" y="11" width="38" height="28"/>
+                            <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain">
+                                <backgroundConfiguration key="background" image="back"/>
+                            </buttonConfiguration>
+                            <connections>
+                                <action selector="btnBack:" destination="-1" eventType="touchUpInside" id="W6x-db-eg5"/>
+                            </connections>
+                        </button>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Week 4" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="h75-G0-ZPd">
+                            <rect key="frame" x="155.66666666666666" y="10" width="82" height="30"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                    <viewLayoutGuide key="safeArea" id="Ddy-c7-SX3"/>
+                    <constraints>
+                        <constraint firstItem="Ddy-c7-SX3" firstAttribute="bottom" secondItem="h75-G0-ZPd" secondAttribute="bottom" constant="10" id="14C-If-263"/>
+                        <constraint firstAttribute="height" constant="50" id="DII-FI-0mP"/>
+                        <constraint firstItem="cum-vg-2Pv" firstAttribute="leading" secondItem="whi-u0-2Zk" secondAttribute="leading" constant="8" id="ENT-8E-Tpk"/>
+                        <constraint firstAttribute="bottom" secondItem="cum-vg-2Pv" secondAttribute="bottom" constant="11" id="K4F-UI-pjC"/>
+                        <constraint firstItem="cum-vg-2Pv" firstAttribute="top" secondItem="whi-u0-2Zk" secondAttribute="top" constant="11" id="SHg-ne-mu1"/>
+                        <constraint firstItem="h75-G0-ZPd" firstAttribute="top" secondItem="Ddy-c7-SX3" secondAttribute="top" constant="10" id="e8F-Ee-4U6"/>
+                        <constraint firstItem="h75-G0-ZPd" firstAttribute="centerX" secondItem="whi-u0-2Zk" secondAttribute="centerX" id="yNu-DO-EGl"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="whi-u0-2Zk" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="2YM-18-n2L"/>
+                <constraint firstItem="LRP-BX-hkl" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="10" id="3be-Gy-Uak"/>
+                <constraint firstItem="whi-u0-2Zk" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="4lq-UJ-dJj"/>
+                <constraint firstItem="LRP-BX-hkl" firstAttribute="top" secondItem="whi-u0-2Zk" secondAttribute="bottom" constant="50" id="MWg-rI-ybf"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="LRP-BX-hkl" secondAttribute="trailing" constant="10" id="ZHf-ku-xIa"/>
+                <constraint firstItem="whi-u0-2Zk" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="u7O-mW-GQc"/>
+            </constraints>
+            <point key="canvasLocation" x="-8.3969465648854964" y="-11.267605633802818"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="back" width="64" height="64"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemGray5Color">
+            <color red="0.8980392157" green="0.8980392157" blue="0.91764705879999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>
