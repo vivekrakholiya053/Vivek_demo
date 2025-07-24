@@ -16,6 +16,11 @@ class APIViewController: UIViewController {
 
         getData()
     }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        getData()
+        self.tableView.reloadData()
+    }
     
     @IBAction func btnBack(_ sender: UIButton) {
         self.navigationController?.popViewController(animated: true)
@@ -42,22 +47,41 @@ class APIViewController: UIViewController {
             }
         }.resume()
     }
-    
-    func loadImage(from urlString:String,completionHandler: @escaping (_ data:Data) -> ())
-    {
-        guard let url = URL(string: urlString) else {return}
-        URLSession.shared.dataTask(with: url) { data, response, error in
-            if error != nil{
-                print("Error fetching the image! 😢")
-            }
-            else{
-                completionHandler(data!)
-            }
-        }.resume()
-    }
+
     @IBAction func btnAdd(_ sender: UIButton) {
         let addVC = self.storyboard?.instantiateViewController(withIdentifier: "InsertDataViewController") as! InsertDataViewController
         self.navigationController?.pushViewController(addVC, animated: true)
+    }
+    
+    func deleteData(id:Int,completion:@escaping () ->())
+    {
+        let url = URL(string: "http://192.168.29.42/blog/api/delete_user")
+        var request = URLRequest(url: url!)
+        
+        request.httpMethod = "POST"
+        request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+
+        
+        let postString = "user_id=\(id)"
+        request.httpBody = postString.data(using: .utf8)
+        
+        URLSession.shared.dataTask(with: request) { data, response, error in
+            if let error = error {
+                print("Error deleting user: \(error.localizedDescription)")
+                return
+            }
+            
+            if let httpResponse = response as? HTTPURLResponse {
+                print("Delete response code: \(httpResponse.statusCode)")
+                if httpResponse.statusCode == 200 {
+                    completion()
+                }
+            }
+            if let data = data, let responseString = String(data: data, encoding: .utf8) {
+                print("Response: \(responseString)")
+            }
+            
+        }.resume()
     }
 }
 
@@ -73,16 +97,43 @@ extension APIViewController:UITableViewDelegate,UITableViewDataSource
         
         cell.lblName.text = std[indexPath.row].name
         cell.lblEmail.text = std[indexPath.row].email
-        loadImage(from: std[indexPath.row].profile_pic) { data in
-            if let image = UIImage(data: data) {
-                DispatchQueue.main.async {
-                    cell.imgView.image = image
+        if let url = URL(string: std[indexPath.row].profile_pic) {
+            URLSession.shared.dataTask(with: url) { data, response, error in
+                if let data = data, let img = UIImage(data: data) {
+                    DispatchQueue.main.async {
+                        cell.imgView.image = img
+                    }
                 }
-            }
+            }.resume()
         }
+
 
         return cell
     }
     
+    func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
+        
+        if editingStyle == .delete
+        {
+            let id = std[indexPath.row].user_id
+            deleteData(id: id) {
+                DispatchQueue.main.async {
+                    self.std.remove(at: indexPath.row)
+                    self.tableView.deleteRows(at: [indexPath], with: .fade)
+                }
+            }
+        }
+    }
     
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        let detail = std[indexPath.row]
+        let updateVC = self.storyboard?.instantiateViewController(withIdentifier: "UpdateDataViewController") as! UpdateDataViewController
+        
+        updateVC.id = detail.user_id
+        updateVC.name = detail.name
+        updateVC.email = detail.email
+        updateVC.image = detail.profile_pic
+        
+        self.navigationController?.pushViewController(updateVC, animated: true)
+    }
 }

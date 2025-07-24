@@ -12,11 +12,12 @@ class APITableViewCell: UITableViewCell {
     
     @IBOutlet weak var lblEmail: UILabel!
     @IBOutlet weak var lblName: UILabel!
-    @IBOutlet weak var imgView: UIImageView!
+    @IBOutlet weak var imgView: lazyLoadingView!
     
     override func awakeFromNib() {
         super.awakeFromNib()
-        
+        imgView.layer.cornerRadius = imgView.frame.size.height / 2
+        imgView.clipsToBounds = true
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

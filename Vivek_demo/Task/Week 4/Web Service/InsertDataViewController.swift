@@ -1,52 +1,159 @@
-//
-//  InsertDataViewController.swift
-//  Vivek_demo
-//
-//  Created by DREAMWORLD on 23/07/25.
-//
-
 import UIKit
 
-class InsertDataViewController: UIViewController, UIImagePickerControllerDelegate & UINavigationControllerDelegate,UITextFieldDelegate {
+class InsertDataViewController: UIViewController, UIImagePickerControllerDelegate & UINavigationControllerDelegate, UITextFieldDelegate {
 
-    
     @IBOutlet weak var txtEmail: UITextField!
     @IBOutlet weak var txtName: UITextField!
     @IBOutlet weak var imgView: UIImageView!
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
+
         imgView.layer.cornerRadius = imgView.frame.size.height / 2
         imgView.clipsToBounds = true
-        
+        imgView.isUserInteractionEnabled = true
+        imgView.image = UIImage(systemName: "person")
+
         txtName.delegate = self
         txtEmail.delegate = self
         txtEmail.keyboardType = .emailAddress
-        
-        let gesture = UITapGestureRecognizer(target: self, action: #selector(openGallary(sender: )))
+
+        let gesture = UITapGestureRecognizer(target: self, action: #selector(openGallery))
         imgView.addGestureRecognizer(gesture)
     }
-    
+
     @IBAction func btnBack(_ sender: UIButton) {
         self.navigationController?.popViewController(animated: true)
     }
-    @objc func openGallary(sender : UITapGestureRecognizer)
-    {
+
+    @IBAction func btnAdd(_ sender: UIButton) {
+        if !checkEmpty() {
+            addUser()
+            self.navigationController?.popViewController(animated: true)
+        }
+    }
+
+    @objc func openGallery() {
         let picker = UIImagePickerController()
         picker.delegate = self
         picker.sourceType = .savedPhotosAlbum
-        self.present(picker,animated: true)
+        self.present(picker, animated: true)
     }
- 
+
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
-        let image = info[.originalImage] as? UIImage
-        imgView.image = image
-        self.dismiss(animated: true)
+        if let image = info[.originalImage] as? UIImage {
+            imgView.image = image
+        }
+        picker.dismiss(animated: true)
     }
-    
+
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         textField.resignFirstResponder()
         return true
     }
 
+    func currentDate() -> String {
+        let formatter = ISO8601DateFormatter()
+        return formatter.string(from: Date())
+    }
+
+    func addUser() {
+        guard let name = txtName.text,
+              let email = txtEmail.text,
+              let image = imgView.image,
+              let imageData = image.jpegData(compressionQuality: 0.8) else {
+            print("Validation failed")
+            return
+        }
+
+        guard let url = URL(string: "http://192.168.29.42/blog/api/add_user") else {
+            print("Invalid URL")
+            return
+        }
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+
+        let boundary = "Boundary-\(UUID().uuidString)"
+        request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
+
+        var body = Data()
+
+        let params = [
+            "name": name,
+            "email": email,
+            "created_at": currentDate()
+        ]
+
+        for (key, value) in params {
+            body.append("--\(boundary)\r\n")
+            body.append("Content-Disposition: form-data; name=\"\(key)\"\r\n\r\n")
+            body.append("\(value)\r\n")
+        }
+
+        let filename = "profile_pic\(Int(Date().timeIntervalSince1970)).jpg"
+        let mimeType = "image/jpeg"
+        body.append("--\(boundary)\r\n")
+        body.append("Content-Disposition: form-data; name=\"profile_pic\"; filename=\"\(filename)\"\r\n")
+        body.append("Content-Type: \(mimeType)\r\n\r\n")
+        body.append(imageData)
+        body.append("\r\n")
+
+        body.append("--\(boundary)--\r\n")
+        request.httpBody = body
+
+        URLSession.shared.dataTask(with: request) { data, response, error in
+            if let error = error {
+                print("Error: \(error.localizedDescription)")
+                return
+            }
+
+            if let httpResponse = response as? HTTPURLResponse {
+                print("Status code: \(httpResponse.statusCode)")
+            }
+
+            if let data = data, let responseString = String(data: data, encoding: .utf8) {
+                print("Response: \(responseString)")
+            }
+        }.resume()
+    }
+
+    func checkEmpty() -> Bool {
+        if txtName.text?.isEmpty == true {
+            showAlert(title: "Alert!", message: "Name field is empty")
+            return true
+        }
+
+        if txtEmail.text?.isEmpty == true {
+            showAlert(title: "Alert!", message: "Email field is empty")
+            return true
+        }
+
+        if txtEmail.text?.isValidEmail == false {
+            showAlert(title: "Alert!", message: "Please enter a valid email address")
+            return true
+        }
+
+        if imgView.image == UIImage(systemName: "person") {
+            showAlert(title: "Alert!", message: "Please select a profile picture")
+            return true
+        }
+
+        return false
+    }
+
+    func showAlert(title: String, message: String) {
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        present(alert, animated: true)
+    }
+}
+
+// MARK: - Helper to append string to Data
+extension Data {
+    mutating func append(_ string: String) {
+        if let data = string.data(using: .utf8) {
+            append(data)
+        }
+    }
 }
