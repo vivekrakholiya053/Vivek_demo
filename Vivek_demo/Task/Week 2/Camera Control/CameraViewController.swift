@@ -9,7 +9,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
     @IBOutlet weak var lblBack: UIView!
     @IBOutlet weak var btnBack: UIButton!
     @IBOutlet weak var flashimgView: UIImageView!
-    @IBOutlet weak var btnReload: UIImageView! // This will now be your pause/resume button
+    @IBOutlet weak var btnReload: UIImageView!
     @IBOutlet weak var btnimageView: UIImageView!
     @IBOutlet weak var photoTappedImage: UIButton!
     @IBOutlet weak var btnVideo: UIButton!
@@ -17,13 +17,16 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
     @IBOutlet weak var optionView: UIStackView!
     @IBOutlet weak var cameraView: UIView!
     @IBOutlet weak var lblTimer: UILabel!
+    
+    @IBOutlet weak var cameralayerView: UIView!
+    
     var ciContext: CIContext!
     var movieOutput: AVCaptureMovieFileOutput?
     let captureSession = AVCaptureSession()
     var videoandImageReview = UIImagePickerController()
     var isRecording = false
     var isPaused = false
-    var btnTap: Bool = true // true for photo, false for video
+    var btnTap: Bool = true
     var flashon: Bool = true
     var recordingDuration: Int = 0
     var player: AVPlayer?
@@ -130,6 +133,8 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
             } else {
                 print("Failed to add movie output.")
             }
+            movieOutput?.connections.first?.videoOrientation = .portrait
+            movieOutput?.connections.first?.isVideoMirrored = currentCamera == frontCamera
             
         } catch {
             print("Error configuring session inputs or outputs: \(error.localizedDescription)")
@@ -142,8 +147,8 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
         if cameraPreviewLayer == nil {
             cameraPreviewLayer = AVCaptureVideoPreviewLayer(session: captureSession)
             cameraPreviewLayer?.videoGravity = .resizeAspectFill
-            cameraPreviewLayer?.frame = view.layer.bounds
-            view.layer.addSublayer(cameraPreviewLayer!)
+            cameraPreviewLayer?.frame = cameralayerView.layer.bounds
+            cameralayerView.layer.addSublayer(cameraPreviewLayer!)
         }
     }
     
@@ -157,7 +162,6 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
         }
     }
     
-    // MARK: - UI Actions
     
     @IBAction func btnCameraTapped(_ sender: UIButton) {
         print("BtnCamera tapped (Photo Mode)")
@@ -346,7 +350,6 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
         }
     }
     
-    // Changed this from @IBAction func btnRotate(_ sender: UIButton) to an @objc func to be used with UITapGestureRecognizer
     @objc func handleReloadButtonTap() {
         print("Rotate/Pause/Play button tapped")
         
@@ -488,19 +491,21 @@ extension CameraViewController: AVCapturePhotoCaptureDelegate {
             return
         }
         
-        if finalImage.imageOrientation != .up {
-            UIGraphicsBeginImageContextWithOptions(finalImage.size, false,
-                                                   finalImage.scale)
-            finalImage.draw(in: CGRect(origin: .zero, size: finalImage.size))
-            
-            if
-                let reorientedImage =
-                    UIGraphicsGetImageFromCurrentImageContext() {
-                finalImage = reorientedImage
-            }
-            UIGraphicsEndImageContext()
-        }
-        UIImageWriteToSavedPhotosAlbum(finalImage, nil, nil, nil)
+//        if finalImage.imageOrientation != .up {
+//            UIGraphicsBeginImageContextWithOptions(finalImage.size, false,
+//                                                   finalImage.scale)
+//            finalImage.draw(in: CGRect(origin: .zero, size: finalImage.size))
+//            
+//            if
+//                let reorientedImage =
+//                    UIGraphicsGetImageFromCurrentImageContext() {
+//                finalImage = reorientedImage
+//            }
+//            UIGraphicsEndImageContext()
+//        }
+        
+        let fixedImage = UIImage(cgImage: finalImage.cgImage!,scale: 1.0,orientation: .right)
+        UIImageWriteToSavedPhotosAlbum(fixedImage, nil, nil, nil)
         print("Photo captured successfully and saved to album!")
         btnimageView.image = finalImage
         imgArr.append(finalImage)
@@ -598,6 +603,7 @@ extension CameraViewController {
         var currentTime = CMTime.zero
         let dispatchGroup = DispatchGroup()
         var assetsToMerge: [AVURLAsset] = []
+        var cropRect = CGRect()
         
         for url in videoSegments {
             let asset = AVURLAsset(url: url)
@@ -667,19 +673,26 @@ extension CameraViewController {
                         instruction.timeRange = CMTimeRangeMake(start: currentTime,duration: assetVideoTrack.timeRange.duration)
                         let layerInstruction = AVMutableVideoCompositionLayerInstruction(assetTrack:compositionVideoTrack)
                         
-                        let transform = assetVideoTrack.preferredTransform
+                        var transform = assetVideoTrack.preferredTransform
                         let videoSize = assetVideoTrack.naturalSize
                         let transformedSize = videoSize.applying(transform)
                         let finalVideoSize = CGSize(width: abs(transformedSize.width),
                                                     height: abs(transformedSize.height))
+                        transform.tx -= cropRect.minX
+                        transform.ty -= cropRect.minY
+                        
+                        let isFrontCamera = transform.a == -1.0
+                        if isFrontCamera {
+                            transform = transform.concatenating(CGAffineTransform(scaleX: -1, y: 1))
+                            transform = transform.concatenating(CGAffineTransform(translationX: cropRect.size.width, y: 0))
+                        }
+                        layerInstruction.setTransform(transform, at: CMTime.zero)
                         
                         if maxNaturalSize == .zero {
                             maxNaturalSize = finalVideoSize
                         } else {
-                            maxNaturalSize.width = max(maxNaturalSize.width,
-                                                       finalVideoSize.width)
-                            maxNaturalSize.height = max(maxNaturalSize.height,
-                                                        finalVideoSize.height)
+                            maxNaturalSize.width = max(maxNaturalSize.width,finalVideoSize.width)
+                            maxNaturalSize.height = max(maxNaturalSize.height,finalVideoSize.height)
                         }
                         layerInstruction.setTransform(transform, at: currentTime)
                         instruction.layerInstructions = [layerInstruction]
@@ -818,7 +831,6 @@ extension CameraViewController {
     }
 }
 
-// MARK: - UIImagePickerControllerDelegate & UINavigationControllerDelegate
 extension CameraViewController: UIImagePickerControllerDelegate,
                                 UINavigationControllerDelegate {
     @objc func openGallary(tapgestureRecognizer: UITapGestureRecognizer) {
@@ -850,17 +862,15 @@ extension CameraViewController: UIImagePickerControllerDelegate,
         }
     }
     
-    // Original setupGesture for btnimageView (gallery)
     func setupGesture() {
         let gesture = UITapGestureRecognizer(target: self, action:#selector(openGallary(tapgestureRecognizer:)))
         self.btnimageView.addGestureRecognizer(gesture)
         self.btnimageView.isUserInteractionEnabled = true
     }
 
-    // New function to setup gesture for btnReload (rotate/pause/play)
     func setupReloadButtonGesture() {
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleReloadButtonTap))
         btnReload.addGestureRecognizer(tapGesture)
-        btnReload.isUserInteractionEnabled = true // Crucial: enable user interaction for UIImageView
+        btnReload.isUserInteractionEnabled = true
     }
 }

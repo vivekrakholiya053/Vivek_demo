@@ -1,15 +1,21 @@
 import UIKit
 
+protocol InsertDataProvider{
+    func dataInsert()
+}
+
 class InsertDataViewController: UIViewController, UIImagePickerControllerDelegate & UINavigationControllerDelegate, UITextFieldDelegate {
 
     @IBOutlet weak var txtEmail: UITextField!
     @IBOutlet weak var txtName: UITextField!
     @IBOutlet weak var imgView: UIImageView!
 
+    var delegate:InsertDataProvider?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        imgView.layer.cornerRadius = imgView.frame.size.height / 2
+        imgView.layer.cornerRadius = imgView.frame.size.width / 2
         imgView.clipsToBounds = true
         imgView.isUserInteractionEnabled = true
         imgView.image = UIImage(systemName: "person")
@@ -29,6 +35,8 @@ class InsertDataViewController: UIViewController, UIImagePickerControllerDelegat
     @IBAction func btnAdd(_ sender: UIButton) {
         if !checkEmpty() {
             addUser()
+        }
+        else{
             self.navigationController?.popViewController(animated: true)
         }
     }
@@ -110,6 +118,17 @@ class InsertDataViewController: UIViewController, UIImagePickerControllerDelegat
 
             if let httpResponse = response as? HTTPURLResponse {
                 print("Status code: \(httpResponse.statusCode)")
+                DispatchQueue.main.async {
+                    let activityIndicator = UIActivityIndicatorView(style: .large)
+                    activityIndicator.center = self.view.center
+                    activityIndicator.color = .black
+                    activityIndicator.hidesWhenStopped = true
+                    self.view.addSubview(activityIndicator)
+                    
+                    activityIndicator.startAnimating()
+                    self.delegate?.dataInsert()
+                    self.navigationController?.popViewController(animated: true)
+                }
             }
 
             if let data = data, let responseString = String(data: data, encoding: .utf8) {
@@ -149,7 +168,6 @@ class InsertDataViewController: UIViewController, UIImagePickerControllerDelegat
     }
 }
 
-// MARK: - Helper to append string to Data
 extension Data {
     mutating func append(_ string: String) {
         if let data = string.data(using: .utf8) {

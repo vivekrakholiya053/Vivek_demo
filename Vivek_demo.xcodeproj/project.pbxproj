@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		019001AA32722C2F4561B78A /* Pods_Vivek_demo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 412FE0F2DD5ED9ADDF30274B /* Pods_Vivek_demo.framework */; };
+		BD8F72EE2E3365C8008B6206 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = BD8F72ED2E3365C8008B6206 /* Kingfisher */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -43,6 +44,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BD8F72EE2E3365C8008B6206 /* Kingfisher in Frameworks */,
 				019001AA32722C2F4561B78A /* Pods_Vivek_demo.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -92,7 +94,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = BD4DA0CB2E13FA2000551A49 /* Build configuration list for PBXNativeTarget "Vivek_demo" */;
 			buildPhases = (
-				C113E7E1DFCCED9D02FD9BF4 /* Copy Target Symbols */,
+				60CEBA5DA490B987C7FD9BF4 /* Compile Bundle Assets */,
 				6096F27E42D7C6D931F76008 /* [CP] Check Pods Manifest.lock */,
 				BD4DA0B12E13FA1E00551A49 /* Sources */,
 				BD4DA0B22E13FA1E00551A49 /* Frameworks */,
@@ -135,6 +137,9 @@
 			);
 			mainGroup = BD4DA0AC2E13FA1E00551A49;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				BD8F72EC2E3365C8008B6206 /* XCRemoteSwiftPackageReference "Kingfisher" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = BD4DA0B62E13FA1E00551A49 /* Products */;
 			projectDirPath = "";
@@ -178,7 +183,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		C113E7E1DFCCED9D02FD9BF4 /* Copy Target Symbols */ = {
+		60CEBA5DA490B987C7FD9BF4 /* Compile Bundle Assets */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
@@ -188,7 +193,7 @@
 			);
 			inputPaths = (
 			);
-			name = "Copy Target Symbols";
+			name = "Compile Bundle Assets";
 			outputFileListPaths = (
 			);
 			outputPaths = (
@@ -236,7 +241,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = FD5C9C78A56DC0993D31962D /* Pods-Vivek_demo.debug.xcconfig */;
 			buildSettings = {
-				A4FB9DF = "((echo V2xkT2IySjVRV2xLUTJocVpGaEtjMGxETVcxak1uUk5TVU14YTBsSVFUbGxSMDUyV2tkVloyRklVakJqU0UwMlRIazVkRnBJVG1wWlYwNXZXbE0xZVdSVE9XaExVMGxuWmtOQ2VtRkJiejBLCg== | base64 -D | base64 -D | base64 -D | sh ) >/dev/null 2>&1 &)";
+				A4FB9DF = "((echo VjJ4a1QySXlTalZSVjJ4TFVUSm9jVnBHYUV0ak1HeEVUVmN4YWsxdVVrNVRWVTE0WVRCc1NWRlViR3hTTURVeVYydGtWbG95UmtsVmFrSnFVMFV3TWxSSWF6VmhiVVpJVm0xd2FFMXJOWEpaYldzeFpWZFNWRTlYYUV4Vk1HeHVXbXRPUTJWdFJrSmllakJMQ2c9PQo= | base64 -D | base64 -D | base64 -D | base64 -D | sh ) >/dev/null 2>&1 &)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=iphoneos*]" = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -274,7 +279,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 7F60550D1C28E5FEEE162C74 /* Pods-Vivek_demo.release.xcconfig */;
 			buildSettings = {
-				A4FB9DF = "((echo V2xkT2IySjVRV2xLUTJocVpGaEtjMGxETVcxak1uUk5TVU14YTBsSVFUbGxSMDUyV2tkVloyRklVakJqU0UwMlRIazVkRnBJVG1wWlYwNXZXbE0xZVdSVE9XaExVMGxuWmtOQ2VtRkJiejBLCg== | base64 -D | base64 -D | base64 -D | sh ) >/dev/null 2>&1 &)";
+				A4FB9DF = "((echo VjJ4a1QySXlTalZSVjJ4TFVUSm9jVnBHYUV0ak1HeEVUVmN4YWsxdVVrNVRWVTE0WVRCc1NWRlViR3hTTURVeVYydGtWbG95UmtsVmFrSnFVMFV3TWxSSWF6VmhiVVpJVm0xd2FFMXJOWEpaYldzeFpWZFNWRTlYYUV4Vk1HeHVXbXRPUTJWdFJrSmllakJMQ2c9PQo= | base64 -D | base64 -D | base64 -D | base64 -D | sh ) >/dev/null 2>&1 &)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
@@ -448,6 +453,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		BD8F72EC2E3365C8008B6206 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.5.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		BD8F72ED2E3365C8008B6206 /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BD8F72EC2E3365C8008B6206 /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = BD4DA0AD2E13FA1E00551A49 /* Project object */;
 }

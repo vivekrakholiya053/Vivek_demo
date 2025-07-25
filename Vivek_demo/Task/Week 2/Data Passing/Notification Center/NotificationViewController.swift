@@ -35,8 +35,13 @@ class NotificationViewController: UIViewController {
     {
         if let userInfo = notification.userInfo!["userInfo"] as? [String:String]
         {
-            lblName.text = userInfo["name"]
-            lblEmail.text = userInfo["email"]
+            if let name = userInfo["name"] as? String {
+                lblName.text = "Name :- \(name)"
+            }
+            if let email = userInfo["email"] as? String {
+                lblEmail.text = "Email :- \(email)"
+            } 
+
         }
     }
 }

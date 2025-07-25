@@ -31,9 +31,9 @@ class DelegateViewController: UIViewController, dataPass {
         self.navigationController?.pushViewController(homeVC!, animated: true)
     }
     func dataPassing(name: String, contactNo: String, city: String) {
-        lblName.text = "Name = \(name)"
-        lblContactNo.text = "ContactNo = \(contactNo)"
-        lblCity.text = "City = \(city)"
+        lblName.text = "Name :- \(name)"
+        lblContactNo.text = "ContactNo :- \(contactNo)"
+        lblCity.text = "City :- \(city)"
     }
     
     

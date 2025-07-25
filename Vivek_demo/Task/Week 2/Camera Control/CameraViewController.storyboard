@@ -146,7 +146,7 @@
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ddY-ls-jHh">
                                         <rect key="frame" x="8" y="11" width="24" height="28"/>
-                                        <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <state key="normal" title="Button"/>
                                         <buttonConfiguration key="configuration" style="plain">
                                             <backgroundConfiguration key="background" image="back"/>
@@ -155,39 +155,47 @@
                                             <action selector="btnBack:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="LBg-5z-LjG"/>
                                         </connections>
                                     </button>
+                                    <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="00:00" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iLa-ZH-rcd">
+                                        <rect key="frame" x="166" y="11" width="60" height="25"/>
+                                        <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="60" id="BzV-g2-pym"/>
+                                            <constraint firstAttribute="height" constant="25" id="TXc-i7-Y2L"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
                                 </subviews>
                                 <viewLayoutGuide key="safeArea" id="rws-bz-g9B"/>
                                 <constraints>
+                                    <constraint firstItem="iLa-ZH-rcd" firstAttribute="top" secondItem="PcA-bx-rtk" secondAttribute="bottom" constant="-36" id="5Rj-cC-hfC"/>
                                     <constraint firstAttribute="bottom" secondItem="ddY-ls-jHh" secondAttribute="bottom" constant="11" id="iKR-0a-rdY"/>
                                     <constraint firstItem="ddY-ls-jHh" firstAttribute="top" secondItem="PcA-bx-rtk" secondAttribute="top" constant="11" id="mXQ-hC-mO1"/>
+                                    <constraint firstItem="iLa-ZH-rcd" firstAttribute="centerX" secondItem="PcA-bx-rtk" secondAttribute="centerX" id="w7j-BZ-vm8"/>
                                     <constraint firstAttribute="height" constant="50" id="zaK-oz-fmJ"/>
                                     <constraint firstItem="ddY-ls-jHh" firstAttribute="leading" secondItem="PcA-bx-rtk" secondAttribute="leading" constant="8" id="zlb-sz-VK6"/>
                                 </constraints>
                             </view>
-                            <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="00:00" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iLa-ZH-rcd">
-                                <rect key="frame" x="166.66666666666666" y="26" width="60" height="25"/>
-                                <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" constant="60" id="BzV-g2-pym"/>
-                                    <constraint firstAttribute="height" constant="25" id="TXc-i7-Y2L"/>
-                                </constraints>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <nil key="highlightedColor"/>
-                            </label>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qmS-OK-YaR">
+                                <rect key="frame" x="0.0" y="109" width="393" height="533"/>
+                                <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
                         <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
+                            <constraint firstItem="sfJ-wZ-b6N" firstAttribute="top" secondItem="qmS-OK-YaR" secondAttribute="bottom" constant="50" id="4AS-Wp-3s2"/>
                             <constraint firstItem="PcA-bx-rtk" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" id="Awo-w0-mML"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="qmS-OK-YaR" secondAttribute="trailing" id="RBe-df-Wai"/>
                             <constraint firstItem="PcA-bx-rtk" firstAttribute="trailing" secondItem="vDu-zF-Fre" secondAttribute="trailing" id="Tha-p6-9go"/>
                             <constraint firstItem="sfJ-wZ-b6N" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="VJ7-Jl-gYm"/>
                             <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="sfJ-wZ-b6N" secondAttribute="trailing" id="X7c-ne-t5t"/>
                             <constraint firstItem="PcA-bx-rtk" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="d5A-OG-T6S"/>
-                            <constraint firstItem="iLa-ZH-rcd" firstAttribute="top" secondItem="5EZ-qb-Rvc" secondAttribute="bottom" constant="-826" id="g3q-sK-BlO"/>
+                            <constraint firstItem="qmS-OK-YaR" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="gyo-F6-uwn"/>
+                            <constraint firstItem="qmS-OK-YaR" firstAttribute="top" secondItem="PcA-bx-rtk" secondAttribute="bottom" id="j5w-Om-3m8"/>
                             <constraint firstAttribute="bottom" secondItem="sfJ-wZ-b6N" secondAttribute="bottom" id="mp2-cc-zCC"/>
-                            <constraint firstItem="iLa-ZH-rcd" firstAttribute="centerX" secondItem="5EZ-qb-Rvc" secondAttribute="centerX" id="sgQ-De-tIo"/>
                         </constraints>
                     </view>
                     <connections>
@@ -197,6 +205,7 @@
                         <outlet property="btnVideo" destination="npG-N0-dhb" id="qzo-AJ-xex"/>
                         <outlet property="btnimageView" destination="I2D-tP-ZLU" id="1jf-1h-lLq"/>
                         <outlet property="cameraView" destination="sfJ-wZ-b6N" id="Sec-Sz-qu7"/>
+                        <outlet property="cameralayerView" destination="qmS-OK-YaR" id="8CR-YV-t4P"/>
                         <outlet property="flashimgView" destination="HRw-MT-Zlg" id="OIN-bB-3ui"/>
                         <outlet property="lblBack" destination="PcA-bx-rtk" id="faK-7n-BT2"/>
                         <outlet property="lblTimer" destination="iLa-ZH-rcd" id="boT-ze-FW9"/>

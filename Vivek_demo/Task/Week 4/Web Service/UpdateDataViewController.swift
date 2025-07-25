@@ -1,5 +1,9 @@
 import UIKit
 
+protocol UpdateDataProvider{
+    func dataUpdate()
+}
+
 class UpdateDataViewController: UIViewController, UITextFieldDelegate, UIImagePickerControllerDelegate & UINavigationControllerDelegate {
 
     @IBOutlet weak var imgView: UIImageView!
@@ -10,7 +14,9 @@ class UpdateDataViewController: UIViewController, UITextFieldDelegate, UIImagePi
     var name: String = ""
     var email: String = ""
     var image: String = ""
-
+    var delegate:UpdateDataProvider?
+    var ogImage:UIImage?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -31,6 +37,7 @@ class UpdateDataViewController: UIViewController, UITextFieldDelegate, UIImagePi
                 if let data = data, let img = UIImage(data: data) {
                     DispatchQueue.main.async {
                         self.imgView.image = img
+                        self.ogImage = img
                     }
                 }
             }.resume()
@@ -59,13 +66,24 @@ class UpdateDataViewController: UIViewController, UITextFieldDelegate, UIImagePi
     }
 
     @IBAction func btnUpdate(_ sender: UIButton) {
+       
         if !checkEmpty() {
-            updateData()
-            self.navigationController?.popViewController(animated: true)
+            if self.name == self.txtName.text,self.email == self.txtEmail.text,self.imgView.image!.pngData() == ogImage!.pngData(){
+                print("No changes detect..!")
+                self.navigationController?.popViewController(animated: true)
+            }else{
+                updateData()
+            }
         }
     }
 
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        textField.resignFirstResponder()
+        return true
+    }
     func updateData() {
+        
+        
         guard let updatedName = txtName.text,
               let updatedEmail = txtEmail.text else {
             print("Invalid name/email")
@@ -120,12 +138,25 @@ class UpdateDataViewController: UIViewController, UITextFieldDelegate, UIImagePi
 
             if let httpResponse = response as? HTTPURLResponse {
                 print("Status Code: \(httpResponse.statusCode)")
+                DispatchQueue.main.async {
+                    let activityIndicator = UIActivityIndicatorView(style: .large)
+                    activityIndicator.center = self.view.center
+                    activityIndicator.color = .black
+                    activityIndicator.hidesWhenStopped = true
+                    self.view.addSubview(activityIndicator)
+                    
+                    activityIndicator.startAnimating()
+                    self.delegate?.dataUpdate()
+
+                    self.navigationController?.popViewController(animated: true)
+                }
             }
 
             if let data = data, let responseString = String(data: data, encoding: .utf8) {
                 print("Response: \(responseString)")
             }
         }.resume()
+        
     }
 
     func checkEmpty() -> Bool {

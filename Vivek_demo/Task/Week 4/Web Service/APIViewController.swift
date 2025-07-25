@@ -8,48 +8,66 @@
 import UIKit
 
 class APIViewController: UIViewController {
-
+    
     @IBOutlet weak var tableView: UITableView!
     var std = [StudentData]()
     override func viewDidLoad() {
         super.viewDidLoad()
-
         getData()
     }
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        getData()
         self.tableView.reloadData()
     }
     
     @IBAction func btnBack(_ sender: UIButton) {
         self.navigationController?.popViewController(animated: true)
     }
-    func getData()
-    {
-        let url = URL(string: "http://192.168.29.42/blog/api/get_user_list")
-        URLSession.shared.dataTask(with: url!) { data, response, error in
+    
+    func getData() {
+        let activityIndicator = UIActivityIndicatorView(style: .large)
+        activityIndicator.center = self.view.center
+        activityIndicator.color = .black
+        activityIndicator.hidesWhenStopped = true
+        self.view.addSubview(activityIndicator)
+        
+        activityIndicator.startAnimating()
+        
+        guard let url = URL(string: "http://192.168.29.42/blog/api/get_user_list") else {
+            print("Invalid URL")
+            activityIndicator.stopAnimating()
+            return
+        }
+
+        URLSession.shared.dataTask(with: url) { data, response, error in
+            DispatchQueue.main.async {
+                activityIndicator.stopAnimating()
+            }
+            if let error = error {
+                print("Network error:", error.localizedDescription)
+                return
+            }
+            guard let data = data else {
+                print("No data received")
+                return
+            }
             
-            if let data = data, error == nil{
-                do{
-                    let decoder = try JSONDecoder().decode(StudentRecord.self, from: data)
-                    self.std = decoder.data
-                    for data in self.std{
-                        print(data.name)
-                    }
-                    DispatchQueue.main.async{
-                        self.tableView.reloadData()
-                    }
+            do {
+                let decoder = try JSONDecoder().decode(StudentRecord.self, from: data)
+                self.std = decoder.data
+                DispatchQueue.main.async {
+                    self.tableView.reloadData()
                 }
-                catch{
-                    print("Error while decoding Json data")
-                }
+            } catch {
+                print("Error decoding JSON:", error)
             }
         }.resume()
     }
 
+
     @IBAction func btnAdd(_ sender: UIButton) {
         let addVC = self.storyboard?.instantiateViewController(withIdentifier: "InsertDataViewController") as! InsertDataViewController
+        addVC.delegate = self
         self.navigationController?.pushViewController(addVC, animated: true)
     }
     
@@ -97,15 +115,7 @@ extension APIViewController:UITableViewDelegate,UITableViewDataSource
         
         cell.lblName.text = std[indexPath.row].name
         cell.lblEmail.text = std[indexPath.row].email
-        if let url = URL(string: std[indexPath.row].profile_pic) {
-            URLSession.shared.dataTask(with: url) { data, response, error in
-                if let data = data, let img = UIImage(data: data) {
-                    DispatchQueue.main.async {
-                        cell.imgView.image = img
-                    }
-                }
-            }.resume()
-        }
+        cell.imgView.kf.setImage(with:URL(string: std[indexPath.row].profile_pic))
 
 
         return cell
@@ -129,6 +139,7 @@ extension APIViewController:UITableViewDelegate,UITableViewDataSource
         let detail = std[indexPath.row]
         let updateVC = self.storyboard?.instantiateViewController(withIdentifier: "UpdateDataViewController") as! UpdateDataViewController
         
+        updateVC.delegate = self
         updateVC.id = detail.user_id
         updateVC.name = detail.name
         updateVC.email = detail.email
@@ -136,4 +147,17 @@ extension APIViewController:UITableViewDelegate,UITableViewDataSource
         
         self.navigationController?.pushViewController(updateVC, animated: true)
     }
+}
+
+extension APIViewController:UpdateDataProvider,InsertDataProvider{
+    func dataInsert() {
+        getData()
+        self.tableView.reloadData()
+    }
+    
+    func dataUpdate() {
+        getData()
+    }
+    
+    
 }
