@@ -18,11 +18,7 @@ class AddFileViewController: UIViewController,UITextFieldDelegate, UITextViewDel
         tctFileName.delegate = self
         txtFileContent.delegate = self
 
-        txtFileContent.layer.borderWidth = 1
-        txtFileContent.layer.borderColor = UIColor.systemGray4.cgColor
-        txtFileContent.layer.cornerRadius = 5
-        txtFileContent.font = UIFont.systemFont(ofSize: 14)
-        txtFileContent.heightAnchor.constraint(equalToConstant: 150).isActive = true
+        
     }
     
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {

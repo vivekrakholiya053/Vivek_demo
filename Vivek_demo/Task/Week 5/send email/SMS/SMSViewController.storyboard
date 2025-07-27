@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--View Controller-->
+        <scene sceneID="s0d-6b-0kx">
+            <objects>
+                <viewController storyboardIdentifier="SMSViewController" id="Y6W-OH-hqX" customClass="SMSViewController" customModule="Vivek_demo" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="gx6-2O-FPg">
+                                <rect key="frame" x="0.0" y="118" width="393" height="50"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Mq5-8X-nij">
+                                        <rect key="frame" x="8" y="11" width="24" height="28"/>
+                                        <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain">
+                                            <backgroundConfiguration key="background" image="back"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="btnBack:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="L7F-OF-Ksd"/>
+                                        </connections>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Send SMS" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ppj-EQ-KqE">
+                                        <rect key="frame" x="140" y="10" width="113" height="30"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <viewLayoutGuide key="safeArea" id="Qri-cO-m3v"/>
+                                <constraints>
+                                    <constraint firstItem="ppj-EQ-KqE" firstAttribute="centerX" secondItem="gx6-2O-FPg" secondAttribute="centerX" id="MMP-sq-eYS"/>
+                                    <constraint firstAttribute="height" constant="50" id="RVu-3E-3KL"/>
+                                    <constraint firstItem="Qri-cO-m3v" firstAttribute="bottom" secondItem="ppj-EQ-KqE" secondAttribute="bottom" constant="10" id="VPC-B6-Gvd"/>
+                                    <constraint firstAttribute="bottom" secondItem="Mq5-8X-nij" secondAttribute="bottom" constant="11" id="byb-Nh-NHp"/>
+                                    <constraint firstItem="Mq5-8X-nij" firstAttribute="leading" secondItem="gx6-2O-FPg" secondAttribute="leading" constant="8" id="fIu-J2-WWw"/>
+                                    <constraint firstItem="ppj-EQ-KqE" firstAttribute="top" secondItem="Qri-cO-m3v" secondAttribute="top" constant="10" id="ryw-0N-fQ6"/>
+                                    <constraint firstItem="Mq5-8X-nij" firstAttribute="top" secondItem="gx6-2O-FPg" secondAttribute="top" constant="11" id="zco-q2-WNi"/>
+                                </constraints>
+                            </view>
+                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="To" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="8Au-gy-b6v">
+                                <rect key="frame" x="20" y="198" width="353" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="eO5-3L-fYZ"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="LsQ-cR-wAa">
+                                <rect key="frame" x="20" y="258" width="353" height="150"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="150" id="k3V-0l-DgJ"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                            </textView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Pp7-o0-7xY">
+                                <rect key="frame" x="145" y="438" width="103" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="lve-Kl-wsq"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Send SMS"/>
+                                <connections>
+                                    <action selector="btnSms:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="cOE-p0-b0Q"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="LsQ-cR-wAa" firstAttribute="trailing" secondItem="8Au-gy-b6v" secondAttribute="trailing" id="1YZ-IQ-yKs"/>
+                            <constraint firstItem="Pp7-o0-7xY" firstAttribute="centerX" secondItem="5EZ-qb-Rvc" secondAttribute="centerX" id="4Ij-wd-iYX"/>
+                            <constraint firstItem="8Au-gy-b6v" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="20" id="5WG-Ya-wID"/>
+                            <constraint firstItem="gx6-2O-FPg" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="8pN-Cf-7Qa"/>
+                            <constraint firstItem="LsQ-cR-wAa" firstAttribute="leading" secondItem="8Au-gy-b6v" secondAttribute="leading" id="B9a-Vb-Jd2"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="8Au-gy-b6v" secondAttribute="trailing" constant="20" id="CMR-AV-2GT"/>
+                            <constraint firstItem="8Au-gy-b6v" firstAttribute="top" secondItem="gx6-2O-FPg" secondAttribute="bottom" constant="30" id="Eam-Cm-bEe"/>
+                            <constraint firstItem="gx6-2O-FPg" firstAttribute="trailing" secondItem="vDu-zF-Fre" secondAttribute="trailing" id="XKZ-r6-SGj"/>
+                            <constraint firstItem="gx6-2O-FPg" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" id="aC8-7t-ge3"/>
+                            <constraint firstItem="Pp7-o0-7xY" firstAttribute="top" secondItem="LsQ-cR-wAa" secondAttribute="bottom" constant="30" id="gZf-w6-28E"/>
+                            <constraint firstItem="LsQ-cR-wAa" firstAttribute="top" secondItem="8Au-gy-b6v" secondAttribute="bottom" constant="20" id="y0C-wD-zmO"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="txtSmsBody" destination="LsQ-cR-wAa" id="Qxp-DD-B3q"/>
+                        <outlet property="txtTo" destination="8Au-gy-b6v" id="ZdK-Sq-EFh"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="23.664122137404579" y="-27.464788732394368"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="back" width="64" height="64"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

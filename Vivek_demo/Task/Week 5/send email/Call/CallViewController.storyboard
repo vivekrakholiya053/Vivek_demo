@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Call View Controller-->
+        <scene sceneID="s0d-6b-0kx">
+            <objects>
+                <viewController storyboardIdentifier="CallViewController" id="Y6W-OH-hqX" customClass="CallViewController" customModule="Vivek_demo" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="1lj-mg-De4">
+                                <rect key="frame" x="0.0" y="118" width="393" height="50"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hKZ-gI-4Ad">
+                                        <rect key="frame" x="8" y="11" width="24" height="28"/>
+                                        <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain">
+                                            <backgroundConfiguration key="background" image="back"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="btnBack:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="Aya-MK-ui6"/>
+                                        </connections>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Call" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2ZQ-CB-PnL">
+                                        <rect key="frame" x="176" y="10" width="41.333333333333343" height="30"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <viewLayoutGuide key="safeArea" id="MMv-85-QnH"/>
+                                <constraints>
+                                    <constraint firstItem="MMv-85-QnH" firstAttribute="bottom" secondItem="2ZQ-CB-PnL" secondAttribute="bottom" constant="10" id="5e0-Zn-nYj"/>
+                                    <constraint firstItem="2ZQ-CB-PnL" firstAttribute="centerX" secondItem="1lj-mg-De4" secondAttribute="centerX" id="9Lg-bd-QU8"/>
+                                    <constraint firstAttribute="height" constant="50" id="ECK-VF-1XF"/>
+                                    <constraint firstItem="hKZ-gI-4Ad" firstAttribute="top" secondItem="1lj-mg-De4" secondAttribute="top" constant="11" id="EFf-iM-sgu"/>
+                                    <constraint firstItem="hKZ-gI-4Ad" firstAttribute="leading" secondItem="1lj-mg-De4" secondAttribute="leading" constant="8" id="dIW-vB-FPv"/>
+                                    <constraint firstAttribute="bottom" secondItem="hKZ-gI-4Ad" secondAttribute="bottom" constant="11" id="l2j-gT-s0I"/>
+                                    <constraint firstItem="2ZQ-CB-PnL" firstAttribute="top" secondItem="MMv-85-QnH" secondAttribute="top" constant="10" id="vad-RV-sL7"/>
+                                </constraints>
+                            </view>
+                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Enter Contact No" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="J4Q-vC-3Nd">
+                                <rect key="frame" x="20" y="198" width="353" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="d9W-3B-tL4"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="GHN-x1-llq">
+                                <rect key="frame" x="170" y="288" width="53" height="35"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Call"/>
+                                <connections>
+                                    <action selector="btnCall:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="4oq-IE-gWq"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="J4Q-vC-3Nd" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="20" id="0YJ-V2-9wa"/>
+                            <constraint firstItem="J4Q-vC-3Nd" firstAttribute="top" secondItem="1lj-mg-De4" secondAttribute="bottom" constant="30" id="11J-9H-CaS"/>
+                            <constraint firstItem="1lj-mg-De4" firstAttribute="trailing" secondItem="vDu-zF-Fre" secondAttribute="trailing" id="8sP-gN-RiE"/>
+                            <constraint firstItem="1lj-mg-De4" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="As0-WH-GBW"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="J4Q-vC-3Nd" secondAttribute="trailing" constant="20" id="HdO-UN-akk"/>
+                            <constraint firstItem="GHN-x1-llq" firstAttribute="top" secondItem="J4Q-vC-3Nd" secondAttribute="bottom" constant="50" id="Ki4-Ob-6bX"/>
+                            <constraint firstItem="1lj-mg-De4" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" id="sJ2-9Y-eLN"/>
+                            <constraint firstItem="GHN-x1-llq" firstAttribute="centerX" secondItem="5EZ-qb-Rvc" secondAttribute="centerX" id="yFn-jO-790"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="txtContactNo" destination="J4Q-vC-3Nd" id="4zV-Lc-BFq"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="13" y="-27"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="back" width="64" height="64"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

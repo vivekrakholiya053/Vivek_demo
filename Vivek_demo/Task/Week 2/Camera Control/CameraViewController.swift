@@ -47,8 +47,8 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
     override func viewDidLoad() {
         super.viewDidLoad()
         navigationController?.setNavigationBarHidden(true, animated: true)
-        setupGesture() // For btnimageView (gallery)
-        setupReloadButtonGesture() // New: For btnReload (rotate/pause/play)
+        setupGesture()
+        setupReloadButtonGesture()
         setupDevice()
         setUpCaptureSession()
         configureSessionInputsAndOutputs()
@@ -147,9 +147,9 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
         if cameraPreviewLayer == nil {
             cameraPreviewLayer = AVCaptureVideoPreviewLayer(session: captureSession)
             cameraPreviewLayer?.videoGravity = .resizeAspectFill
-            cameraPreviewLayer?.frame = cameralayerView.layer.bounds
             cameralayerView.layer.addSublayer(cameraPreviewLayer!)
         }
+        cameraPreviewLayer?.frame = cameralayerView.layer.bounds
     }
     
     func startRunningCaptureSession() {
@@ -851,9 +851,6 @@ extension CameraViewController: UIImagePickerControllerDelegate,
                 return
             }
         }
-        
-        
-        
         if recordedVideos.isEmpty && imgArr.isEmpty {
             print("No photos or videos recorded yet to open gallery.")
             let alert = UIAlertController(title: "No Media", message: "You haven't recorded any videos or captured any photos yet.", preferredStyle: .alert)

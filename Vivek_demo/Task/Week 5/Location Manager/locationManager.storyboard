@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <capability name="Map view configurations" minToolsVersion="14.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Location Manager View Controller-->
+        <scene sceneID="s0d-6b-0kx">
+            <objects>
+                <viewController storyboardIdentifier="locationManagerViewController" id="Y6W-OH-hqX" customClass="locationManagerViewController" customModule="Vivek_demo" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="JYS-yI-Nm1">
+                                <rect key="frame" x="0.0" y="118" width="393" height="50"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="JX7-hp-Uf2">
+                                        <rect key="frame" x="8" y="11" width="24" height="28"/>
+                                        <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain">
+                                            <backgroundConfiguration key="background" image="back"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="btnBack:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="BIA-2N-6gx"/>
+                                        </connections>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Location Manager" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SWG-mF-5tR">
+                                        <rect key="frame" x="99.666666666666686" y="10" width="194" height="30"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <viewLayoutGuide key="safeArea" id="a7A-sW-DHa"/>
+                                <constraints>
+                                    <constraint firstItem="SWG-mF-5tR" firstAttribute="centerX" secondItem="JYS-yI-Nm1" secondAttribute="centerX" id="9VJ-Yd-oic"/>
+                                    <constraint firstAttribute="bottom" secondItem="JX7-hp-Uf2" secondAttribute="bottom" constant="11" id="KoO-GP-zKf"/>
+                                    <constraint firstItem="a7A-sW-DHa" firstAttribute="bottom" secondItem="SWG-mF-5tR" secondAttribute="bottom" constant="10" id="SYI-Rw-K5R"/>
+                                    <constraint firstItem="JX7-hp-Uf2" firstAttribute="top" secondItem="JYS-yI-Nm1" secondAttribute="top" constant="11" id="X1v-tZ-n3y"/>
+                                    <constraint firstItem="JX7-hp-Uf2" firstAttribute="leading" secondItem="JYS-yI-Nm1" secondAttribute="leading" constant="8" id="llv-CE-hzJ"/>
+                                    <constraint firstAttribute="height" constant="50" id="tcF-Kc-RyU"/>
+                                    <constraint firstItem="SWG-mF-5tR" firstAttribute="top" secondItem="a7A-sW-DHa" secondAttribute="top" constant="10" id="zg3-Tc-6cy"/>
+                                </constraints>
+                            </view>
+                            <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="VGJ-mA-hzY">
+                                <rect key="frame" x="0.0" y="168" width="393" height="684"/>
+                                <standardMapConfiguration key="preferredConfiguration"/>
+                            </mapView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="bottom" secondItem="VGJ-mA-hzY" secondAttribute="bottom" id="8mI-Gv-rPJ"/>
+                            <constraint firstItem="JYS-yI-Nm1" firstAttribute="trailing" secondItem="vDu-zF-Fre" secondAttribute="trailing" id="9ae-sd-Rih"/>
+                            <constraint firstItem="VGJ-mA-hzY" firstAttribute="top" secondItem="JYS-yI-Nm1" secondAttribute="bottom" id="ORH-rr-YCj"/>
+                            <constraint firstItem="JYS-yI-Nm1" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="PbL-Sw-bKZ"/>
+                            <constraint firstItem="JYS-yI-Nm1" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" id="SxV-5z-TZf"/>
+                            <constraint firstItem="VGJ-mA-hzY" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="efo-Pb-HrH"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="VGJ-mA-hzY" secondAttribute="trailing" id="qFD-kx-9Lq"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="mapView" destination="VGJ-mA-hzY" id="cu2-uN-6qp"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="18" y="-34"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="back" width="64" height="64"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
