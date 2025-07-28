@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Y6W-OH-hqX">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Y6W-OH-hqX">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="collection view cell content view" minToolsVersion="11.0"/>
@@ -142,7 +142,7 @@
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PcA-bx-rtk">
-                                <rect key="frame" x="0.0" y="118" width="393" height="50"/>
+                                <rect key="frame" x="0.0" y="59" width="393" height="50"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ddY-ls-jHh">
                                         <rect key="frame" x="8" y="11" width="24" height="28"/>
@@ -177,8 +177,8 @@
                                     <constraint firstItem="ddY-ls-jHh" firstAttribute="leading" secondItem="PcA-bx-rtk" secondAttribute="leading" constant="8" id="zlb-sz-VK6"/>
                                 </constraints>
                             </view>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qmS-OK-YaR">
-                                <rect key="frame" x="0.0" y="168" width="393" height="474"/>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Qpn-uG-6ew">
+                                <rect key="frame" x="0.0" y="109" width="393" height="583"/>
                                 <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </view>
                         </subviews>
@@ -186,16 +186,16 @@
                         <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
-                            <constraint firstItem="sfJ-wZ-b6N" firstAttribute="top" secondItem="qmS-OK-YaR" secondAttribute="bottom" constant="50" id="4AS-Wp-3s2"/>
                             <constraint firstItem="PcA-bx-rtk" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" id="Awo-w0-mML"/>
-                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="qmS-OK-YaR" secondAttribute="trailing" id="RBe-df-Wai"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="Qpn-uG-6ew" secondAttribute="trailing" id="BoH-qR-ewj"/>
+                            <constraint firstItem="Qpn-uG-6ew" firstAttribute="top" secondItem="PcA-bx-rtk" secondAttribute="bottom" id="SI1-wg-ylQ"/>
+                            <constraint firstItem="Qpn-uG-6ew" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="SzK-tg-Y6F"/>
                             <constraint firstItem="PcA-bx-rtk" firstAttribute="trailing" secondItem="vDu-zF-Fre" secondAttribute="trailing" id="Tha-p6-9go"/>
                             <constraint firstItem="sfJ-wZ-b6N" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="VJ7-Jl-gYm"/>
                             <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="sfJ-wZ-b6N" secondAttribute="trailing" id="X7c-ne-t5t"/>
                             <constraint firstItem="PcA-bx-rtk" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="d5A-OG-T6S"/>
-                            <constraint firstItem="qmS-OK-YaR" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="gyo-F6-uwn"/>
-                            <constraint firstItem="qmS-OK-YaR" firstAttribute="top" secondItem="PcA-bx-rtk" secondAttribute="bottom" id="j5w-Om-3m8"/>
                             <constraint firstAttribute="bottom" secondItem="sfJ-wZ-b6N" secondAttribute="bottom" id="mp2-cc-zCC"/>
+                            <constraint firstItem="sfJ-wZ-b6N" firstAttribute="top" secondItem="Qpn-uG-6ew" secondAttribute="bottom" id="wP0-sp-3JG"/>
                         </constraints>
                     </view>
                     <connections>
@@ -205,7 +205,7 @@
                         <outlet property="btnVideo" destination="npG-N0-dhb" id="qzo-AJ-xex"/>
                         <outlet property="btnimageView" destination="I2D-tP-ZLU" id="1jf-1h-lLq"/>
                         <outlet property="cameraView" destination="sfJ-wZ-b6N" id="Sec-Sz-qu7"/>
-                        <outlet property="cameralayerView" destination="qmS-OK-YaR" id="8CR-YV-t4P"/>
+                        <outlet property="cameralayerView" destination="Qpn-uG-6ew" id="dgu-oA-feJ"/>
                         <outlet property="flashimgView" destination="HRw-MT-Zlg" id="OIN-bB-3ui"/>
                         <outlet property="lblBack" destination="PcA-bx-rtk" id="faK-7n-BT2"/>
                         <outlet property="lblTimer" destination="iLa-ZH-rcd" id="boT-ze-FW9"/>
@@ -226,10 +226,10 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="ErC-MY-tml">
-                                <rect key="frame" x="0.0" y="168" width="393" height="573.66666666666663"/>
+                                <rect key="frame" x="0.0" y="109" width="393" height="666.66666666666663"/>
                             </imageView>
                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="LSV-2W-XOs">
-                                <rect key="frame" x="0.0" y="749.66666666666663" width="393" height="34.333333333333371"/>
+                                <rect key="frame" x="0.0" y="783.66666666666663" width="393" height="34.333333333333371"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lDM-aO-U2V">
                                         <rect key="frame" x="0.0" y="0.0" width="191.66666666666666" height="34.333333333333336"/>
@@ -279,7 +279,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <navigationBar contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="FjM-at-u0n">
-                                <rect key="frame" x="0.0" y="118" width="393" height="44"/>
+                                <rect key="frame" x="0.0" y="59" width="393" height="44"/>
                                 <items>
                                     <navigationItem title="Photos" id="skD-Um-Xxe">
                                         <barButtonItem key="leftBarButtonItem" style="plain" systemItem="cancel" id="MWX-MS-BtI">
@@ -287,85 +287,108 @@
                                                 <action selector="btnCancel:" destination="gEK-rj-vge" id="xm7-rN-yqd"/>
                                             </connections>
                                         </barButtonItem>
-                                        <barButtonItem key="rightBarButtonItem" style="plain" id="MPo-Km-Bfj">
-                                            <button key="customView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" id="ABM-iN-8FR">
-                                                <rect key="frame" x="290" y="4.6666666666666679" width="87" height="35"/>
-                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                <state key="normal" title="Button"/>
-                                                <buttonConfiguration key="configuration" style="plain" title="videos"/>
-                                                <connections>
-                                                    <action selector="btnVideo:" destination="gEK-rj-vge" eventType="touchUpInside" id="lef-GG-3DX"/>
-                                                </connections>
-                                            </button>
-                                        </barButtonItem>
                                     </navigationItem>
                                 </items>
                             </navigationBar>
-                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="JDt-TT-hO6">
-                                <rect key="frame" x="0.0" y="162" width="393" height="573"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="ey6-ch-39s">
-                                    <size key="itemSize" width="184" height="185"/>
-                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
-                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
-                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
-                                </collectionViewFlowLayout>
-                                <cells>
-                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="cell" id="QkT-RM-Ib2" customClass="PhotoCollectionViewCell" customModule="Vivek_demo" customModuleProvider="target">
-                                        <rect key="frame" x="0.0" y="0.0" width="184" height="185"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="Z1R-SB-qz4">
-                                            <rect key="frame" x="0.0" y="0.0" width="184" height="185"/>
-                                            <autoresizingMask key="autoresizingMask"/>
-                                            <subviews>
-                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="BFK-cT-LFx">
-                                                    <rect key="frame" x="0.0" y="0.0" width="184" height="185"/>
-                                                    <constraints>
-                                                        <constraint firstAttribute="height" constant="110" id="MRi-vg-Nwg"/>
-                                                        <constraint firstAttribute="width" constant="110" id="cQ2-te-wsC"/>
-                                                    </constraints>
-                                                </imageView>
-                                            </subviews>
-                                            <constraints>
-                                                <constraint firstAttribute="bottom" secondItem="BFK-cT-LFx" secondAttribute="bottom" id="6LE-yO-lX8"/>
-                                                <constraint firstItem="BFK-cT-LFx" firstAttribute="top" secondItem="Z1R-SB-qz4" secondAttribute="top" id="BV9-k3-wm0"/>
-                                                <constraint firstAttribute="trailing" secondItem="BFK-cT-LFx" secondAttribute="trailing" id="ZwW-rT-Kly"/>
-                                                <constraint firstItem="BFK-cT-LFx" firstAttribute="leading" secondItem="Z1R-SB-qz4" secondAttribute="leading" id="eIZ-2Y-ynO"/>
-                                            </constraints>
-                                        </collectionViewCellContentView>
-                                        <size key="customSize" width="184" height="185"/>
+                            <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sZr-NM-CgC">
+                                <rect key="frame" x="0.0" y="108" width="393" height="34.333333333333343"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="daE-Ss-ifX">
+                                        <rect key="frame" x="0.0" y="0.0" width="196.66666666666666" height="34.333333333333336"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Photos"/>
                                         <connections>
-                                            <outlet property="imageView" destination="BFK-cT-LFx" id="D0H-Sl-jCx"/>
+                                            <action selector="photosButtonTapped:" destination="gEK-rj-vge" eventType="touchUpInside" id="bTF-MH-UFI"/>
                                         </connections>
-                                    </collectionViewCell>
-                                </cells>
-                                <connections>
-                                    <outlet property="dataSource" destination="gEK-rj-vge" id="W51-9U-jfI"/>
-                                    <outlet property="delegate" destination="gEK-rj-vge" id="ccr-66-VcG"/>
-                                </connections>
-                            </collectionView>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="D5V-BC-ueY">
+                                        <rect key="frame" x="196.66666666666663" y="0.0" width="196.33333333333337" height="34.333333333333336"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Videos"/>
+                                        <connections>
+                                            <action selector="videosButtonTapped:" destination="gEK-rj-vge" eventType="touchUpInside" id="qwt-VU-Ofw"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="juR-jv-F3x">
+                                <rect key="frame" x="0.0" y="142.33333333333331" width="393" height="709.66666666666674"/>
+                                <subviews>
+                                    <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" id="JDt-TT-hO6">
+                                        <rect key="frame" x="0.0" y="14" width="393" height="696"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="ey6-ch-39s">
+                                            <size key="itemSize" width="184" height="185"/>
+                                            <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                            <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                            <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                        </collectionViewFlowLayout>
+                                        <cells>
+                                            <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="cell" id="QkT-RM-Ib2" customClass="PhotoCollectionViewCell" customModule="Vivek_demo" customModuleProvider="target">
+                                                <rect key="frame" x="0.0" y="0.0" width="184" height="185"/>
+                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="Z1R-SB-qz4">
+                                                    <rect key="frame" x="0.0" y="0.0" width="184" height="185"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                    <subviews>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="BFK-cT-LFx">
+                                                            <rect key="frame" x="0.0" y="0.0" width="184" height="185"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="height" constant="110" id="MRi-vg-Nwg"/>
+                                                                <constraint firstAttribute="width" constant="110" id="cQ2-te-wsC"/>
+                                                            </constraints>
+                                                        </imageView>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstAttribute="bottom" secondItem="BFK-cT-LFx" secondAttribute="bottom" id="6LE-yO-lX8"/>
+                                                        <constraint firstItem="BFK-cT-LFx" firstAttribute="top" secondItem="Z1R-SB-qz4" secondAttribute="top" id="BV9-k3-wm0"/>
+                                                        <constraint firstAttribute="trailing" secondItem="BFK-cT-LFx" secondAttribute="trailing" id="ZwW-rT-Kly"/>
+                                                        <constraint firstItem="BFK-cT-LFx" firstAttribute="leading" secondItem="Z1R-SB-qz4" secondAttribute="leading" id="eIZ-2Y-ynO"/>
+                                                    </constraints>
+                                                </collectionViewCellContentView>
+                                                <size key="customSize" width="184" height="185"/>
+                                                <connections>
+                                                    <outlet property="imageView" destination="BFK-cT-LFx" id="D0H-Sl-jCx"/>
+                                                </connections>
+                                            </collectionViewCell>
+                                        </cells>
+                                        <connections>
+                                            <outlet property="dataSource" destination="gEK-rj-vge" id="W51-9U-jfI"/>
+                                            <outlet property="delegate" destination="gEK-rj-vge" id="ccr-66-VcG"/>
+                                        </connections>
+                                    </collectionView>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="5b3-YN-w8V"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
+                            <constraint firstItem="5b3-YN-w8V" firstAttribute="trailing" secondItem="sZr-NM-CgC" secondAttribute="trailing" id="4Us-Fo-Gwy"/>
                             <constraint firstItem="FjM-at-u0n" firstAttribute="trailing" secondItem="5b3-YN-w8V" secondAttribute="trailing" id="4vu-XM-Mr8"/>
-                            <constraint firstItem="5b3-YN-w8V" firstAttribute="bottom" secondItem="JDt-TT-hO6" secondAttribute="bottom" id="94a-5N-atY"/>
                             <constraint firstItem="FjM-at-u0n" firstAttribute="leading" secondItem="5b3-YN-w8V" secondAttribute="leading" id="EPg-Wy-999"/>
+                            <constraint firstItem="sZr-NM-CgC" firstAttribute="leading" secondItem="5b3-YN-w8V" secondAttribute="leading" id="FHb-30-Qhn"/>
                             <constraint firstItem="FjM-at-u0n" firstAttribute="top" secondItem="OPM-v3-lfs" secondAttribute="topMargin" id="JMS-4u-ees"/>
-                            <constraint firstItem="5b3-YN-w8V" firstAttribute="trailing" secondItem="JDt-TT-hO6" secondAttribute="trailing" id="c7g-xu-lSE"/>
-                            <constraint firstItem="JDt-TT-hO6" firstAttribute="leading" secondItem="5b3-YN-w8V" secondAttribute="leading" id="jdy-NA-Z15"/>
-                            <constraint firstItem="JDt-TT-hO6" firstAttribute="top" secondItem="FjM-at-u0n" secondAttribute="bottom" id="qe4-Ie-D30"/>
+                            <constraint firstItem="5b3-YN-w8V" firstAttribute="trailing" secondItem="juR-jv-F3x" secondAttribute="trailing" id="MIM-Oa-sX5"/>
+                            <constraint firstItem="juR-jv-F3x" firstAttribute="leading" secondItem="5b3-YN-w8V" secondAttribute="leading" id="QPx-i3-Fi8"/>
+                            <constraint firstItem="sZr-NM-CgC" firstAttribute="top" secondItem="FjM-at-u0n" secondAttribute="bottom" constant="5" id="Yop-BK-qmw"/>
+                            <constraint firstItem="juR-jv-F3x" firstAttribute="top" secondItem="sZr-NM-CgC" secondAttribute="bottom" id="cGM-x7-bKq"/>
+                            <constraint firstAttribute="bottom" secondItem="juR-jv-F3x" secondAttribute="bottom" id="gog-t5-utl"/>
                         </constraints>
                     </view>
                     <toolbarItems/>
                     <simulatedToolbarMetrics key="simulatedBottomBarMetrics"/>
                     <connections>
                         <outlet property="collectionView" destination="JDt-TT-hO6" id="itm-bC-nDV"/>
+                        <outlet property="containerView" destination="juR-jv-F3x" id="4ku-Qi-J2q"/>
+                        <outlet property="photosButton" destination="daE-Ss-ifX" id="hyS-8p-9Zm"/>
+                        <outlet property="videosButton" destination="D5V-BC-ueY" id="0iC-VX-Nlh"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="9oc-G4-yem" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1573" y="-35"/>
+            <point key="canvasLocation" x="1571.7557251908397" y="-35.211267605633807"/>
         </scene>
         <!--Image Open View Controller-->
         <scene sceneID="4KZ-u6-dgB">
@@ -376,10 +399,10 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="jZg-Q9-Cxz">
-                                <rect key="frame" x="0.0" y="188" width="393" height="596"/>
+                                <rect key="frame" x="0.0" y="129" width="393" height="689"/>
                             </imageView>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="1fv-pe-MSu">
-                                <rect key="frame" x="0.0" y="118" width="393" height="50"/>
+                                <rect key="frame" x="0.0" y="59" width="393" height="50"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="avd-Jt-RDc">
                                         <rect key="frame" x="8" y="11" width="38" height="28"/>
@@ -430,31 +453,8 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <navigationBar contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fDi-Qo-iH9">
-                                <rect key="frame" x="0.0" y="118" width="393" height="44"/>
-                                <items>
-                                    <navigationItem title="Videos" id="HMf-N7-0jO">
-                                        <barButtonItem key="leftBarButtonItem" style="plain" systemItem="cancel" id="F6B-YC-WVf">
-                                            <connections>
-                                                <action selector="btnCancel:" destination="5nM-Sl-HJa" id="8z0-ze-6OQ"/>
-                                            </connections>
-                                        </barButtonItem>
-                                        <barButtonItem key="rightBarButtonItem" style="plain" id="moC-dw-p8f">
-                                            <button key="customView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" id="E6q-sg-CdG">
-                                                <rect key="frame" x="290" y="4.6666666666666679" width="87" height="35"/>
-                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                <state key="normal" title="Button"/>
-                                                <buttonConfiguration key="configuration" style="plain" title="Photos"/>
-                                                <connections>
-                                                    <action selector="btnPhotos:" destination="5nM-Sl-HJa" eventType="touchUpInside" id="1Kq-Cg-CSD"/>
-                                                </connections>
-                                            </button>
-                                        </barButtonItem>
-                                    </navigationItem>
-                                </items>
-                            </navigationBar>
                             <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="w0J-xf-hmz">
-                                <rect key="frame" x="0.0" y="172" width="393" height="612"/>
+                                <rect key="frame" x="0.0" y="59" width="393" height="759"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="SsS-wq-wUS">
                                     <size key="itemSize" width="152" height="173"/>
@@ -507,12 +507,9 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="hKf-WO-7Qn" firstAttribute="bottom" secondItem="w0J-xf-hmz" secondAttribute="bottom" id="PXZ-h4-hat"/>
-                            <constraint firstItem="fDi-Qo-iH9" firstAttribute="top" secondItem="hKf-WO-7Qn" secondAttribute="top" id="XMi-Ju-Whv"/>
-                            <constraint firstItem="fDi-Qo-iH9" firstAttribute="leading" secondItem="hKf-WO-7Qn" secondAttribute="leading" id="idm-Ui-yGk"/>
-                            <constraint firstItem="fDi-Qo-iH9" firstAttribute="trailing" secondItem="hKf-WO-7Qn" secondAttribute="trailing" id="isx-ND-4qW"/>
+                            <constraint firstItem="w0J-xf-hmz" firstAttribute="top" secondItem="hKf-WO-7Qn" secondAttribute="top" id="etM-eY-vQu"/>
                             <constraint firstItem="hKf-WO-7Qn" firstAttribute="trailing" secondItem="w0J-xf-hmz" secondAttribute="trailing" id="jOg-gG-Ucz"/>
                             <constraint firstItem="w0J-xf-hmz" firstAttribute="leading" secondItem="hKf-WO-7Qn" secondAttribute="leading" id="x2H-ry-zul"/>
-                            <constraint firstItem="w0J-xf-hmz" firstAttribute="top" secondItem="fDi-Qo-iH9" secondAttribute="bottom" constant="10" id="ySF-hN-DIe"/>
                         </constraints>
                     </view>
                     <connections>
@@ -532,11 +529,11 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="n1H-B1-KHc">
-                                <rect key="frame" x="0.0" y="178" width="393" height="606"/>
+                                <rect key="frame" x="0.0" y="119" width="393" height="699"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="41Q-Ju-rF2">
-                                <rect key="frame" x="0.0" y="118" width="393" height="50"/>
+                                <rect key="frame" x="0.0" y="59" width="393" height="50"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SMj-tT-Za1">
                                         <rect key="frame" x="8" y="11" width="38" height="28"/>

@@ -112,7 +112,7 @@
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dfn-e0-y6B">
                                 <rect key="frame" x="0.0" y="59" width="393" height="50"/>
                                 <subviews>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ksa-Z4-HIV">
+                                    <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ksa-Z4-HIV">
                                         <rect key="frame" x="8" y="11" width="38" height="28"/>
                                         <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <state key="normal" title="Button"/>
@@ -136,9 +136,9 @@
                                     <constraint firstAttribute="bottom" secondItem="ksa-Z4-HIV" secondAttribute="bottom" constant="11" id="Aku-ii-7Y0"/>
                                     <constraint firstAttribute="height" constant="50" id="FHb-Jj-IXI"/>
                                     <constraint firstItem="JvR-xu-7I3" firstAttribute="centerX" secondItem="dfn-e0-y6B" secondAttribute="centerX" id="UmC-fe-A7c"/>
-                                    <constraint firstItem="JvR-xu-7I3" firstAttribute="centerY" secondItem="ksa-Z4-HIV" secondAttribute="centerY" id="Wki-lF-Y0X"/>
-                                    <constraint firstItem="JvR-xu-7I3" firstAttribute="leading" secondItem="ksa-Z4-HIV" secondAttribute="trailing" constant="90" id="mV0-YT-vN3"/>
+                                    <constraint firstItem="JvR-xu-7I3" firstAttribute="top" secondItem="j67-jO-cf0" secondAttribute="top" constant="10" id="cdk-tb-ed9"/>
                                     <constraint firstItem="ksa-Z4-HIV" firstAttribute="leading" secondItem="dfn-e0-y6B" secondAttribute="leading" constant="8" id="ntn-Ba-Hql"/>
+                                    <constraint firstItem="j67-jO-cf0" firstAttribute="bottom" secondItem="JvR-xu-7I3" secondAttribute="bottom" constant="10" id="xZ0-1T-GKG"/>
                                 </constraints>
                             </view>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="plW-Be-L05">

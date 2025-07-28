@@ -220,10 +220,10 @@
                                                     </connections>
                                                 </button>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qcH-FB-39j">
-                                                    <rect key="frame" x="0.0" y="0.0" width="379" height="68"/>
+                                                    <rect key="frame" x="0.0" y="0.0" width="379" height="77"/>
                                                     <subviews>
-                                                        <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bgS-DY-Odz">
-                                                            <rect key="frame" x="8" y="11" width="29" height="28"/>
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bgS-DY-Odz">
+                                                            <rect key="frame" x="8" y="11" width="24" height="37"/>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" title="Button"/>
                                                             <buttonConfiguration key="configuration" style="plain">
@@ -234,11 +234,7 @@
                                                             </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Student's Registartion" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pKc-Pg-aFt">
-                                                            <rect key="frame" x="56" y="8" width="300" height="30"/>
-                                                            <constraints>
-                                                                <constraint firstAttribute="width" constant="300" id="Ezt-IL-UCQ"/>
-                                                                <constraint firstAttribute="height" constant="30" id="aE8-B7-aeP"/>
-                                                            </constraints>
+                                                            <rect key="frame" x="62" y="17" width="286.66666666666669" height="36"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="30"/>
                                                             <nil key="textColor"/>
                                                             <nil key="highlightedColor"/>
@@ -246,12 +242,11 @@
                                                     </subviews>
                                                     <viewLayoutGuide key="safeArea" id="CyV-er-POX"/>
                                                     <constraints>
-                                                        <constraint firstItem="pKc-Pg-aFt" firstAttribute="top" secondItem="qcH-FB-39j" secondAttribute="top" constant="8" id="3Fo-qW-t0W"/>
-                                                        <constraint firstItem="CyV-er-POX" firstAttribute="trailing" secondItem="pKc-Pg-aFt" secondAttribute="trailing" constant="23" id="7vi-uy-Mai"/>
+                                                        <constraint firstItem="pKc-Pg-aFt" firstAttribute="top" secondItem="CyV-er-POX" secondAttribute="top" constant="8" id="6hV-3M-yxd"/>
+                                                        <constraint firstItem="CyV-er-POX" firstAttribute="bottom" secondItem="pKc-Pg-aFt" secondAttribute="bottom" constant="24" id="7UO-wN-vmX"/>
                                                         <constraint firstAttribute="bottom" secondItem="bgS-DY-Odz" secondAttribute="bottom" constant="29" id="9Pb-aT-PzR"/>
                                                         <constraint firstItem="bgS-DY-Odz" firstAttribute="top" secondItem="qcH-FB-39j" secondAttribute="top" constant="11" id="H01-7w-EgN"/>
-                                                        <constraint firstItem="pKc-Pg-aFt" firstAttribute="leading" secondItem="bgS-DY-Odz" secondAttribute="trailing" constant="24" id="OCz-1S-MWq"/>
-                                                        <constraint firstItem="CyV-er-POX" firstAttribute="bottom" secondItem="pKc-Pg-aFt" secondAttribute="bottom" constant="30" id="XNP-ph-QE7"/>
+                                                        <constraint firstItem="pKc-Pg-aFt" firstAttribute="leading" secondItem="bgS-DY-Odz" secondAttribute="trailing" constant="30" id="b4g-eJ-zoy"/>
                                                         <constraint firstItem="bgS-DY-Odz" firstAttribute="leading" secondItem="qcH-FB-39j" secondAttribute="leading" constant="8" id="uId-cb-P3i"/>
                                                     </constraints>
                                                 </view>
@@ -265,6 +260,7 @@
                                                 <constraint firstItem="XpP-1d-W2p" firstAttribute="centerX" secondItem="Z8E-kw-0iw" secondAttribute="centerX" id="WOB-rD-QUc"/>
                                                 <constraint firstItem="RKM-a7-vJz" firstAttribute="leading" secondItem="IoE-Gf-ulU" secondAttribute="leading" id="Y2o-Dt-6gU"/>
                                                 <constraint firstItem="XpP-1d-W2p" firstAttribute="top" secondItem="Z8E-kw-0iw" secondAttribute="top" constant="100.00000000000001" id="YhR-ZC-3rx"/>
+                                                <constraint firstAttribute="trailingMargin" secondItem="qcH-FB-39j" secondAttribute="trailing" constant="-6" id="ZX2-f6-erW"/>
                                                 <constraint firstItem="KoO-ZZ-4aT" firstAttribute="leading" secondItem="Lld-xC-CC3" secondAttribute="leading" id="ewQ-bw-Ln7"/>
                                                 <constraint firstAttribute="trailing" secondItem="IoE-Gf-ulU" secondAttribute="trailing" constant="20" id="ezU-1p-vHa"/>
                                                 <constraint firstItem="IoE-Gf-ulU" firstAttribute="top" secondItem="Lld-xC-CC3" secondAttribute="bottom" constant="10" id="jhc-yd-Vcc"/>
@@ -383,7 +379,7 @@
                                                             </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Update Student Details" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZkY-W5-BDv">
-                                                            <rect key="frame" x="56" y="8" width="300" height="36"/>
+                                                            <rect key="frame" x="62" y="8" width="300" height="36"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="30"/>
                                                             <nil key="textColor"/>
                                                             <nil key="highlightedColor"/>
@@ -391,7 +387,7 @@
                                                     </subviews>
                                                     <viewLayoutGuide key="safeArea" id="yoP-zf-jLw"/>
                                                     <constraints>
-                                                        <constraint firstItem="ZkY-W5-BDv" firstAttribute="leading" secondItem="Qd1-pY-khb" secondAttribute="trailing" constant="24" id="540-OP-HQx"/>
+                                                        <constraint firstItem="ZkY-W5-BDv" firstAttribute="leading" secondItem="Qd1-pY-khb" secondAttribute="trailing" constant="30" id="540-OP-HQx"/>
                                                         <constraint firstAttribute="bottom" secondItem="Qd1-pY-khb" secondAttribute="bottom" constant="29" id="J15-dN-MXs"/>
                                                         <constraint firstItem="ZkY-W5-BDv" firstAttribute="top" secondItem="8cb-Wb-EBz" secondAttribute="top" constant="8" id="K5W-AY-IMk"/>
                                                         <constraint firstItem="Qd1-pY-khb" firstAttribute="leading" secondItem="8cb-Wb-EBz" secondAttribute="leading" constant="8" id="qEQ-hB-mSG"/>

@@ -15,6 +15,9 @@ class AddFileViewController: UIViewController,UITextFieldDelegate, UITextViewDel
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        txtFileContent.layer.borderWidth = 1
+        txtFileContent.layer.borderColor = UIColor.systemGray4.cgColor
+        txtFileContent.layer.cornerRadius = 5
         tctFileName.delegate = self
         txtFileContent.delegate = self
 
@@ -41,7 +44,6 @@ class AddFileViewController: UIViewController,UITextFieldDelegate, UITextViewDel
     
     func Alert() -> Bool
     {
-        var message = ""
         
         if tctFileName.text?.isEmpty == true {
             showAlert(title: "Alert!", message: "FileName is empty")

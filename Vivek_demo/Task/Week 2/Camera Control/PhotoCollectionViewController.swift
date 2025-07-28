@@ -1,30 +1,124 @@
-//
-//  PhotoCollectionViewController.swift
-//  Vivek_demo
-//
-//  Created by DREAMWORLD on 09/07/25.
-//
-
 import UIKit
+import AVFoundation
 
-class PhotoCollectionViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate,
-UIImagePickerControllerDelegate & UINavigationControllerDelegate {
+// Define MediaType enum to distinguish between photos and videos
+public enum MediaType {
+    case photos
+    case videos
+}
 
+
+
+class PhotoCollectionViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate {
+
+    @IBOutlet weak var containerView: UIView! // This will now be actively used
+    @IBOutlet weak var videosButton: UIButton!
+    @IBOutlet weak var photosButton: UIButton!
     @IBOutlet weak var collectionView: UICollectionView!
-    var receivedImages = [UIImage]()
 
-    var receivedVideoURLs: [URL]?
+    var receivedImages: [UIImage] = []
+    var receivedVideoURLs: [URL] = []
+
+    public var currentMediaType: MediaType = .photos
+    private var videoContentVC: VideoCollectionViewController?
+    
+    private var currentEmbeddedChildVC: UIViewController?
+
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        
         collectionView.delegate = self
         collectionView.dataSource = self
 
         navigationItem.setHidesBackButton(true, animated: true)
+        
         if let layout = collectionView.collectionViewLayout as? UICollectionViewFlowLayout {
             layout.estimatedItemSize = .zero
         }
+        videoContentVC = storyboard?.instantiateViewController(withIdentifier: "VideoCollectionViewController") as? VideoCollectionViewController
 
+
+        updateUIForMediaType(.photos)
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        updateUIForMediaType(currentMediaType)
+        
+        currentEmbeddedChildVC?.beginAppearanceTransition(true, animated: animated)
+        currentEmbeddedChildVC?.endAppearanceTransition()
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        currentEmbeddedChildVC?.beginAppearanceTransition(false, animated: animated)
+        currentEmbeddedChildVC?.endAppearanceTransition()
+    }
+
+
+    @IBAction func photosButtonTapped(_ sender: UIButton) {
+        currentMediaType = .photos
+        updateUIForMediaType(currentMediaType)
+    }
+
+    @IBAction func videosButtonTapped(_ sender: UIButton) {
+        currentMediaType = .videos
+        updateUIForMediaType(currentMediaType)
+        if let existingChild = currentEmbeddedChildVC {
+            existingChild.willMove(toParent: nil)
+            existingChild.view.removeFromSuperview()
+            existingChild.removeFromParent()
+            currentEmbeddedChildVC = nil
+        }
+        
+        collectionView.isHidden = true
+
+        guard let videoVC = videoContentVC else {
+            print("Error: VideoCollectionViewController could not be instantiated.")
+            return
+        }
+                videoVC.videoURLs = receivedVideoURLs
+
+        if receivedVideoURLs.isEmpty {
+            if self.presentedViewController == nil {
+                let alert = UIAlertController(title: "No Videos", message: "No videos recorded yet.", preferredStyle: .alert)
+                alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
+                present(alert, animated: true, completion: nil)
+            } else {
+                print("Attempted to present 'No Videos' alert while another presentation is in progress.")
+            }
+            return
+        }
+
+        addChild(videoVC)
+        videoVC.view.frame = containerView.bounds
+        videoVC.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        containerView.addSubview(videoVC.view)
+        videoVC.didMove(toParent: self)
+        currentEmbeddedChildVC = videoVC
+        
+        videoVC.collectionView.reloadData()
+    }
+
+
+    func updateUIForMediaType(_ type: MediaType) {
+        photosButton.setTitleColor(type == .photos ? .blue : .gray, for: .normal)
+        videosButton.setTitleColor(type == .videos ? .blue : .gray, for: .normal)
+
+       
+        if type == .photos {
+            collectionView.isHidden = false
+            if let existingChild = currentEmbeddedChildVC {
+                existingChild.willMove(toParent: nil)
+                existingChild.view.removeFromSuperview()
+                existingChild.removeFromParent()
+                currentEmbeddedChildVC = nil
+            }
+            collectionView.reloadData()
+        } else {
+            collectionView.isHidden = true
+        }
     }
 
 
@@ -33,47 +127,43 @@ UIImagePickerControllerDelegate & UINavigationControllerDelegate {
     }
 
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath) as! PhotoCollectionViewCell
-
-        let image = receivedImages[indexPath.row]
-        cell.imageView.image = image
+        guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath) as? PhotoCollectionViewCell else {
+            fatalError("Unable to dequeue PhotoCollectionViewCell with identifier 'PhotoCell'. Check registration and Custom Class.")
+        }
+        cell.imageView.image = receivedImages[indexPath.row]
         return cell
     }
 
+
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        let openPhoto = self.storyboard?.instantiateViewController(withIdentifier: "ImageOpenViewController") as! ImageOpenViewController
-
+        guard let openPhoto = self.storyboard?.instantiateViewController(withIdentifier: "ImageOpenViewController") as? ImageOpenViewController else { return }
         openPhoto.selectedImage = receivedImages[indexPath.row]
-
         self.navigationController?.pushViewController(openPhoto, animated: true)
     }
-
 
     @IBAction func btnCancel(_ sender: UIBarButtonItem) {
         self.navigationController?.popViewController(animated: true)
     }
+}
 
-    @IBAction func btnVideo(_ sender: UIButton) {
-        if let videoCollectionVC = self.storyboard?.instantiateViewController(withIdentifier: "VideoCollectionViewController") as? VideoCollectionViewController {
+extension PhotoCollectionViewController: CameraViewControllerDelegate {
+    func cameraViewController(_ controller: CameraViewController, didFinishCapturingImages images: [UIImage]) {
+        self.receivedImages = images
+        DispatchQueue.main.async {
+            self.currentMediaType = .photos
+            self.updateUIForMediaType(self.currentMediaType)
+        }
+    }
 
-            if let urls = receivedVideoURLs, !urls.isEmpty {
-                videoCollectionVC.videoURLs = urls
-            } else if let cameraVC = self.navigationController?.viewControllers.first(where: { $0 is CameraViewController }) as? CameraViewController {
-                videoCollectionVC.videoURLs = cameraVC.recordedVideos
-            } else {
-                print("Error: No video URLs found to display in VideoCollectionViewController.")
-                let alert = UIAlertController(title: "No Videos", message: "No videos recorded yet.", preferredStyle: .alert)
-                alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
-                present(alert, animated: true, completion: nil)
-                return
-            }
-
-            self.navigationController?.pushViewController(videoCollectionVC, animated: true)
-        } else {
-            print("Error: Could not instantiate VideoCollectionViewController from storyboard.")
+    func cameraViewController(_ controller: CameraViewController, didFinishRecordingVideos videoURLs: [URL]) {
+        self.receivedVideoURLs = videoURLs
+        DispatchQueue.main.async {
+            self.currentMediaType = .videos
+            self.updateUIForMediaType(self.currentMediaType)
         }
     }
 }
+
 
 extension PhotoCollectionViewController: UICollectionViewDelegateFlowLayout {
     func collectionView(_ collectionView: UICollectionView,
@@ -87,16 +177,17 @@ extension PhotoCollectionViewController: UICollectionViewDelegateFlowLayout {
         return CGSize(width: width, height: width)
     }
 
-
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
         return 5
     }
+
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumInteritemSpacingForSectionAt section: Int) -> CGFloat {
         return 0
     }
+
     func collectionView(_ collectionView: UICollectionView,
                         layout collectionViewLayout: UICollectionViewLayout,
                         insetForSectionAt section: Int) -> UIEdgeInsets {
-        return UIEdgeInsets(top: 8, left: 8, bottom: 8, right: 8)
+        return UIEdgeInsets(top: 8, left: 15, bottom: 8, right: -5)
     }
 }

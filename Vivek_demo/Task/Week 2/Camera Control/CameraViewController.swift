@@ -2,8 +2,23 @@ import UIKit
 import AVFoundation
 import MobileCoreServices
 
+protocol CameraViewControllerDelegate: AnyObject {
+    func cameraViewController(_ controller: CameraViewController, didFinishRecordingVideos videoURLs: [URL])
+}
+enum FlashMode {
+    case on
+    case off
+    case auto
+}
+
+var currentFlashMode: FlashMode = .off // Initialize with a default
+
 class CameraViewController: UIViewController, GallaryViewControllerDelegate,
                             AVCaptureFileOutputRecordingDelegate {
+    
+    weak var delegate: CameraViewControllerDelegate?
+
+    var currentFlashMode: FlashMode = .on
     var imgArr: [UIImage] = []
     var recordedVideos: [URL] = []
     @IBOutlet weak var lblBack: UIView!
@@ -147,11 +162,17 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
         if cameraPreviewLayer == nil {
             cameraPreviewLayer = AVCaptureVideoPreviewLayer(session: captureSession)
             cameraPreviewLayer?.videoGravity = .resizeAspectFill
+            
             cameralayerView.layer.addSublayer(cameraPreviewLayer!)
         }
-        cameraPreviewLayer?.frame = cameralayerView.layer.bounds
+        cameraPreviewLayer?.frame = cameralayerView.bounds
     }
     
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        cameraPreviewLayer?.frame = cameralayerView.bounds
+
+    }
     func startRunningCaptureSession() {
         view.bringSubviewToFront(lblBack)
         view.bringSubviewToFront(optionView)
@@ -165,6 +186,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
     
     @IBAction func btnCameraTapped(_ sender: UIButton) {
         print("BtnCamera tapped (Photo Mode)")
+        
         if !btnTap && (isRecording || isPaused) {
             if isRecording {
                 movieOutput?.stopRecording()
@@ -184,8 +206,8 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
                     device.torchMode = .off
                 }
                 device.unlockForConfiguration()
-                flashimgView.image = UIImage(named: "flash-off")
-                flashon = false
+                flashimgView.image = UIImage(named: "flash")
+                currentFlashMode = .on
             } catch {
                 print("Error turning off torch when switching to photo mode: \(error)")
             }
@@ -215,8 +237,8 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
                         device.torchMode = .off
                     }
                     device.unlockForConfiguration()
-                    flashimgView.image = UIImage(named: "flash-off")
-                    flashon = false
+                    flashimgView.image = UIImage(named: "flash")
+                    currentFlashMode = .on
                 } catch {
                     print("Error turning off torch when entering video mode: \(error)")
                 }
@@ -237,8 +259,13 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
                 let photoSettings = AVCapturePhotoSettings(format:
                                                             [AVVideoCodecKey: AVVideoCodecType.jpeg])
                 photoSettings.isHighResolutionPhotoEnabled = true
-                if flashon {
+                switch currentFlashMode {
+                case .on:
                     photoSettings.flashMode = .on
+                case .off:
+                    photoSettings.flashMode = .off
+                case .auto:
+                    photoSettings.flashMode = .auto
                 }
                 photoOutput.isHighResolutionCaptureEnabled = true
                 photoOutput.capturePhoto(with: photoSettings, delegate: self)
@@ -259,7 +286,6 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
             try device.lockForConfiguration()
             
             if !isRecording {
-                // START Recording
                 if device.hasTorch && device.isTorchAvailable {
                     if flashon {
                         try device.setTorchModeOn(level: AVCaptureDevice.maxAvailableTorchLevel)
@@ -287,11 +313,10 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
                 isRecording = true
                 isPaused = false
                 startTimer()
-                btnReload.image = UIImage(named: "pause") // Change to pause icon
+                btnReload.image = UIImage(named: "pause")
                 didPauseDuringRecording = false
                 
             } else {
-                // STOP Recording
                 print("Recording stop initiated from main button.")
                 movieOutput?.stopRecording()
                 photoTappedImage.setImage(UIImage(named: "button"), for: .normal)
@@ -303,7 +328,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
                     device.torchMode = .off
                 }
                 
-                btnReload.image = UIImage(named: "cameraRotate") // Reset to rotate icon
+                btnReload.image = UIImage(named: "cameraRotate")
             }
             device.unlockForConfiguration()
         } catch {
@@ -311,14 +336,15 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
         }
     }
     
+
     @IBAction func btnFlash(_ sender: UIButton) {
-        if flashon {
+        switch currentFlashMode {
+        case .on:
             print("flash button off")
             flashimgView.image = UIImage(named: "flash-off")
-            flashon = false
+            currentFlashMode = .off
             if !btnTap && isRecording {
-                if let device = currentCamera, device.hasTorch &&
-                    device.isTorchAvailable {
+                if let device = currentCamera, device.hasTorch && device.isTorchAvailable {
                     do {
                         try device.lockForConfiguration()
                         if device.torchMode == .on {
@@ -330,17 +356,34 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
                     }
                 }
             }
-        } else {
-            print("flash button on")
-            flashimgView.image = UIImage(named: "flash")
-            flashon = true
+        case .off:
+            print("flash auto")
+            flashimgView.image = UIImage(named: "autoFlash")
+            currentFlashMode = .auto
+            
             if !btnTap && isRecording {
-                if let device = currentCamera, device.hasTorch &&
-                    device.isTorchAvailable {
+                if let device = currentCamera, device.hasTorch && device.isTorchAvailable {
                     do {
                         try device.lockForConfiguration()
-                        try device.setTorchModeOn(level:
-                                                    AVCaptureDevice.maxAvailableTorchLevel)
+                        if device.torchMode == .on {
+                            device.torchMode = .off
+                        }
+                        device.unlockForConfiguration()
+                    } catch {
+                        print("Error setting torch to off for auto mode during recording: \(error)")
+                    }
+                }
+            }
+        case .auto:
+            print("flash button on")
+            flashimgView.image = UIImage(named: "flash")
+            currentFlashMode = .on
+            // If recording, turn on torch
+            if !btnTap && isRecording {
+                if let device = currentCamera, device.hasTorch && device.isTorchAvailable {
+                    do {
+                        try device.lockForConfiguration()
+                        try device.setTorchModeOn(level: AVCaptureDevice.maxAvailableTorchLevel)
                         device.unlockForConfiguration()
                     } catch {
                         print("Error turning on torch during recording: \(error)")
@@ -354,7 +397,6 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
         print("Rotate/Pause/Play button tapped")
         
         if btnTap || (!isRecording && videoSegments.isEmpty) {
-            // Camera rotation logic
             let previousCamera = currentCamera
             currentCamera = (currentCamera?.position == .back) ? frontCamera : backCamera
             
@@ -461,10 +503,177 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
         btnimageView.image = image
         imgArr.append(image)
     }
+    func normalizedRotatedImage(_ image: UIImage) -> UIImage {
+        guard let cgImage = image.cgImage else { return image }
+
+        let orientation = image.imageOrientation
+        let isPortrait = orientation == .left || orientation == .leftMirrored || orientation == .right || orientation == .rightMirrored
+
+        let width = image.size.width
+        let height = image.size.height
+
+        let newSize = isPortrait ? CGSize(width: height, height: width) : CGSize(width: width, height: height)
+
+        UIGraphicsBeginImageContextWithOptions(newSize, false, image.scale)
+        let context = UIGraphicsGetCurrentContext()
+
+        // Rotate context
+        switch orientation {
+        case .right:
+            context?.rotate(by: .pi / 2)
+            context?.translateBy(x: 0, y: -height)
+        case .left:
+            context?.rotate(by: -.pi / 2)
+            context?.translateBy(x: -width, y: 0)
+        case .down:
+            context?.rotate(by: .pi)
+            context?.translateBy(x: -width, y: -height)
+        default:
+            break
+        }
+
+        context?.draw(cgImage, in: CGRect(origin: .zero, size: CGSize(width: width, height: height)))
+        let rotatedImage = UIGraphicsGetImageFromCurrentImageContext()
+        UIGraphicsEndImageContext()
+
+        return rotatedImage ?? image
+    }
 }
 
-// MARK: - AVCapturePhotoCaptureDelegate
+extension UIImage {
+    func fixedOrientation() -> UIImage {
+        if imageOrientation == .up {
+            return self
+        }
+        
+        var transform: CGAffineTransform = .identity
+        
+        switch imageOrientation {
+        case .down, .downMirrored:
+            transform = transform.translatedBy(x: size.width, y: size.height)
+            transform = transform.rotated(by: .pi)
+        case .left, .leftMirrored:
+            transform = transform.translatedBy(x: size.width, y: 0)
+            transform = transform.rotated(by: .pi / 2)
+        case .right, .rightMirrored:
+            transform = transform.translatedBy(x: 0, y: size.height)
+            transform = transform.rotated(by: -.pi / 2)
+        default:
+            break
+        }
+        
+        switch imageOrientation {
+        case .upMirrored, .downMirrored:
+            transform = transform.translatedBy(x: size.width, y: 0)
+            transform = transform.scaledBy(x: -1, y: 1)
+        case .leftMirrored, .rightMirrored:
+            transform = transform.translatedBy(x: size.height, y: 0)
+            transform = transform.scaledBy(x: -1, y: 1)
+        default:
+            break
+        }
+        
+        guard let cgImage = cgImage, let colorSpace = cgImage.colorSpace else { return self }
+        
+        let context = CGContext(data: nil,
+                                width: Int(size.width),
+                                height: Int(size.height),
+                                bitsPerComponent: cgImage.bitsPerComponent,
+                                bytesPerRow: 0,
+                                space: colorSpace,
+                                bitmapInfo: cgImage.bitmapInfo.rawValue)
+        
+        context?.concatenate(transform)
+        
+        switch imageOrientation {
+        case .left, .leftMirrored, .right, .rightMirrored:
+            context?.draw(cgImage, in: CGRect(x: 0, y: 0, width: size.height, height: size.width))
+        default:
+            context?.draw(cgImage, in: CGRect(x: 0, y: 0, width: size.width, height: size.height))
+        }
+        
+        guard let newCGImage = context?.makeImage() else { return self }
+        return UIImage(cgImage: newCGImage, scale: scale, orientation: .up)
+    }
+    
+    func rotatedToPortraitFromLandscapeLeft() -> UIImage? {
+            guard let cgImage = self.cgImage else { return nil }
+
+            let rotatedSize = CGSize(width: self.size.height, height: self.size.width)
+            UIGraphicsBeginImageContextWithOptions(rotatedSize, false, self.scale)
+            guard let context = UIGraphicsGetCurrentContext() else { return nil }
+
+            // Move origin to center
+            context.translateBy(x: rotatedSize.width / 2, y: rotatedSize.height / 2)
+            // Rotate 90 degrees (π/2 radians)
+            context.rotate(by: .pi / 2)
+            // Draw the image centered
+            context.draw(cgImage, in: CGRect(x: -self.size.width / 2,
+                                             y: -self.size.height / 2,
+                                             width: self.size.width,
+                                             height: self.size.height))
+
+            let rotatedImage = UIGraphicsGetImageFromCurrentImageContext()
+            UIGraphicsEndImageContext()
+            return rotatedImage
+        }
+
+    func rotatePortraitToLandscapeLeftWithBlackBars() -> UIImage? {
+            guard let cgImage = self.cgImage else { return nil }
+
+            let originalPortraitSize = CGSize(width: cgImage.width, height: cgImage.height)
+            let landscapeCanvasSize = CGSize(width: originalPortraitSize.height, height: originalPortraitSize.width)
+
+            // Begin image context with landscape size
+            UIGraphicsBeginImageContextWithOptions(landscapeCanvasSize, false, self.scale)
+            guard let context = UIGraphicsGetCurrentContext() else { return nil }
+
+            // Fill background with black
+            context.setFillColor(UIColor.black.cgColor)
+            context.fill(CGRect(origin: .zero, size: landscapeCanvasSize))
+
+            // Move origin to center of canvas
+            context.translateBy(x: landscapeCanvasSize.width / 2, y: landscapeCanvasSize.height / 2)
+            // Rotate image counter-clockwise (portrait → landscape left)
+            context.rotate(by: -.pi / 2)
+            // Flip image vertically to match UIKit coordinates
+            context.scaleBy(x: 1.0, y: -1.0)
+
+            // Draw original portrait image centered
+            context.draw(cgImage, in: CGRect(x: -originalPortraitSize.width / 2,
+                                             y: -originalPortraitSize.height / 2,
+                                             width: originalPortraitSize.width,
+                                             height: originalPortraitSize.height))
+
+            // Get final image
+            let rotatedImage = UIGraphicsGetImageFromCurrentImageContext()
+            UIGraphicsEndImageContext()
+
+            return rotatedImage
+        }
+    func rotated(by radians: CGFloat) -> UIImage? {
+            var newSize = CGRect(origin: CGPoint.zero, size: size)
+                .applying(CGAffineTransform(rotationAngle: radians)).size
+            newSize.width = floor(newSize.width)
+            newSize.height = floor(newSize.height)
+
+            UIGraphicsBeginImageContextWithOptions(newSize, false, scale)
+            guard let context = UIGraphicsGetCurrentContext() else { return nil }
+
+            // Move origin to middle
+            context.translateBy(x: newSize.width/2, y: newSize.height/2)
+            // Rotate context
+            context.rotate(by: radians)
+            // Draw the image at its center
+            draw(in: CGRect(x: -size.width/2, y: -size.height/2,
+                            width: size.width, height: size.height))
+            let rotatedImage = UIGraphicsGetImageFromCurrentImageContext()
+            UIGraphicsEndImageContext()
+            return rotatedImage
+        }
+}
 extension CameraViewController: AVCapturePhotoCaptureDelegate {
+
     func photoOutput(_ output: AVCapturePhotoOutput,
                      didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {
         guard error == nil else {
@@ -476,40 +685,66 @@ extension CameraViewController: AVCapturePhotoCaptureDelegate {
             return
         }
         var capturedImage = UIImage(data: imageData)
+
         if let image = capturedImage, currentCamera == frontCamera {
             if let ciImage = CIImage(data: imageData) {
                 let context = CIContext(options: nil)
-                if let cgImage = context.createCGImage(ciImage, from:
-                                                        ciImage.extent) {
-                    capturedImage = UIImage(cgImage: cgImage, scale: image.scale,
-                                            orientation: .leftMirrored)
+                if let cgImage = context.createCGImage(ciImage, from: ciImage.extent) {
+                    capturedImage = UIImage(cgImage: cgImage, scale: image.scale, orientation: .leftMirrored)
                 }
             }
         }
-        guard var finalImage = capturedImage else {
+
+        guard let finalImage = capturedImage else {
             print("Failed to create final UIImage after processing.")
             return
         }
-        
-//        if finalImage.imageOrientation != .up {
-//            UIGraphicsBeginImageContextWithOptions(finalImage.size, false,
-//                                                   finalImage.scale)
-//            finalImage.draw(in: CGRect(origin: .zero, size: finalImage.size))
-//            
-//            if
-//                let reorientedImage =
-//                    UIGraphicsGetImageFromCurrentImageContext() {
-//                finalImage = reorientedImage
+
+//        let fixedImage: UIImage
+//        if finalImage.imageOrientation == .up {
+//            fixedImage = finalImage
+//
+//        } else {
+//            if let cgImage = finalImage.cgImage {
+//                fixedImage = UIImage(cgImage: cgImage, scale: finalImage.scale, orientation: .up)
+//            } else {
+//                fixedImage = finalImage
 //            }
-//            UIGraphicsEndImageContext()
 //        }
         
-        let fixedImage = UIImage(cgImage: finalImage.cgImage!,scale: 1.0,orientation: .right)
-        UIImageWriteToSavedPhotosAlbum(fixedImage, nil, nil, nil)
+        let fixedImage : UIImage?
+      
+        fixedImage = finalImage.rotated(by: .pi / 2) // 90 degrees
+    
+
+//        var fixedImage = finalImage.rotatePortraitToLandscapeLeftWithBlackBars()
+
+//        let deviceOrientation = UIDevice.current.orientation
+//
+//        switch deviceOrientation {
+//        case .landscapeLeft:
+//            fixedImage = fixedImage.rotatedToPortraitFromLandscapeLeft()!
+//            print("User turned device to the LEFT (home button on the RIGHT)")
+//
+//        case .landscapeRight:
+//            fixedImage = fixedImage.rotatedToPortraitFromLandscapeLeft()!
+//            print("User turned device to the RIGHT (home button on the LEFT)")
+//
+//        case .portrait:
+//            print("Portrait")
+//
+//        case .portraitUpsideDown:
+//            print("Upside down")
+//
+//        default:
+//            print("Unknown or face up/down")
+//        }
+
+        UIImageWriteToSavedPhotosAlbum(fixedImage!, nil, nil, nil)
         print("Photo captured successfully and saved to album!")
-        btnimageView.image = finalImage
-        imgArr.append(finalImage)
-        
+
+        btnimageView.image = fixedImage
+        imgArr.append(fixedImage!)
     }
     
     func fileOutput(_ output: AVCaptureFileOutput, didFinishRecordingTo
@@ -778,25 +1013,16 @@ extension CameraViewController {
                         UISaveVideoAtPathToSavedPhotosAlbum(outputURL.path, nil,nil, nil)
                         self.cleanupTemporaryFiles()
                         
-                        let activityIndicator = UIActivityIndicatorView(style: .large)
-                        activityIndicator.center = self.view.center
-                        activityIndicator.color = .white
-                        activityIndicator.hidesWhenStopped = true
-                        self.view.addSubview(activityIndicator)
-                        self.view.bringSubviewToFront(activityIndicator)
-                        
-                        activityIndicator.startAnimating()
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                            activityIndicator.stopAnimating()
+                       
                             if let videoCollectionVC =
-                                self.storyboard?.instantiateViewController(withIdentifier:"VideoCollectionViewController") as?
-                                VideoCollectionViewController {
-                                videoCollectionVC.videoURLs = self.recordedVideos
-                                self.navigationController?.pushViewController(videoCollectionVC, animated:true)
+                                self.storyboard?.instantiateViewController(withIdentifier:"PhotoCollectionViewController") as?
+                                PhotoCollectionViewController {
+                                videoCollectionVC.receivedVideoURLs = self.recordedVideos
+                                
                             } else {
                                 print("VideoCollectionViewController not found or could not be instantiated.")
                             }
-                        }
+                        
                         
                     case .failed:
                         if let error = exportSession.error as NSError?
@@ -834,30 +1060,30 @@ extension CameraViewController {
 extension CameraViewController: UIImagePickerControllerDelegate,
                                 UINavigationControllerDelegate {
     @objc func openGallary(tapgestureRecognizer: UITapGestureRecognizer) {
-        if !imgArr.isEmpty {
-            if let nextVC = storyboard?.instantiateViewController(withIdentifier:"PhotoCollectionViewController") as?
-                PhotoCollectionViewController {
-                nextVC.receivedImages = imgArr
-                self.navigationController?.pushViewController(nextVC, animated:true)
-                return
+            if let photoCollectionVC = storyboard?.instantiateViewController(withIdentifier:"PhotoCollectionViewController") as? PhotoCollectionViewController {
+
+                photoCollectionVC.receivedImages = self.imgArr
+                photoCollectionVC.receivedVideoURLs = self.recordedVideos
+
+                if !self.imgArr.isEmpty {
+                    photoCollectionVC.currentMediaType = .photos
+                } else if !self.recordedVideos.isEmpty {
+                    photoCollectionVC.currentMediaType = .videos
+                } else {
+                    
+                    print("No photos or videos recorded yet to open gallery.")
+                    let alert = UIAlertController(title: "No Media", message: "You haven't recorded any videos or captured any photos yet.", preferredStyle: .alert)
+                    alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
+                    self.present(alert, animated: true, completion: nil)
+                    return
+                }
+
+                self.navigationController?.pushViewController(photoCollectionVC, animated: true)
+
+            } else {
+                print("Error: Could not instantiate PhotoCollectionViewController.")
             }
         }
-        if !recordedVideos.isEmpty {
-            if let videoCollectionVC =
-                storyboard?.instantiateViewController(withIdentifier:"VideoCollectionViewController") as?
-                VideoCollectionViewController {
-                videoCollectionVC.videoURLs = recordedVideos
-                self.navigationController?.pushViewController(videoCollectionVC,animated: true)
-                return
-            }
-        }
-        if recordedVideos.isEmpty && imgArr.isEmpty {
-            print("No photos or videos recorded yet to open gallery.")
-            let alert = UIAlertController(title: "No Media", message: "You haven't recorded any videos or captured any photos yet.", preferredStyle: .alert)
-            alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
-            self.present(alert, animated: true, completion: nil)
-        }
-    }
     
     func setupGesture() {
         let gesture = UITapGestureRecognizer(target: self, action:#selector(openGallary(tapgestureRecognizer:)))
@@ -870,4 +1096,15 @@ extension CameraViewController: UIImagePickerControllerDelegate,
         btnReload.addGestureRecognizer(tapGesture)
         btnReload.isUserInteractionEnabled = true
     }
+    
+    func handleDoneRecording() {
+            delegate?.cameraViewController(self, didFinishRecordingVideos: recordedVideos)
+            self.navigationController?.popViewController(animated: true)
+        }
+
+
+        func videoDidFinishRecording(outputFileURL: URL) {
+            self.recordedVideos.append(outputFileURL)
+
+        }
 }

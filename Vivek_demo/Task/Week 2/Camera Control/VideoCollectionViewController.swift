@@ -22,41 +22,6 @@ class VideoCollectionViewController: UIViewController, UICollectionViewDataSourc
 
     }
 
-    @IBAction func btnCancel(_ sender: UIBarButtonItem) {
-        self.navigationController?.popViewController(animated: true)
-    }
-
-    @IBAction func btnPhotos(_ sender: UIButton) {
-        print("btn Photos clicked..!")
-
-        guard let photoVc = self.storyboard?.instantiateViewController(identifier: "PhotoCollectionViewController") as? PhotoCollectionViewController else {
-            print("Error: Could not instantiate PhotoCollectionViewController. Check its Storyboard ID.")
-            return
-        }
-        var capturedPhotos: [UIImage] = []
-
-        if let cameraVC = self.navigationController?.viewControllers.first(where: { $0 is CameraViewController }) as? CameraViewController {
-            capturedPhotos = cameraVC.imgArr
-        } else {
-           
-            if !receivedImages.isEmpty {
-                capturedPhotos = receivedImages
-            }
-        }
-
-        if capturedPhotos.isEmpty {
-            print("No photos found to display.")
-            let alert = UIAlertController(title: "No Photos", message: "No photos have been captured yet.", preferredStyle: .alert)
-            alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
-            present(alert, animated: true, completion: nil)
-            return
-        }
-
-        photoVc.receivedImages = capturedPhotos
-
-        self.navigationController?.pushViewController(photoVc, animated: true)
-    }
-
 
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         return videoURLs.count
