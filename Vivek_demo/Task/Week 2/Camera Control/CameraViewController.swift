@@ -848,8 +848,7 @@ extension CameraViewController {
                 defer { dispatchGroup.leave() }
                 var error: NSError?
                 let tracksStatus = asset.statusOfValue(forKey: "tracks", error: &error)
-                let durationStatus = asset.statusOfValue(forKey: "duration", error:
-                                                            &error)
+                let durationStatus = asset.statusOfValue(forKey: "duration", error:&error)
                 
                 if tracksStatus == .failed ||
                     durationStatus == .failed {
