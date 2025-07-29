@@ -8,10 +8,11 @@
 import UIKit
 import CoreLocation
 import MapKit
+import GoogleMaps
+import GooglePlaces
 
-class locationManagerViewController: UIViewController{
+class locationManagerViewController: UIViewController, CLLocationManagerDelegate{
 
-    @IBOutlet weak var mapView: MKMapView!
     let regionInMeter : Double = 1000
     let locationManager = CLLocationManager()
     let annotation = MKPointAnnotation()
@@ -21,29 +22,15 @@ class locationManagerViewController: UIViewController{
         
         locationManager.delegate = self
         locationManager.desiredAccuracy = kCLLocationAccuracyBest
+        locationManager.requestWhenInUseAuthorization()
+        locationManager.startUpdatingLocation()
            
-        checkLocationServices()
     }
     
     @IBAction func btnBack(_ sender: UIButton) {
         self.navigationController?.popViewController(animated: true)
     }
     
-    func centerViewOnUserLocation()
-    {
-        if let location = locationManager .location?.coordinate{
-            let region = MKCoordinateRegion.init(center: location,latitudinalMeters: regionInMeter,longitudinalMeters: regionInMeter)
-            mapView.setRegion(region, animated: true)
-        }
-    }
-    func checkLocationServices() {
-        if CLLocationManager.locationServicesEnabled() {
-            checkLocationAuthorization()
-        } else {
-            showAlert(title: "Error", message: "Location Services are disabled.")
-        }
-    }
-
     func openLocationSetting() {
         let alert = UIAlertController(
             title: "Location Permission Required",
@@ -66,7 +53,6 @@ class locationManagerViewController: UIViewController{
     func checkLocationAuthorization() {
         switch locationManager.authorizationStatus {
         case .authorizedWhenInUse, .authorizedAlways:
-            mapView.showsUserLocation = true
             locationManager.startUpdatingLocation()
         case .notDetermined:
             locationManager.requestWhenInUseAuthorization()
@@ -78,27 +64,6 @@ class locationManagerViewController: UIViewController{
             break
         }
     }
-}
-
-extension locationManagerViewController:CLLocationManagerDelegate{
-    
-    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-
-        let center = CLLocationCoordinate2DMake(21.1702,72.8311)
-        annotation.coordinate = center
-        annotation.title = "Surat"
-        let region = MKCoordinateRegion(center: annotation.coordinate, latitudinalMeters: regionInMeter, longitudinalMeters: regionInMeter)
-        mapView.setRegion(region, animated: true)
-        mapView.addAnnotation(annotation)
-        mapView.mapType = .satellite
-        locationManager.stopUpdatingLocation()
-
-    }
-    
-    func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
-        checkLocationAuthorization()
-    }
-    
     func showAlert(title:String,message:String) {
             let alert = UIAlertController(title: title,
                                           message: message,
@@ -107,4 +72,21 @@ extension locationManagerViewController:CLLocationManagerDelegate{
                                           style: .default))
             present(alert, animated: true)
     }
+    
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+//        guard let location = locations.first else { return }
+//        let cordinate = location.coordinate
+        
+        
+        let camera = GMSCameraPosition.camera(withLatitude: 21.1702, longitude: 72.8311, zoom: 10.0)
+        let mapView = GMSMapView.map(withFrame: view.frame, camera: camera)
+        view.addSubview(mapView)
+        
+        let marker = GMSMarker()
+        marker.position = CLLocationCoordinate2D(latitude: 21.1702, longitude:72.8311)
+        marker.title = "Surat"
+        marker.map = mapView
+        
+    }
 }
+

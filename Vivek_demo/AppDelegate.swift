@@ -9,6 +9,8 @@ import UIKit
 import CoreData
 import IQKeyboardManagerSwift
 import UserNotifications
+import GoogleMaps
+import GooglePlaces
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -19,6 +21,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         print("Document Directory : ",FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).last ?? "Not Found")
         print("Application Open")
+        
+        GMSServices.provideAPIKey("AIzaSyDof3bcfqyhfukOIXmAJwbFO18C78LfcxY")
+        GMSPlacesClient.provideAPIKey("AIzaSyDof3bcfqyhfukOIXmAJwbFO18C78LfcxY")
         
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
             if granted {

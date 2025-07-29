@@ -1,5 +1,5 @@
 {
-  "originHash" : "7c5e10496388c481f1e340c33dbafa5419a6da3c4e70c37e8cb9a45bbbc5daea",
+  "originHash" : "d85a62a739d788d1ebca85e34ddde3fe73efd174c0f1176b5e20a25d9889791b",
   "pins" : [
     {
       "identity" : "hero",
@@ -8,6 +8,24 @@
       "state" : {
         "revision" : "670b81ed3d95f7183bbc009d0ec67c71506557b5",
         "version" : "1.6.4"
+      }
+    },
+    {
+      "identity" : "ios-maps-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googlemaps/ios-maps-sdk",
+      "state" : {
+        "revision" : "8f10336ab74ed8fa02317d4e956514b81938be12",
+        "version" : "10.1.0"
+      }
+    },
+    {
+      "identity" : "ios-places-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googlemaps/ios-places-sdk",
+      "state" : {
+        "revision" : "987497b1eb8a7bbce8cb1d86b2c7cd64d0302452",
+        "version" : "10.1.0"
       }
     },
     {
