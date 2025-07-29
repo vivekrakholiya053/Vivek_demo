@@ -10,14 +10,10 @@ enum FlashMode {
     case off
     case auto
 }
-
-var currentFlashMode: FlashMode = .off // Initialize with a default
-
 class CameraViewController: UIViewController, GallaryViewControllerDelegate,
                             AVCaptureFileOutputRecordingDelegate {
     
     weak var delegate: CameraViewControllerDelegate?
-
     var currentFlashMode: FlashMode = .on
     var imgArr: [UIImage] = []
     var recordedVideos: [URL] = []
@@ -35,6 +31,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
     
     @IBOutlet weak var cameralayerView: UIView!
     
+    var defaultCamera : Bool = true
     var ciContext: CIContext!
     var movieOutput: AVCaptureMovieFileOutput?
     let captureSession = AVCaptureSession()
@@ -69,6 +66,12 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
         configureSessionInputsAndOutputs()
         setupPreviewLayerDisplay()
         startRunningCaptureSession()
+    }
+    
+    override func didReceiveMemoryWarning() {
+        super.didReceiveMemoryWarning()
+        
+        imgArr.removeAll()
     }
     
     @IBAction func btnBack(_ sender: UIButton) {
@@ -183,74 +186,130 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
         }
     }
     
+    @IBAction func btnDefaultCamera(_ sender: UIButton) {
+        if defaultCamera{
+                let imagePicker = UIImagePickerController()
+                imagePicker.delegate = self
+                imagePicker.sourceType = .camera
+                imagePicker.mediaTypes = [UTType.image.identifier]
+                imagePicker.allowsEditing = false
+                imagePicker.videoQuality = .typeHigh
+                imagePicker.showsCameraControls = true
+                present(imagePicker, animated: true, completion: nil)
+        }
+        else{
+            if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                let imagePicker = UIImagePickerController()
+                imagePicker.delegate = self
+                imagePicker.sourceType = .camera
+                imagePicker.mediaTypes = [UTType.movie.identifier]
+                imagePicker.cameraCaptureMode = .video
+                imagePicker.videoQuality = .typeHigh
+                imagePicker.showsCameraControls = true
+                imagePicker.allowsEditing = false
+                present(imagePicker, animated: true, completion: nil)
+            } else {
+                print("Camera not available or not supported on this device.")
+                
+                let alert = UIAlertController(title: "Camera Unavailable",
+                                              message: "This device does not support camera functionality.",
+                                              preferredStyle: .alert)
+                alert.addAction(UIAlertAction(title: "OK", style: .default))
+                present(alert, animated: true)
+            }
+
+        }
+    }
+    
+    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
+        if let mediaType = info[.mediaType] as? String {
+            if mediaType == UTType.image.identifier {
+                if let ogImage = info[.originalImage] as? UIImage {
+                    btnimageView.image = ogImage
+                    imgArr.append(ogImage)
+                    UIImageWriteToSavedPhotosAlbum(ogImage, nil, nil, nil)
+                }
+                
+            } else if mediaType == UTType.movie.identifier {
+                if let videoURL = info[.mediaURL] as? URL {
+                    recordedVideos.append(videoURL)
+                    print("Video URL = ",videoURL)
+                    UISaveVideoAtPathToSavedPhotosAlbum(videoURL.path, nil,nil, nil)
+                }
+            }
+        }
+        picker.dismiss(animated: true)
+    }
     
     @IBAction func btnCameraTapped(_ sender: UIButton) {
         print("BtnCamera tapped (Photo Mode)")
-        
-        if !btnTap && (isRecording || isPaused) {
-            if isRecording {
-                movieOutput?.stopRecording()
-            }
-            if !videoSegments.isEmpty {
-                mergeVideoSegments()
-            }
-            isRecording = false
-            isPaused = false
-            stopTimer()
-        }
-        
-        if let device = currentCamera, device.hasTorch && device.isTorchAvailable {
-            do {
-                try device.lockForConfiguration()
-                if device.torchMode == .on {
-                    device.torchMode = .off
+            if !btnTap && (isRecording || isPaused) {
+                if isRecording {
+                    movieOutput?.stopRecording()
                 }
-                device.unlockForConfiguration()
-                flashimgView.image = UIImage(named: "flash")
-                currentFlashMode = .on
-            } catch {
-                print("Error turning off torch when switching to photo mode: \(error)")
+                if !videoSegments.isEmpty {
+                    mergeVideoSegments()
+                }
+                isRecording = false
+                isPaused = false
+                stopTimer()
             }
-        }
+            
+            //        if let device = currentCamera, device.hasTorch && device.isTorchAvailable {
+            //            do {
+            //                try device.lockForConfiguration()
+            //                if device.torchMode == .on {
+            //                    device.torchMode = .off
+            //                }
+            //                device.unlockForConfiguration()
+            //                flashimgView.image = UIImage(named: "flash")
+            //                currentFlashMode = .on
+            //            } catch {
+            //                print("Error turning off torch when switching to photo mode: \(error)")
+            //            }
+            //        }
+            defaultCamera = true
+            photoTappedImage.setImage(UIImage(systemName: "circle"), for: .normal)
+            btnPhoto.tintColor = .yellow
+            btnVideo.tintColor = .white
+            btnTap = true
+            lblTimer.isHidden = true
+            btnReload.image = (UIImage(named: "cameraRotate"))
+            didPauseDuringRecording = false
         
-        photoTappedImage.setImage(UIImage(systemName: "circle"), for: .normal)
-        btnPhoto.tintColor = .yellow
-        btnVideo.tintColor = .white
-        btnTap = true
-        lblTimer.isHidden = true
-        btnReload.image = (UIImage(named: "cameraRotate"))
-        didPauseDuringRecording = false
     }
     
     @IBAction func btnVideoTapped(_ sender: UIButton) {
         print("btnVideo tapped")
-        if btnTap {
-            photoTappedImage.setImage(UIImage(named: "button"), for: .normal)
-            btnVideo.tintColor = .yellow
-            btnPhoto.tintColor = .white
-            btnTap = false
-            
-            if let device = currentCamera, device.hasTorch && device.isTorchAvailable {
-                do {
-                    try device.lockForConfiguration()
-                    if device.torchMode == .on {
-                        device.torchMode = .off
-                    }
-                    device.unlockForConfiguration()
-                    flashimgView.image = UIImage(named: "flash")
-                    currentFlashMode = .on
-                } catch {
-                    print("Error turning off torch when entering video mode: \(error)")
-                }
+            if btnTap {
+                photoTappedImage.setImage(UIImage(named: "button"), for: .normal)
+                btnVideo.tintColor = .yellow
+                btnPhoto.tintColor = .white
+                btnTap = false
+                
+                //            if let device = currentCamera, device.hasTorch && device.isTorchAvailable {
+                //                do {
+                //                    try device.lockForConfiguration()
+                //                    if device.torchMode == .on {
+                //                        device.torchMode = .off
+                //                    }
+                //                    device.unlockForConfiguration()
+                //                    flashimgView.image = UIImage(named: "flash")
+                //                    currentFlashMode = .on
+                //                } catch {
+                //                    print("Error turning off torch when entering video mode: \(error)")
+                //                }
+                //            }
+                defaultCamera = false
+                lblTimer.isHidden = true
+                btnReload.image = UIImage(named: "cameraRotate")
+                isRecording = false
+                isPaused = false
+                stopTimer()
+                videoSegments.removeAll()
+                didPauseDuringRecording = false
             }
-            lblTimer.isHidden = true
-            btnReload.image = UIImage(named: "cameraRotate")
-            isRecording = false
-            isPaused = false
-            stopTimer()
-            videoSegments.removeAll()
-            didPauseDuringRecording = false
-        }
+        
     }
     
     @IBAction func btnTapped(_ sender: UIButton) {
@@ -287,12 +346,13 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
             
             if !isRecording {
                 if device.hasTorch && device.isTorchAvailable {
-                    if flashon {
-                        try device.setTorchModeOn(level: AVCaptureDevice.maxAvailableTorchLevel)
-                    } else {
-                        if device.torchMode == .on {
-                            device.torchMode = .off
-                        }
+                    switch currentFlashMode {
+                    case .on:
+                        device.torchMode = .on
+                    case .off:
+                        device.torchMode = .off
+                    case .auto:
+                        device.torchMode = .auto
                     }
                 }
                 
@@ -378,7 +438,6 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
             print("flash button on")
             flashimgView.image = UIImage(named: "flash")
             currentFlashMode = .on
-            // If recording, turn on torch
             if !btnTap && isRecording {
                 if let device = currentCamera, device.hasTorch && device.isTorchAvailable {
                     do {
@@ -673,13 +732,24 @@ extension UIImage {
         }
 }
 extension CameraViewController: AVCapturePhotoCaptureDelegate {
+    func showAlert(title: String, message: String) {
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        DispatchQueue.main.async {
+            self.present(alert, animated: true)
+        }
+    }
 
     func photoOutput(_ output: AVCapturePhotoOutput,
                      didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {
-        guard error == nil else {
-            print("Error capturing photo: \(String(describing:error?.localizedDescription))")
-            return
-        }
+        if let error = error as NSError? {
+                print("Error capturing photo: \(error.localizedDescription)")
+                
+                if error.domain == NSPOSIXErrorDomain && error.code == ENOSPC {
+                    showAlert(title: "Storage Full", message: "There is not enough space to save the photo. Please free up some storage.")
+                }
+                return
+            }
         guard let imageData = photo.fileDataRepresentation() else {
             print("Failed to get image data from AVCapturePhoto.")
             return
@@ -712,22 +782,22 @@ extension CameraViewController: AVCapturePhotoCaptureDelegate {
 //            }
 //        }
         
-        let fixedImage : UIImage?
-      
-        fixedImage = finalImage.rotated(by: .pi / 2) // 90 degrees
+//        let fixedImage : UIImage?
+//      
+//        fixedImage = finalImage.rotated(by: .pi / 2) // 90 degrees
     
 
 //        var fixedImage = finalImage.rotatePortraitToLandscapeLeftWithBlackBars()
-
+//
 //        let deviceOrientation = UIDevice.current.orientation
 //
 //        switch deviceOrientation {
 //        case .landscapeLeft:
-//            fixedImage = fixedImage.rotatedToPortraitFromLandscapeLeft()!
+//            fixedImage = fixedImage!.rotatedToPortraitFromLandscapeLeft()!
 //            print("User turned device to the LEFT (home button on the RIGHT)")
 //
 //        case .landscapeRight:
-//            fixedImage = fixedImage.rotatedToPortraitFromLandscapeLeft()!
+//            fixedImage = fixedImage!.rotatedToPortraitFromLandscapeLeft()!
 //            print("User turned device to the RIGHT (home button on the LEFT)")
 //
 //        case .portrait:
@@ -740,26 +810,23 @@ extension CameraViewController: AVCapturePhotoCaptureDelegate {
 //            print("Unknown or face up/down")
 //        }
 
-        UIImageWriteToSavedPhotosAlbum(fixedImage!, nil, nil, nil)
+        UIImageWriteToSavedPhotosAlbum(finalImage, nil, nil, nil)
         print("Photo captured successfully and saved to album!")
 
-        btnimageView.image = fixedImage
-        imgArr.append(fixedImage!)
+        btnimageView.image = finalImage
+        imgArr.append(finalImage)
     }
     
     func fileOutput(_ output: AVCaptureFileOutput, didFinishRecordingTo
                     outputFileURL: URL, from connections: [AVCaptureConnection], error: Error?) {
         
-        if
-            let error = error {
+        if let error = error {
             print("Error recording video: \(error.localizedDescription)")
             
-            if
-                let nsError = error as NSError?, nsError.domain ==
+            if let nsError = error as NSError?, nsError.domain ==
                     AVFoundationErrorDomain && nsError.code == -11807 {
                 
-                if
-                    let underlyingError = nsError.userInfo[NSUnderlyingErrorKey] as?
+                if let underlyingError = nsError.userInfo[NSUnderlyingErrorKey] as?
                         NSError, underlyingError.domain == NSOSStatusErrorDomain,
                     underlyingError.code == -16411 {
                     DispatchQueue.main.async {

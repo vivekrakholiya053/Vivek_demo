@@ -11,13 +11,14 @@ public enum MediaType {
 
 class PhotoCollectionViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate {
 
-    @IBOutlet weak var containerView: UIView! // This will now be actively used
+    @IBOutlet weak var containerView: UIView!
     @IBOutlet weak var videosButton: UIButton!
     @IBOutlet weak var photosButton: UIButton!
     @IBOutlet weak var collectionView: UICollectionView!
 
     var receivedImages: [UIImage] = []
     var receivedVideoURLs: [URL] = []
+    let label = UILabel()
 
     public var currentMediaType: MediaType = .photos
     private var videoContentVC: VideoCollectionViewController?
@@ -60,6 +61,7 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
     @IBAction func photosButtonTapped(_ sender: UIButton) {
         currentMediaType = .photos
         updateUIForMediaType(currentMediaType)
+        label.isHidden = true
     }
 
     @IBAction func videosButtonTapped(_ sender: UIButton) {
@@ -79,17 +81,29 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
             return
         }
                 videoVC.videoURLs = receivedVideoURLs
+        
 
         if receivedVideoURLs.isEmpty {
-            if self.presentedViewController == nil {
-                let alert = UIAlertController(title: "No Videos", message: "No videos recorded yet.", preferredStyle: .alert)
-                alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
-                present(alert, animated: true, completion: nil)
-            } else {
-                print("Attempted to present 'No Videos' alert while another presentation is in progress.")
-            }
+            label.isHidden = false
+            label.text = "No video Recorded..!"
+            label.textColor = .black
+            label.textAlignment = .center
+            label.font = UIFont.systemFont(ofSize: 18, weight: .medium)
+            label.numberOfLines = 0
+            label.translatesAutoresizingMaskIntoConstraints = false
+            
+            containerView.addSubview(label)
+            
+            NSLayoutConstraint.activate([
+                label.centerXAnchor.constraint(equalTo: containerView.centerXAnchor),
+                label.centerYAnchor.constraint(equalTo: containerView.centerYAnchor),
+                label.leadingAnchor.constraint(greaterThanOrEqualTo: containerView.leadingAnchor, constant: 20),
+                label.trailingAnchor.constraint(lessThanOrEqualTo: containerView.trailingAnchor, constant: -20)
+            ])
+            
             return
         }
+
 
         addChild(videoVC)
         videoVC.view.frame = containerView.bounds
@@ -138,6 +152,8 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         guard let openPhoto = self.storyboard?.instantiateViewController(withIdentifier: "ImageOpenViewController") as? ImageOpenViewController else { return }
         openPhoto.selectedImage = receivedImages[indexPath.row]
+        openPhoto.imageArr = receivedImages
+        openPhoto.selectedIndex = indexPath.row
         self.navigationController?.pushViewController(openPhoto, animated: true)
     }
 
@@ -188,6 +204,6 @@ extension PhotoCollectionViewController: UICollectionViewDelegateFlowLayout {
     func collectionView(_ collectionView: UICollectionView,
                         layout collectionViewLayout: UICollectionViewLayout,
                         insetForSectionAt section: Int) -> UIEdgeInsets {
-        return UIEdgeInsets(top: 8, left: 15, bottom: 8, right: -5)
+        return UIEdgeInsets(top: 8, left: 15, bottom: 8, right: 15)
     }
 }

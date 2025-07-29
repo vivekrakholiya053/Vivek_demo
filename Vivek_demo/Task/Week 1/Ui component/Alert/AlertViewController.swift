@@ -18,10 +18,7 @@ class AlertViewController: UIViewController {
         let alert = UIAlertController(title: "Alert Box", message: "Are sure want to delete?", preferredStyle: .alert)
         
         let okayButton = UIAlertAction(title: "Okay", style: .default)
-        {_ in 
-//            let vc = UIComponentsViewController()
-            self.navigationController?.popToRootViewController(animated: true)
-        }
+        
         let cancleButton = UIAlertAction(title: "Cancel", style: .default)
         alert.addAction(okayButton)
         alert.addAction(cancleButton)

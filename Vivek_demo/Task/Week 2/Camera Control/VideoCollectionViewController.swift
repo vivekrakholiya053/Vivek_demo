@@ -48,12 +48,13 @@ class VideoCollectionViewController: UIViewController, UICollectionViewDataSourc
     
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        let videoURL = videoURLs[indexPath.row]
         if let videoPlayerVC = storyboard?.instantiateViewController(withIdentifier: "VideoPlayerViewController") as? VideoPlayerViewController {
-            videoPlayerVC.videoURL = videoURL
+            videoPlayerVC.videoURLs = videoURLs
+            videoPlayerVC.selectedIndex = indexPath.row
             self.navigationController?.pushViewController(videoPlayerVC, animated: true)
         }
     }
+
 
     func generateThumbnail(for videoURL: URL) -> UIImage? {
         let asset = AVAsset(url: videoURL)

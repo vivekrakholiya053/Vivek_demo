@@ -1,70 +1,54 @@
 import UIKit
-import AVFoundation // Import AVFoundation for AVPlayer and AVPlayerLayer
+import AVFoundation
 
-class VideoPlayerViewController: UIViewController {
+class VideoPlayerViewController: UIViewController, UICollectionViewDelegate, UICollectionViewDataSource {
     
-    @IBOutlet weak var contentView: UIView!
-    @IBOutlet weak var btnPlay: UIButton!
+    @IBOutlet weak var collectionView: UICollectionView!
     
-    var videoURL: URL?
-    private var player: AVPlayer?
-    private var playerLayer: AVPlayerLayer?
-    
-    var videoOn = true
+    var videoURLs: [URL] = []
+    var selectedIndex: Int?
+    private var hasScrolledToIndex = false
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        setupVideoPlayer()
+        collectionView.isPagingEnabled = true
     }
-    
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        
+        if !hasScrolledToIndex, let index = selectedIndex {
+            let indexPath = IndexPath(item: index, section: 0)
+            collectionView.scrollToItem(at: indexPath, at: .centeredHorizontally, animated: false)
+            hasScrolledToIndex = true
+        }
+    }
+
     @IBAction func btnBack(_ sender: UIButton) {
         self.navigationController?.popViewController(animated: true)
     }
-    
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-        playerLayer?.frame = contentView.bounds
-    }
-    
-    private func setupVideoPlayer() {
-        guard let url = videoURL else {
-            print("Video URL is nil. Cannot set up player.")
-            return
-        }
-        
-        player = AVPlayer(url: url)
-        playerLayer = AVPlayerLayer(player: player)
-        
-        playerLayer?.videoGravity = .resizeAspectFill
-        
-        if let playerLayer = playerLayer {
-            contentView.layer.addSublayer(playerLayer)
-        }
-        
-        NotificationCenter.default.addObserver(self,selector: #selector(playerDidFinishPlaying),name: .AVPlayerItemDidPlayToEndTime,object: player?.currentItem)
-        player?.play()
 
-        let taponPlayer = UITapGestureRecognizer(target: self, action: #selector(tapOnPlayer(sender: )))
-        taponPlayer.numberOfTapsRequired = 1
-        taponPlayer.numberOfTouchesRequired = 1
-        contentView.addGestureRecognizer(taponPlayer)
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        return videoURLs.count
+    }
 
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath) as! VideoScrollCollectionViewCell
+        cell.configurePlayer(with: videoURLs[indexPath.row])
+        return cell
     }
-    @objc func tapOnPlayer(sender:UITapGestureRecognizer)
-    {
-        if videoOn{
-            player?.pause()
-        }
-        else{
-            player?.play()
-        }
-        videoOn.toggle()
+}
+
+extension VideoPlayerViewController: UICollectionViewDelegateFlowLayout {
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        return CGSize(width: collectionView.frame.width, height: collectionView.frame.height)
     }
-    
-    @objc func playerDidFinishPlaying(note: Notification) {
-        print("Video finished playing.")
-        player?.seek(to: .zero)
-        player?.play()
+
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
+        return 0
     }
     
- 
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumInteritemSpacingForSectionAt section: Int) -> CGFloat {
+        return 0
+    }
 }

@@ -15,6 +15,7 @@ class SMSViewController: UIViewController,MFMessageComposeViewControllerDelegate
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        txtTo.keyboardType = .numberPad
         txtSmsBody.layer.borderWidth = 1
         txtSmsBody.layer.borderColor = UIColor.systemGray4.cgColor
         txtSmsBody.layer.cornerRadius = 5
@@ -30,15 +31,15 @@ class SMSViewController: UIViewController,MFMessageComposeViewControllerDelegate
         }
         
         let body = txtSmsBody.text
-        let Toemail = txtTo.text
+        let ToContact = txtTo.text
+        
         
         if MFMessageComposeViewController.canSendText()
         {
             let msg = MFMessageComposeViewController()
-            if let Toemail = Toemail{
-                msg.recipients = [Toemail]
-            }
+            msg.recipients = [ToContact ?? ""]
             msg.body = body
+            msg.messageComposeDelegate = self
             self.present(msg,animated: true)
         }
         
@@ -46,11 +47,11 @@ class SMSViewController: UIViewController,MFMessageComposeViewControllerDelegate
     func validation() -> Bool
     {
         if txtTo.text?.isEmpty == true{
-            showAlert(title: "Alert!", message: "Email field is Empty!")
+            showAlert(title: "Alert!", message: "Contact no field is Empty!")
             return true
         }
-        if txtTo.text?.isValidEmail == false{
-            showAlert(title: "Alert!", message: "Please Enter valid Email")
+        if txtTo.text?.isValidPhone == false{
+            showAlert(title: "Alert!", message: "Enter valid contact no")
             return true
         }
         if txtSmsBody.text.isEmpty == true{
