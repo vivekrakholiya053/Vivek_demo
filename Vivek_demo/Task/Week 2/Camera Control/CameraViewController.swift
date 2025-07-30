@@ -31,6 +31,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
     
     @IBOutlet weak var cameralayerView: UIView!
     
+    var isCapturingPhoto = false
     var defaultCamera : Bool = true
     var ciContext: CIContext!
     var movieOutput: AVCaptureMovieFileOutput?
@@ -71,7 +72,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
     override func didReceiveMemoryWarning() {
         super.didReceiveMemoryWarning()
         
-        imgArr.removeAll()
+//        imgArr.removeAll()
     }
     
     @IBAction func btnBack(_ sender: UIButton) {
@@ -314,6 +315,13 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
     
     @IBAction func btnTapped(_ sender: UIButton) {
         if btnTap {
+            if isCapturingPhoto{
+                print("Photo already in capture mode")
+                return
+            }
+            isCapturingPhoto = true
+            photoTappedImage.isEnabled = false
+            
             if let photoOutput = photoOutput {
                 let photoSettings = AVCapturePhotoSettings(format:
                                                             [AVVideoCodecKey: AVVideoCodecType.jpeg])
@@ -742,6 +750,11 @@ extension CameraViewController: AVCapturePhotoCaptureDelegate {
 
     func photoOutput(_ output: AVCapturePhotoOutput,
                      didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {
+        defer {
+                isCapturingPhoto = false
+                photoTappedImage.isEnabled = true
+            }
+        
         if let error = error as NSError? {
                 print("Error capturing photo: \(error.localizedDescription)")
                 
@@ -1169,8 +1182,7 @@ extension CameraViewController: UIImagePickerControllerDelegate,
         }
 
 
-        func videoDidFinishRecording(outputFileURL: URL) {
-            self.recordedVideos.append(outputFileURL)
-
-        }
+    func videoDidFinishRecording(outputFileURL: URL) {
+         self.recordedVideos.append(outputFileURL)
+    }
 }

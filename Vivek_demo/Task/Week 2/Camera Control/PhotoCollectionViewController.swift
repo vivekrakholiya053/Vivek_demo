@@ -31,6 +31,14 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
         
         collectionView.delegate = self
         collectionView.dataSource = self
+        collectionView.translatesAutoresizingMaskIntoConstraints = false
+
+            NSLayoutConstraint.activate([
+                collectionView.topAnchor.constraint(equalTo: containerView.topAnchor),
+                collectionView.bottomAnchor.constraint(equalTo: containerView.bottomAnchor),
+                collectionView.leadingAnchor.constraint(equalTo: containerView.leadingAnchor),
+                collectionView.trailingAnchor.constraint(equalTo: containerView.trailingAnchor)
+            ])
 
         navigationItem.setHidesBackButton(true, animated: true)
         
@@ -106,9 +114,16 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
 
 
         addChild(videoVC)
-        videoVC.view.frame = containerView.bounds
-        videoVC.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        videoVC.view.translatesAutoresizingMaskIntoConstraints = false
         containerView.addSubview(videoVC.view)
+
+        NSLayoutConstraint.activate([
+            videoVC.view.topAnchor.constraint(equalTo: containerView.topAnchor),
+            videoVC.view.bottomAnchor.constraint(equalTo: containerView.bottomAnchor),
+            videoVC.view.leadingAnchor.constraint(equalTo: containerView.leadingAnchor),
+            videoVC.view.trailingAnchor.constraint(equalTo: containerView.trailingAnchor)
+        ])
+
         videoVC.didMove(toParent: self)
         currentEmbeddedChildVC = videoVC
         
@@ -120,7 +135,8 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
         photosButton.setTitleColor(type == .photos ? .blue : .gray, for: .normal)
         videosButton.setTitleColor(type == .videos ? .blue : .gray, for: .normal)
 
-       
+        label.isHidden = true
+
         if type == .photos {
             collectionView.isHidden = false
             if let existingChild = currentEmbeddedChildVC {
@@ -134,6 +150,7 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
             collectionView.isHidden = true
         }
     }
+
 
 
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
@@ -170,6 +187,7 @@ extension PhotoCollectionViewController: CameraViewControllerDelegate {
             self.updateUIForMediaType(self.currentMediaType)
         }
     }
+
 
     func cameraViewController(_ controller: CameraViewController, didFinishRecordingVideos videoURLs: [URL]) {
         self.receivedVideoURLs = videoURLs
