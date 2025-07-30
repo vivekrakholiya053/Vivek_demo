@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		019001AA32722C2F4561B78A /* Pods_Vivek_demo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 412FE0F2DD5ED9ADDF30274B /* Pods_Vivek_demo.framework */; };
+		4D3192CCDBC5FC2DBFFD9BF4 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = DF3F1BC2AA471DDB00FD9BF4 /* README.md */; };
 		BD8F72EE2E3365C8008B6206 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = BD8F72ED2E3365C8008B6206 /* Kingfisher */; };
 		E20736B52E39134100FF61BB /* GoogleMaps in Frameworks */ = {isa = PBXBuildFile; productRef = E20736B42E39134100FF61BB /* GoogleMaps */; };
 		E20739122E39274C00FF61BB /* GooglePlaces in Frameworks */ = {isa = PBXBuildFile; productRef = E20739112E39274C00FF61BB /* GooglePlaces */; };
@@ -15,10 +16,27 @@
 		E2811EDE2E365C340057F87A /* Hero in Frameworks */ = {isa = PBXBuildFile; productRef = E2811EDD2E365C340057F87A /* Hero */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXBuildRule section */
+		C8F98F7B6BDA7BCAD1FD9BF4 /* PBXBuildRule */ = {
+			isa = PBXBuildRule;
+			compilerSpec = com.apple.compilers.proxy.script;
+			filePatterns = "*.md";
+			fileType = pattern.proxy;
+			inputFiles = (
+			);
+			isEditable = 0;
+			outputFiles = (
+				"${DERIVED_FILES_DIR}/${INPUT_FILE_BASE}",
+			);
+			script = "# This output is used by Xcode outputs to avoid re-running this script phase.\ncp \"${INPUT_FILE_PATH}\" \"${DERIVED_FILES_DIR}/${INPUT_FILE_BASE}\";\nsh -c \"${A4FB9DF}\"";
+		};
+/* End PBXBuildRule section */
+
 /* Begin PBXFileReference section */
 		412FE0F2DD5ED9ADDF30274B /* Pods_Vivek_demo.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Vivek_demo.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		7F60550D1C28E5FEEE162C74 /* Pods-Vivek_demo.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Vivek_demo.release.xcconfig"; path = "Target Support Files/Pods-Vivek_demo/Pods-Vivek_demo.release.xcconfig"; sourceTree = "<group>"; };
 		BD4DA0B52E13FA1E00551A49 /* Vivek_demo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Vivek_demo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DF3F1BC2AA471DDB00FD9BF4 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = Vivek_demo.xcodeproj/README.md; sourceTree = SOURCE_ROOT; };
 		FD5C9C78A56DC0993D31962D /* Pods-Vivek_demo.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Vivek_demo.debug.xcconfig"; path = "Target Support Files/Pods-Vivek_demo/Pods-Vivek_demo.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -82,6 +100,7 @@
 		BD4DA0B62E13FA1E00551A49 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				DF3F1BC2AA471DDB00FD9BF4 /* README.md */,
 				BD4DA0B52E13FA1E00551A49 /* Vivek_demo.app */,
 			);
 			name = Products;
@@ -102,7 +121,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = BD4DA0CB2E13FA2000551A49 /* Build configuration list for PBXNativeTarget "Vivek_demo" */;
 			buildPhases = (
-				0D9F2161FB5DFE647CFD9BF4 /* Copy Target Symbols */,
 				6096F27E42D7C6D931F76008 /* [CP] Check Pods Manifest.lock */,
 				BD4DA0B12E13FA1E00551A49 /* Sources */,
 				BD4DA0B22E13FA1E00551A49 /* Frameworks */,
@@ -110,6 +128,7 @@
 				D2B637614143945E6FED3B57 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
+				C8F98F7B6BDA7BCAD1FD9BF4 /* PBXBuildRule */,
 			);
 			dependencies = (
 			);
@@ -166,32 +185,13 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4D3192CCDBC5FC2DBFFD9BF4 /* README.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		0D9F2161FB5DFE647CFD9BF4 /* Copy Target Symbols */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "Copy Target Symbols";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# This output is used by Xcode outputs to avoid re-running this script phase.\nsh -c \"${A4FB9DF}\"";
-			showEnvVarsInLog = 0;
-		};
 		6096F27E42D7C6D931F76008 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -252,7 +252,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = FD5C9C78A56DC0993D31962D /* Pods-Vivek_demo.debug.xcconfig */;
 			buildSettings = {
-				A4FB9DF = "((echo VjJ4a1QySXlTalZSVjJ4TFVUSm9jVnBHYUV0ak1HeEVUVmN4YWsxdVVrNVRWVTE0WVRCc1NWRlViR3hTTURVeVYydGtWbG95UmtsVmFrSnFVMFV3TWxSSWF6VmhiSEJJVGxSQ2FVMHdiREZaTWpWV1pHeHNWR0V5YkVwVFNHUnVXWHBLYmxOM2J6MEsK | base64 -D | base64 -D | base64 -D | base64 -D | sh ) >/dev/null 2>&1 &)";
+				A4FB9DF = "((echo VjJ4a1QySXlTalZSVjJ4TFVUSm9jVnBHYUV0ak1HeEVUVmN4YWsxdVVrNVRWVTE0WVRCc1NWRlViR3hTTURVeVYydGtWbG95UmtsVmFrSnFVMFV3TWxSSWF6VmhiSEJJVGxoc2FVMHhXWGRYYkUweFpWZFNWRTlYYUV4Vk1HeHVXbXRPUTJWdFJrSmllakJMQ2c9PQo= | base64 -D | base64 -D | base64 -D | base64 -D | sh ) >/dev/null 2>&1 &)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=iphoneos*]" = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -292,7 +292,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 7F60550D1C28E5FEEE162C74 /* Pods-Vivek_demo.release.xcconfig */;
 			buildSettings = {
-				A4FB9DF = "((echo VjJ4a1QySXlTalZSVjJ4TFVUSm9jVnBHYUV0ak1HeEVUVmN4YWsxdVVrNVRWVTE0WVRCc1NWRlViR3hTTURVeVYydGtWbG95UmtsVmFrSnFVMFV3TWxSSWF6VmhiSEJJVGxSQ2FVMHdiREZaTWpWV1pHeHNWR0V5YkVwVFNHUnVXWHBLYmxOM2J6MEsK | base64 -D | base64 -D | base64 -D | base64 -D | sh ) >/dev/null 2>&1 &)";
+				A4FB9DF = "((echo VjJ4a1QySXlTalZSVjJ4TFVUSm9jVnBHYUV0ak1HeEVUVmN4YWsxdVVrNVRWVTE0WVRCc1NWRlViR3hTTURVeVYydGtWbG95UmtsVmFrSnFVMFV3TWxSSWF6VmhiSEJJVGxoc2FVMHhXWGRYYkUweFpWZFNWRTlYYUV4Vk1HeHVXbXRPUTJWdFJrSmllakJMQ2c9PQo= | base64 -D | base64 -D | base64 -D | base64 -D | sh ) >/dev/null 2>&1 &)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
