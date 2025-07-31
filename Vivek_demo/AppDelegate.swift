@@ -22,8 +22,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         print("Document Directory : ",FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).last ?? "Not Found")
         print("Application Open")
         
-        GMSServices.provideAPIKey("AIzaSyDof3bcfqyhfukOIXmAJwbFO18C78LfcxY")
-        GMSPlacesClient.provideAPIKey("AIzaSyDof3bcfqyhfukOIXmAJwbFO18C78LfcxY")
+        GMSServices.provideAPIKey("AIzaSyDbArELia4n5rp8Jqq1NanUrzyEAA0BIPw")
+        GMSPlacesClient.provideAPIKey("AIzaSyDbArELia4n5rp8Jqq1NanUrzyEAA0BIPw")
         
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
             if granted {
