@@ -6,10 +6,6 @@ target 'Vivek_demo' do
   use_frameworks!
   pod 'IQKeyboardManagerSwift', '8.0.0'
   # Pods for Vivek_demo
-end
-
-target 'GoogleMapSearchPlaces' do # This target must exist in your Xcode project
-  use_frameworks!
-  pod 'GoogleMaps', '7.3.0'
-  pod 'GooglePlaces', '7.1.0'
+  pod 'GoogleMaps', '9.4.0'
+  pod 'GooglePlaces', '9.0.0'
 end

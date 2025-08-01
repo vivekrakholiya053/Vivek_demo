@@ -3,13 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>GMSApiKey</key>
-	<string>AIzaSyDof3bcfqyhfukOIXmAJwbFO18C78LfcxY</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Show your cuurent Location</string>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>for Mic</string>
-	<key>NSCameraUsageDescription</key>
-	<string>For Photo</string>
+	<string>AIzaSyCKsLPlGdnoV_pGe3BrrTqd3oxqlhKBUJc</string>
+	<key>GMSPlacesClientApiKey</key>
+	<string>AIzaSyCKsLPlGdnoV_pGe3BrrTqd3oxqlhKBUJc</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>googlegmail</string>

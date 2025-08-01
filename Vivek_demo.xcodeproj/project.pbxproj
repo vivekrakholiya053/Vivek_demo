@@ -9,10 +9,8 @@
 /* Begin PBXBuildFile section */
 		019001AA32722C2F4561B78A /* Pods_Vivek_demo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 412FE0F2DD5ED9ADDF30274B /* Pods_Vivek_demo.framework */; };
 		4D3192CCDBC5FC2DBFFD9BF4 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = DF3F1BC2AA471DDB00FD9BF4 /* README.md */; };
+		BD7BEDB92E3CDC4300D5566F /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = BD7BEDB82E3CDC4300D5566F /* Kingfisher */; };
 		BD8F72EE2E3365C8008B6206 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = BD8F72ED2E3365C8008B6206 /* Kingfisher */; };
-		E20736B52E39134100FF61BB /* GoogleMaps in Frameworks */ = {isa = PBXBuildFile; productRef = E20736B42E39134100FF61BB /* GoogleMaps */; };
-		E20739122E39274C00FF61BB /* GooglePlaces in Frameworks */ = {isa = PBXBuildFile; productRef = E20739112E39274C00FF61BB /* GooglePlaces */; };
-		E20739142E39274C00FF61BB /* GooglePlacesSwift in Frameworks */ = {isa = PBXBuildFile; productRef = E20739132E39274C00FF61BB /* GooglePlacesSwift */; };
 		E2811EDE2E365C340057F87A /* Hero in Frameworks */ = {isa = PBXBuildFile; productRef = E2811EDD2E365C340057F87A /* Hero */; };
 /* End PBXBuildFile section */
 
@@ -66,12 +64,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E20736B52E39134100FF61BB /* GoogleMaps in Frameworks */,
+				BD7BEDB92E3CDC4300D5566F /* Kingfisher in Frameworks */,
 				BD8F72EE2E3365C8008B6206 /* Kingfisher in Frameworks */,
 				E2811EDE2E365C340057F87A /* Hero in Frameworks */,
-				E20739122E39274C00FF61BB /* GooglePlaces in Frameworks */,
 				019001AA32722C2F4561B78A /* Pods_Vivek_demo.framework in Frameworks */,
-				E20739142E39274C00FF61BB /* GooglePlacesSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -126,6 +122,7 @@
 				BD4DA0B22E13FA1E00551A49 /* Frameworks */,
 				BD4DA0B32E13FA1E00551A49 /* Resources */,
 				D2B637614143945E6FED3B57 /* [CP] Embed Pods Frameworks */,
+				217C53CB2E22A0A6017F0DB2 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 				C8F98F7B6BDA7BCAD1FD9BF4 /* PBXBuildRule */,
@@ -165,10 +162,8 @@
 			mainGroup = BD4DA0AC2E13FA1E00551A49;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				BD8F72EC2E3365C8008B6206 /* XCRemoteSwiftPackageReference "Kingfisher" */,
 				E2811EDC2E365C340057F87A /* XCRemoteSwiftPackageReference "Hero" */,
-				E20736B32E39134100FF61BB /* XCRemoteSwiftPackageReference "ios-maps-sdk" */,
-				E20739102E39274C00FF61BB /* XCRemoteSwiftPackageReference "ios-places-sdk" */,
+				BD7BEDB72E3CDC4300D5566F /* XCRemoteSwiftPackageReference "Kingfisher" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = BD4DA0B62E13FA1E00551A49 /* Products */;
@@ -192,6 +187,23 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		217C53CB2E22A0A6017F0DB2 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Vivek_demo/Pods-Vivek_demo-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Vivek_demo/Pods-Vivek_demo-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Vivek_demo/Pods-Vivek_demo-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 		6096F27E42D7C6D931F76008 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -222,13 +234,9 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Vivek_demo/Pods-Vivek_demo-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Vivek_demo/Pods-Vivek_demo-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -260,12 +268,14 @@
 				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = C4564T77CB;
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 56PZ3UK93T;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Vivek_demo/Info.plist;
-				INFOPLIST_KEY_NSCameraUsageDescription = "For taking picture";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Find the location";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "mic please";
+				INFOPLIST_KEY_NSCameraUsageDescription = "For Photo";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "We need access to your location for better suggestions";
+				INFOPLIST_KEY_NSLocationAlwaysUsageDescription = "This app requires access to location even in the background";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "This app uses your location to show directions.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "for Mic";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "For image saved in library";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
@@ -278,10 +288,10 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.app.kardder;
+				PRODUCT_BUNDLE_IDENTIFIER = com.app.pocketcoach;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = kardder_dev;
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = pocketcoach_dev;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -299,12 +309,14 @@
 				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = C4564T77CB;
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 56PZ3UK93T;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Vivek_demo/Info.plist;
-				INFOPLIST_KEY_NSCameraUsageDescription = "For taking picture";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Find the location";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "mic please";
+				INFOPLIST_KEY_NSCameraUsageDescription = "For Photo";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "We need access to your location for better suggestions";
+				INFOPLIST_KEY_NSLocationAlwaysUsageDescription = "This app requires access to location even in the background";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "This app uses your location to show directions.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "for Mic";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "For image saved in library";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
@@ -317,10 +329,10 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.app.kardder;
+				PRODUCT_BUNDLE_IDENTIFIER = com.app.pocketcoach;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = kardder_dev;
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = pocketcoach_dev;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -470,7 +482,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		BD8F72EC2E3365C8008B6206 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+		BD7BEDB72E3CDC4300D5566F /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
 			requirement = {
@@ -478,20 +490,12 @@
 				minimumVersion = 8.5.0;
 			};
 		};
-		E20736B32E39134100FF61BB /* XCRemoteSwiftPackageReference "ios-maps-sdk" */ = {
+		BD8F72EC2E3365C8008B6206 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/googlemaps/ios-maps-sdk";
+			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 10.1.0;
-			};
-		};
-		E20739102E39274C00FF61BB /* XCRemoteSwiftPackageReference "ios-places-sdk" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/googlemaps/ios-places-sdk";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 10.1.0;
+				minimumVersion = 8.5.0;
 			};
 		};
 		E2811EDC2E365C340057F87A /* XCRemoteSwiftPackageReference "Hero" */ = {
@@ -505,25 +509,15 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		BD7BEDB82E3CDC4300D5566F /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BD7BEDB72E3CDC4300D5566F /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
 		BD8F72ED2E3365C8008B6206 /* Kingfisher */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = BD8F72EC2E3365C8008B6206 /* XCRemoteSwiftPackageReference "Kingfisher" */;
 			productName = Kingfisher;
-		};
-		E20736B42E39134100FF61BB /* GoogleMaps */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E20736B32E39134100FF61BB /* XCRemoteSwiftPackageReference "ios-maps-sdk" */;
-			productName = GoogleMaps;
-		};
-		E20739112E39274C00FF61BB /* GooglePlaces */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E20739102E39274C00FF61BB /* XCRemoteSwiftPackageReference "ios-places-sdk" */;
-			productName = GooglePlaces;
-		};
-		E20739132E39274C00FF61BB /* GooglePlacesSwift */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E20739102E39274C00FF61BB /* XCRemoteSwiftPackageReference "ios-places-sdk" */;
-			productName = GooglePlacesSwift;
 		};
 		E2811EDD2E365C340057F87A /* Hero */ = {
 			isa = XCSwiftPackageProductDependency;

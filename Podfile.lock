@@ -1,4 +1,8 @@
 PODS:
+  - GoogleMaps (9.4.0):
+    - GoogleMaps/Maps (= 9.4.0)
+  - GoogleMaps/Maps (9.4.0)
+  - GooglePlaces (9.0.0)
   - IQKeyboardCore (1.0.5)
   - IQKeyboardManagerSwift (8.0.0):
     - IQKeyboardManagerSwift/Appearance (= 8.0.0)
@@ -41,10 +45,14 @@ PODS:
     - IQKeyboardToolbar/Placeholderable
 
 DEPENDENCIES:
+  - GoogleMaps (= 9.4.0)
+  - GooglePlaces (= 9.0.0)
   - IQKeyboardManagerSwift (= 8.0.0)
 
 SPEC REPOS:
   trunk:
+    - GoogleMaps
+    - GooglePlaces
     - IQKeyboardCore
     - IQKeyboardManagerSwift
     - IQKeyboardNotification
@@ -55,6 +63,8 @@ SPEC REPOS:
     - IQTextView
 
 SPEC CHECKSUMS:
+  GoogleMaps: 0608099d4870cac8754bdba9b6953db543432438
+  GooglePlaces: cf1f5b61297da7ac64bcb147cfa7b435d74ed6d9
   IQKeyboardCore: 28c8bf3bcd8ba5aa1570b318cbc4da94b861711e
   IQKeyboardManagerSwift: 0c6fbbaa2e60739e48d7cf59f25661471a7a3a65
   IQKeyboardNotification: d7382c4466c5a5adef92c7452ebf861b36050088
@@ -64,6 +74,6 @@ SPEC CHECKSUMS:
   IQTextInputViewNotification: f5e954d8881fd9808b744e49e024cc0d4bcfe572
   IQTextView: ae13b4922f22e6f027f62c557d9f4f236b19d5c7
 
-PODFILE CHECKSUM: f02e24aa7d94c83a0933a2b31607549ffad8a76c
+PODFILE CHECKSUM: a14fd697667b5e88e0e83d4383fdedd864a2db92
 
 COCOAPODS: 1.16.2

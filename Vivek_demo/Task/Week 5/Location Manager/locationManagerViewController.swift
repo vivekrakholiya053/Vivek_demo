@@ -11,7 +11,7 @@ import GoogleMaps
 import GooglePlaces
 import MapKit
 
-class locationManagerViewController: UIViewController {
+class locationManagerViewController: UIViewController,GMSMapViewDelegate {
     
     @IBOutlet weak var fromImage: UIImageView!
     @IBOutlet weak var toImage: UIImageView!
@@ -54,6 +54,7 @@ class locationManagerViewController: UIViewController {
         let camera = GMSCameraPosition.camera(withLatitude: 21.1702, longitude: 72.8311, zoom: 6.0)
         mapView = GMSMapView.map(withFrame: mapLocateView.bounds, camera: camera)
         mapView.autoresizingMask = [.flexibleHeight, .flexibleWidth]
+        mapView.delegate = self
         mapLocateView.addSubview(mapView)
     }
     
@@ -130,24 +131,57 @@ class locationManagerViewController: UIViewController {
     }
     
     @IBAction func btnDirection(_ sender: UIButton) {
-        
-        print("Direction button tapped..!")
         guard let origin = fromLocation, let destination = toLocation else { return }
-
+        
         let originString = "\(origin.latitude),\(origin.longitude)"
         let destinationString = "\(destination.latitude),\(destination.longitude)"
-        let apikey = "AIzaSyDbArELia4n5rp8Jqq1NanUrzyEAA0BIPw"
-
+        let apikey = "AIzaSyCKsLPlGdnoV_pGe3BrrTqd3oxqlhKBUJc"
+        
         let directionURL = "https://maps.googleapis.com/maps/api/directions/json?origin=\(originString)&destination=\(destinationString)&key=\(apikey)"
-
+        
+        //        AF.request(directionURL).responseJSON { response in
+        //            guard let data = response.data else {
+        //                print("No data in response")
+        //                return
+        //            }
+        //
+        //            do {
+        //                let jsonData = try JSON(data: data)
+        //                print("API response JSON: \(jsonData)")
+        //
+        //                let status = jsonData["status"].stringValue
+        //                if status != "OK" {
+        //                    print("Google Directions API Error: \(status)")
+        //                    print("Error Message: \(jsonData["error_message"].stringValue)")
+        //                    return
+        //                }
+        //
+        //                let routes = jsonData["routes"].arrayValue
+        //                guard let route = routes.first else {
+        //                    print("No routes found")
+        //                    return
+        //                }
+        //
+        //                if let polyline = route["overview_polyline"]["points"].string {
+        //                    self.drawPath(from: polyline)
+        //                } else {
+        //                    print("Polyline points missing")
+        //                }
+        //
+        //            } catch {
+        //                print("JSON parsing error: \(error)")
+        //            }
+        //        }
+        
+        
         guard let url = URL(string: directionURL) else { return }
-
+        
         URLSession.shared.dataTask(with: url) { data, response, error in
             if let error = error {
                 print("Direction API error: \(error)")
                 return
             }
-
+            
             guard let data = data else { return }
             do {
                 let json = try JSONSerialization.jsonObject(with: data) as? [String: Any]
@@ -162,7 +196,7 @@ class locationManagerViewController: UIViewController {
                     print("Failed to parse directions")
                     return
                 }
-
+                
                 DispatchQueue.main.async {
                     self.drawPath(from: points)
                 }
@@ -173,11 +207,11 @@ class locationManagerViewController: UIViewController {
                     }
                     return
                 }
-
+                
             } catch {
                 print("JSON parse error: \(error)")
             }
-
+            
         }.resume()
     }
     

@@ -22,9 +22,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         print("Document Directory : ",FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).last ?? "Not Found")
         print("Application Open")
         
-        GMSServices.provideAPIKey("AIzaSyDbArELia4n5rp8Jqq1NanUrzyEAA0BIPw")
-        GMSPlacesClient.provideAPIKey("AIzaSyDbArELia4n5rp8Jqq1NanUrzyEAA0BIPw")
-        
+        GMSPlacesClient.provideAPIKey("AIzaSyCKsLPlGdnoV_pGe3BrrTqd3oxqlhKBUJc")
+        GMSServices.provideAPIKey("AIzaSyCKsLPlGdnoV_pGe3BrrTqd3oxqlhKBUJc")
+
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
             if granted {
                 print("Notification permission granted.")
