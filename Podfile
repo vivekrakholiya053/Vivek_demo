@@ -8,4 +8,5 @@ target 'Vivek_demo' do
   # Pods for Vivek_demo
   pod 'GoogleMaps', '9.4.0'
   pod 'GooglePlaces', '9.0.0'
+    
 end

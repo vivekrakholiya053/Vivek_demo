@@ -14,5 +14,33 @@
 		<string>fbauth2</string>
 		<string>fbshareextension</string>
 	</array>
+    
+    
+    
+    <key>CFBundleURLTypes</key>
+    <array>
+      <dict>
+      <key>CFBundleURLSchemes</key>
+      <array>
+        <string>fb745320224811552</string>
+      </array>
+      </dict>
+    </array>
+    <key>FacebookAppID</key>
+    <string>745320224811552</string>
+    <key>FacebookClientToken</key>
+    <string>d99a92056146c820f2d4aae1690e16de</string>
+    <key>FacebookDisplayName</key>
+    <string>FirstApp</string>
+   
+    <key>LSApplicationQueriesSchemes</key>
+    <array>
+      <string>fbapi</string>
+      <string>fb-messenger-share-api</string>
+    </array>
+    <key>FacebookAutoLogAppEventsEnabled</key>
+    <true/>
+    <key>FacebookAdvertiserIDCollectionEnabled</key>
+    <true/>
 </dict>
 </plist>

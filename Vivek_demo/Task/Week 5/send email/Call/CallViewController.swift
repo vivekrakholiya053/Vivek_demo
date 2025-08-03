@@ -45,12 +45,16 @@ class CallViewController: UIViewController,UITextFieldDelegate {
             showAlert(title: "Alert!", message: "Contct no is Empty!")
             return true
         }
+        if txtContactNo.text!.count < 10 {
+            showAlert(title: "Alert!", message: "Please Enter 10 digit number..!")
+            return false
+        }
         if txtContactNo.text?.isValidPhone == false{
             showAlert(title: "Alert!", message: "Please Enter valid Contact no")
             return true
         }
         
-        return false
+        return true
     }
     
     func showAlert(title:String,message:String)
@@ -59,5 +63,14 @@ class CallViewController: UIViewController,UITextFieldDelegate {
         let action = UIAlertAction(title: "Okay", style: .default)
         alert.addAction(action)
         self.present(alert,animated: true)
+    }
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        let currenText = textField.text ?? ""
+        guard let stringRange = Range(range,in: currenText)
+        else { return false }
+        
+        let UpdateText = currenText.replacingCharacters(in: stringRange, with: string)
+        
+        return UpdateText.count <= 10
     }
 }

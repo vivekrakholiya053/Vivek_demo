@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Slider View Controller-->
+        <scene sceneID="JrW-Wx-kMN">
+            <objects>
+                <viewController storyboardIdentifier="SliderViewController" id="8g7-JV-09d" customClass="SliderViewController" customModule="Vivek_demo" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="oXE-7R-b5w">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <navigationBar contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="P8I-dq-7Uz">
+                                <rect key="frame" x="0.0" y="118" width="393" height="44"/>
+                                <items>
+                                    <navigationItem title="Title" id="3w3-cQ-epd">
+                                        <barButtonItem key="leftBarButtonItem" image="text.justify" catalog="system" id="MIf-VJ-N3n">
+                                            <connections>
+                                                <action selector="didTapMenu:" destination="8g7-JV-09d" id="4J2-mQ-GPo"/>
+                                            </connections>
+                                        </barButtonItem>
+                                    </navigationItem>
+                                </items>
+                            </navigationBar>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="p93-3f-gsN">
+                                <rect key="frame" x="0.0" y="162" width="393" height="622"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="tar-tb-XKe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="p93-3f-gsN" firstAttribute="top" secondItem="P8I-dq-7Uz" secondAttribute="bottom" id="0r0-yl-OSb"/>
+                            <constraint firstItem="P8I-dq-7Uz" firstAttribute="leading" secondItem="tar-tb-XKe" secondAttribute="leading" id="2dG-EQ-2pO"/>
+                            <constraint firstItem="tar-tb-XKe" firstAttribute="bottom" secondItem="p93-3f-gsN" secondAttribute="bottom" id="4dC-Db-Jff"/>
+                            <constraint firstItem="tar-tb-XKe" firstAttribute="trailing" secondItem="p93-3f-gsN" secondAttribute="trailing" id="HQT-fO-uhV"/>
+                            <constraint firstItem="P8I-dq-7Uz" firstAttribute="trailing" secondItem="tar-tb-XKe" secondAttribute="trailing" id="SBV-nl-3id"/>
+                            <constraint firstItem="p93-3f-gsN" firstAttribute="leading" secondItem="tar-tb-XKe" secondAttribute="leading" id="Y6Y-JI-aei"/>
+                            <constraint firstItem="P8I-dq-7Uz" firstAttribute="top" secondItem="tar-tb-XKe" secondAttribute="top" id="nFY-Ri-TYO"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="containerView" destination="p93-3f-gsN" id="lJP-P4-jNp"/>
+                        <outlet property="navigationBar" destination="P8I-dq-7Uz" id="hew-gj-Dr2"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="ki9-xr-WYH" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-440" y="66"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="text.justify" catalog="system" width="128" height="101"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

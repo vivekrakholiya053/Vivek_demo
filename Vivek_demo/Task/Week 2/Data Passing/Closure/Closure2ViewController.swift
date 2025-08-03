@@ -50,6 +50,9 @@ class Closure2ViewController: UIViewController ,UITextFieldDelegate{
         } else if txtContactNo.text?.isEmpty == true {
             showAlert(message: "Contact No field is empty..!")
             return false
+        }else if txtContactNo.text!.count < 10 {
+            showAlert(message: "Please Enter 10 digit number..!")
+            return false
         } else if txtCity.text?.isEmpty == true {
             showAlert(message: "City field is empty..!")
             return false

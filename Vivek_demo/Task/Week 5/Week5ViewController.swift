@@ -28,8 +28,8 @@ class Week5ViewController: UIViewController {
     
 
     @IBAction func btnSlider(_ sender: UIButton) {
-        let storyboard = UIStoryboard(name: "SliderViewController", bundle: nil)
-        if let apiVC = storyboard.instantiateViewController(withIdentifier: "SliderViewController") as? SliderViewController
+        let storyboard = UIStoryboard(name: "DrawerViewController", bundle: nil)
+        if let apiVC = storyboard.instantiateViewController(withIdentifier: "DrawerViewController") as? DrawerViewController
         {
             self.navigationController?.pushViewController(apiVC, animated: true)
         }
@@ -38,6 +38,22 @@ class Week5ViewController: UIViewController {
     @IBAction func btnSend(_ sender: UIButton) {
         let storyboard = UIStoryboard(name: "sendViewController", bundle: nil)
         if let apiVC = storyboard.instantiateViewController(withIdentifier: "sendViewController") as? sendViewController
+        {
+            self.navigationController?.pushViewController(apiVC, animated: true)
+        }
+    }
+    
+    @IBAction func btnAnimation(_ sender: UIButton) {
+        let storyboard = UIStoryboard(name: "AnimatedLoginViewController", bundle: nil)
+        if let apiVC = storyboard.instantiateViewController(withIdentifier: "AnimatedLoginViewController") as? AnimatedLoginViewController
+        {
+            self.navigationController?.pushViewController(apiVC, animated: true)
+        }
+    }
+    
+    @IBAction func btnLogin(_ sender: UIButton) {
+        let storyboard = UIStoryboard(name: "LoginViewController", bundle: nil)
+        if let apiVC = storyboard.instantiateViewController(withIdentifier: "LoginViewController") as? LoginViewController
         {
             self.navigationController?.pushViewController(apiVC, animated: true)
         }

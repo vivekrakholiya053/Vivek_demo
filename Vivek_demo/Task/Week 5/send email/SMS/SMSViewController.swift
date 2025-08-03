@@ -8,13 +8,14 @@
 import UIKit
 import MessageUI
 
-class SMSViewController: UIViewController,MFMessageComposeViewControllerDelegate{
+class SMSViewController: UIViewController,MFMessageComposeViewControllerDelegate,UITextFieldDelegate{
     
     @IBOutlet weak var txtTo: UITextField!
     @IBOutlet weak var txtSmsBody: UITextView!
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        txtTo.delegate = self
         txtTo.keyboardType = .numberPad
         txtSmsBody.layer.borderWidth = 1
         txtSmsBody.layer.borderColor = UIColor.systemGray4.cgColor
@@ -54,6 +55,10 @@ class SMSViewController: UIViewController,MFMessageComposeViewControllerDelegate
             showAlert(title: "Alert!", message: "Enter valid contact no")
             return true
         }
+        if txtTo.text!.count < 10 {
+            showAlert(title: "alert!", message: "Please Enter 10 digit number..!")
+            return true
+        }
         if txtSmsBody.text.isEmpty == true{
             showAlert(title: "Alert!", message: "Message body Empty")
             return true
@@ -71,5 +76,14 @@ class SMSViewController: UIViewController,MFMessageComposeViewControllerDelegate
     }
     func messageComposeViewController(_ controller: MFMessageComposeViewController, didFinishWith result: MessageComposeResult) {
         controller.dismiss(animated: true)
+    }
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        let currenText = textField.text ?? ""
+        guard let stringRange = Range(range,in: currenText)
+        else { return false }
+        
+        let UpdateText = currenText.replacingCharacters(in: stringRange, with: string)
+        
+        return UpdateText.count <= 10
     }
 }
