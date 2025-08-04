@@ -99,11 +99,7 @@ class locationManagerViewController: UIViewController,GMSMapViewDelegate {
     
     func mapView(_ mapView: GMSMapView, didTapAt coordinate: CLLocationCoordinate2D) {
         
-        // This logic is flawed. You are only setting the 'to' address.
-        // It should check which text field is active and set the corresponding location.
-        // Since you are presenting an autocomplete view controller, this tap gesture logic is for setting the location from the map.
-        // I will modify this to check the active text field.
-        
+       
         let geoCoder = GMSGeocoder()
         geoCoder.reverseGeocodeCoordinate(coordinate) { response, error in
             
@@ -237,13 +233,11 @@ extension locationManagerViewController: CLLocationManagerDelegate {
         guard let location = locations.first else { return }
         
         let coordinate = location.coordinate
-        // Only set `fromLocation` the first time to avoid it updating constantly.
         if fromLocation == nil {
             fromLocation = coordinate
             moveCamera(to: coordinate, zoom: 18)
             reverseGeocode(coordinate, into: txtFrom)
             
-            // Add a red marker for the starting location
             fromMarker?.map = nil
             let marker = GMSMarker(position: coordinate)
             marker.icon = UIImage(named: "redGPS")

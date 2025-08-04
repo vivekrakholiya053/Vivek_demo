@@ -1,4 +1,12 @@
 PODS:
+  - FBAEMKit (18.0.0):
+    - FBSDKCoreKit_Basics (= 18.0.0)
+  - FBSDKCoreKit (18.0.0):
+    - FBAEMKit (= 18.0.0)
+    - FBSDKCoreKit_Basics (= 18.0.0)
+  - FBSDKCoreKit_Basics (18.0.0)
+  - FBSDKLoginKit (18.0.0):
+    - FBSDKCoreKit (= 18.0.0)
   - GoogleMaps (9.4.0):
     - GoogleMaps/Maps (= 9.4.0)
   - GoogleMaps/Maps (9.4.0)
@@ -45,12 +53,17 @@ PODS:
     - IQKeyboardToolbar/Placeholderable
 
 DEPENDENCIES:
+  - FBSDKLoginKit
   - GoogleMaps (= 9.4.0)
   - GooglePlaces (= 9.0.0)
   - IQKeyboardManagerSwift (= 8.0.0)
 
 SPEC REPOS:
   trunk:
+    - FBAEMKit
+    - FBSDKCoreKit
+    - FBSDKCoreKit_Basics
+    - FBSDKLoginKit
     - GoogleMaps
     - GooglePlaces
     - IQKeyboardCore
@@ -63,6 +76,10 @@ SPEC REPOS:
     - IQTextView
 
 SPEC CHECKSUMS:
+  FBAEMKit: e34530df538b8eb8aeb53c35867715ba6c63ef0c
+  FBSDKCoreKit: d3f479a69127acebb1c6aad91c1a33907bcf6c2f
+  FBSDKCoreKit_Basics: 017b6dc2a1862024815a8229e75661e627ac1e29
+  FBSDKLoginKit: 5875762d1fe09ddcb05d03365d4f5dc34413843d
   GoogleMaps: 0608099d4870cac8754bdba9b6953db543432438
   GooglePlaces: cf1f5b61297da7ac64bcb147cfa7b435d74ed6d9
   IQKeyboardCore: 28c8bf3bcd8ba5aa1570b318cbc4da94b861711e
@@ -74,6 +91,6 @@ SPEC CHECKSUMS:
   IQTextInputViewNotification: f5e954d8881fd9808b744e49e024cc0d4bcfe572
   IQTextView: ae13b4922f22e6f027f62c557d9f4f236b19d5c7
 
-PODFILE CHECKSUM: a14fd697667b5e88e0e83d4383fdedd864a2db92
+PODFILE CHECKSUM: 19869e2d103a9914697df107be497fd7ae174c25
 
 COCOAPODS: 1.16.2

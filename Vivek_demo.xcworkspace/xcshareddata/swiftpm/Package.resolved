@@ -1,15 +1,6 @@
 {
-  "originHash" : "8ff627a15f246ed19ae9f4771a8442240bc756c0ed61769825feaeccc76bc65c",
+  "originHash" : "f9ac11cb99c36c9fb6ebaae91fc2ed81a7151dac15cb111b0674ec3eabaed326",
   "pins" : [
-    {
-      "identity" : "facebook-ios-sdk",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/facebook/facebook-ios-sdk",
-      "state" : {
-        "revision" : "c19607d535864533523d1f437c84035e5fb101cf",
-        "version" : "14.1.0"
-      }
-    },
     {
       "identity" : "hero",
       "kind" : "remoteSourceControl",

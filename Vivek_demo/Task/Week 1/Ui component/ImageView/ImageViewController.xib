@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -20,14 +20,8 @@
             <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="person.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="7wQ-zC-ghq">
-                    <rect key="frame" x="20" y="219.66666666666669" width="353" height="196.66666666666669"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="200" id="dep-qT-CNe"/>
-                    </constraints>
-                </imageView>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Ri4-Bx-HVh">
-                    <rect key="frame" x="0.0" y="118" width="393" height="50"/>
+                    <rect key="frame" x="0.0" y="59" width="393" height="50"/>
                     <subviews>
                         <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fy1-EU-yFs">
                             <rect key="frame" x="8" y="11" width="38" height="28"/>
@@ -58,15 +52,21 @@
                         <constraint firstItem="fy1-EU-yFs" firstAttribute="leading" secondItem="Ri4-Bx-HVh" secondAttribute="leading" constant="8" id="zSd-AM-qKb"/>
                     </constraints>
                 </view>
+                <imageView clipsSubviews="YES" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="person.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="7wQ-zC-ghq">
+                    <rect key="frame" x="121.66666666666669" y="147" width="150" height="146.66666666666663"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="150" id="5TI-sU-Gr9"/>
+                        <constraint firstAttribute="height" constant="150" id="aeB-wb-ihA"/>
+                    </constraints>
+                </imageView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
-                <constraint firstItem="7wQ-zC-ghq" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="20" id="2FY-6r-zE2"/>
                 <constraint firstItem="Ri4-Bx-HVh" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="3s6-Nm-rpn"/>
-                <constraint firstItem="7wQ-zC-ghq" firstAttribute="top" secondItem="Ri4-Bx-HVh" secondAttribute="bottom" constant="50" id="odY-w3-xeb"/>
+                <constraint firstItem="7wQ-zC-ghq" firstAttribute="top" secondItem="Ri4-Bx-HVh" secondAttribute="bottom" constant="36.329999999999998" id="P1j-ik-XRk"/>
+                <constraint firstItem="7wQ-zC-ghq" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="ls1-vV-Ujy"/>
                 <constraint firstItem="Ri4-Bx-HVh" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="pNf-Rr-CTW"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="7wQ-zC-ghq" secondAttribute="trailing" constant="20" id="s4l-o9-rsK"/>
                 <constraint firstItem="Ri4-Bx-HVh" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="x15-hp-aLQ"/>
             </constraints>
             <point key="canvasLocation" x="9.9236641221374047" y="-11.267605633802818"/>

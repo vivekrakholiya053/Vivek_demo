@@ -11,7 +11,7 @@ import IQKeyboardManagerSwift
 import UserNotifications
 import GoogleMaps
 import GooglePlaces
-import FacebookCore
+import FBSDKCoreKit
 
 
 @UIApplicationMain
@@ -23,6 +23,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         print("Document Directory : ",FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).last ?? "Not Found")
         print("Application Open")
+
         ApplicationDelegate.shared.application(
                    application,
                    didFinishLaunchingWithOptions: launchOptions
@@ -45,17 +46,18 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
     
     func application(
-            _ app: UIApplication,
-            open url: URL,
-            options: [UIApplication.OpenURLOptionsKey : Any] = [:]
-        ) -> Bool {
-            ApplicationDelegate.shared.application(
-                app,
-                open: url,
-                sourceApplication: options[UIApplication.OpenURLOptionsKey.sourceApplication] as? String,
-                annotation: options[UIApplication.OpenURLOptionsKey.annotation]
-            )
-        }
+        _ app: UIApplication,
+        open url: URL,
+        options: [UIApplication.OpenURLOptionsKey : Any] = [:]
+    ) -> Bool {
+        return ApplicationDelegate.shared.application(
+            app,
+            open: url,
+            sourceApplication: options[UIApplication.OpenURLOptionsKey.sourceApplication] as? String,
+            annotation: options[UIApplication.OpenURLOptionsKey.annotation]
+        )
+    }
+
     
     func applicationDidBecomeActive(_ application: UIApplication) {
         print("Application move in active state")

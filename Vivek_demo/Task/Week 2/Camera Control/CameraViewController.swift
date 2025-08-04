@@ -72,7 +72,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
     override func didReceiveMemoryWarning() {
         super.didReceiveMemoryWarning()
         
-//        imgArr.removeAll()
+        imgArr.removeAll()
     }
     
     @IBAction func btnBack(_ sender: UIButton) {

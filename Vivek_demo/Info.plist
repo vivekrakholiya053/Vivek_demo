@@ -33,14 +33,17 @@
     <key>FacebookDisplayName</key>
     <string>FirstApp</string>
    
-    <key>LSApplicationQueriesSchemes</key>
-    <array>
-      <string>fbapi</string>
-      <string>fb-messenger-share-api</string>
-    </array>
+   
+   <key>LSApplicationQueriesSchemes</key>
+   <array>
+     <string>fbapi</string>
+     <string>fb-messenger-share-api</string>
+   </array>
+
     <key>FacebookAutoLogAppEventsEnabled</key>
     <true/>
     <key>FacebookAdvertiserIDCollectionEnabled</key>
-    <true/>
+    <false/>
+
 </dict>
 </plist>
