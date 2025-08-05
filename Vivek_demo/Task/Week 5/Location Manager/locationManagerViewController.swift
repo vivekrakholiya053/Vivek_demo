@@ -1,8 +1,8 @@
 //
-//  locationManagerViewController.swift
-//  Vivek_demo
+//  locationManagerViewController.swift
+//  Vivek_demo
 //
-//  Created by Rakholiya vivek on 26/07/25.
+//  Created by Rakholiya vivek on 26/07/25.
 //
 
 import UIKit
@@ -28,8 +28,6 @@ class locationManagerViewController: UIViewController,GMSMapViewDelegate {
     private let locationManager = CLLocationManager()
     private var mapView: GMSMapView!
     
-    // Add a variable for the polyline to clear it before drawing a new one
-    var polyline: GMSPolyline?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -56,8 +54,8 @@ class locationManagerViewController: UIViewController,GMSMapViewDelegate {
         let camera = GMSCameraPosition.camera(withLatitude: 21.1702, longitude: 72.8311, zoom: 6.0)
         mapView = GMSMapView.map(withFrame: mapLocateView.bounds, camera: camera)
         mapView.autoresizingMask = [.flexibleHeight, .flexibleWidth]
-        mapView.delegate = self
         mapLocateView.addSubview(mapView)
+        mapView.delegate = self
     }
     
     
@@ -99,124 +97,99 @@ class locationManagerViewController: UIViewController,GMSMapViewDelegate {
     
     func mapView(_ mapView: GMSMapView, didTapAt coordinate: CLLocationCoordinate2D) {
         
-       
         let geoCoder = GMSGeocoder()
         geoCoder.reverseGeocodeCoordinate(coordinate) { response, error in
             
             guard error == nil,
                   let result = response?.firstResult(),
-                  let addressLines = result.lines else {
-                print("Failed to get address from tap")
+                  let addressLines = result.lines,
+                  let address = addressLines.first else {
+                print("Failed to get address")
                 return
             }
             
-            let address = addressLines.joined(separator: ", ") // Join all lines for a more complete address
-            
             DispatchQueue.main.async {
-                // Check which text field is currently active or should be set
-                if self.activeTextField == self.txtFrom {
-                    self.txtFrom.text = address
-                    self.fromLocation = coordinate
-                    self.fromMarker?.map = nil
-                    let marker = GMSMarker(position: coordinate)
-                    marker.icon = UIImage(named: "redGPS")
-                    marker.map = self.mapView
-                    self.fromMarker = marker
-                } else { // Assume txtTo is the default or active one
-                    self.txtTo.text = address
-                    self.toLocation = coordinate
-                    self.toMarker?.map = nil
-                    let marker = GMSMarker(position: coordinate)
-                    marker.icon = UIImage(named: "greenGPS")
-                    marker.map = self.mapView
-                    self.toMarker = marker
+                if let active = self.txtTo {
+                    active.text = address
+                    
+                    let marker = GMSMarker()
+                    marker.position = coordinate
+                    
+                    if active == self.txtTo {
+                        self.toMarker?.map = nil
+                        self.toLocation = coordinate
+                        marker.icon = UIImage(named: "greenGPS")
+                        marker.map = self.mapView
+                        self.toMarker = marker
+                    }
+                    
+                    self.moveCamera(to: coordinate, zoom: 18)
+                    self.activeTextField = nil
                 }
-                
-                self.moveCamera(to: coordinate, zoom: 18)
-                self.activeTextField = nil
             }
         }
     }
     
     @IBAction func btnDirection(_ sender: UIButton) {
-        guard let origin = fromLocation, let destination = toLocation else {
-            print("Origin or destination location is nil. Cannot draw directions.")
-            return
-        }
         
-        // Clear any existing polyline before drawing a new one
-        self.polyline?.map = nil
-        
+        print("Direction button tapped..!")
+        guard let origin = fromLocation, let destination = toLocation else { return }
+
         let originString = "\(origin.latitude),\(origin.longitude)"
         let destinationString = "\(destination.latitude),\(destination.longitude)"
         let apikey = "AIzaSyCKsLPlGdnoV_pGe3BrrTqd3oxqlhKBUJc"
-        
+
         let directionURL = "https://maps.googleapis.com/maps/api/directions/json?origin=\(originString)&destination=\(destinationString)&key=\(apikey)"
-        
-        guard let url = URL(string: directionURL) else {
-            print("Invalid URL")
-            return
-        }
-        
-        URLSession.shared.dataTask(with: url) { [weak self] data, response, error in
-            guard let self = self else { return }
+
+        guard let url = URL(string: directionURL) else { return }
+
+        URLSession.shared.dataTask(with: url) { data, response, error in
             if let error = error {
-                print("Direction API error: \(error.localizedDescription)")
+                print("Direction API error: \(error)")
                 return
             }
-            
-            guard let data = data else {
-                print("No data received from directions API")
-                return
-            }
-            
+
+            guard let data = data else { return }
             do {
-                guard let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
-                    print("Failed to cast JSON to dictionary")
-                    return
-                }
-                
-                print("Full JSON Response: \(json)")
+                let json = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+                print("Full JSON Response: \(json ?? [:])")
                 
                 guard
-                    let status = json["status"] as? String, status == "OK",
-                    let routes = json["routes"] as? [[String: Any]],
+                    let routes = json?["routes"] as? [[String: Any]],
                     let route = routes.first,
                     let overviewPolyline = route["overview_polyline"] as? [String: Any],
                     let points = overviewPolyline["points"] as? String
                 else {
-                    let status = json["status"] as? String ?? "N/A"
-                    let errorMessage = json["error_message"] as? String ?? "N/A"
-                    print("Failed to parse directions JSON. Status: \(status), Error: \(errorMessage)")
+                    print("Failed to parse directions")
                     return
                 }
-                
+
                 DispatchQueue.main.async {
                     self.drawPath(from: points)
-                    
-                    // Fit the map to the new route
-                    if let path = GMSPath(fromEncodedPath: points) {
-                        let bounds = GMSCoordinateBounds(path: path)
-                        let cameraUpdate = GMSCameraUpdate.fit(bounds, withPadding: 50.0)
-                        self.mapView.animate(with: cameraUpdate)
-                    }
                 }
-                
+                if let status = json?["status"] as? String, status != "OK" {
+                    print("Google Directions API status: \(status)")
+                    if let errorMessage = json?["error_message"] as? String {
+                        print("Error message: \(errorMessage)")
+                    }
+                    return
+                }
+
             } catch {
-                print("JSON parse error: \(error.localizedDescription)")
+                print("JSON parse error: \(error)")
             }
-            
+
         }.resume()
     }
     
     private func drawPath(from polyStr: String) {
         let path = GMSPath(fromEncodedPath: polyStr)
-        self.polyline = GMSPolyline(path: path)
-        self.polyline?.strokeWidth = 5.0
-        self.polyline?.strokeColor = .systemBlue
-        self.polyline?.map = mapView
+        let polyline = GMSPolyline(path: path)
+        polyline.strokeWidth = 5.0
+        polyline.strokeColor = .systemBlue
+        polyline.map = mapView
     }
-    
+
 }
 
 
@@ -233,20 +206,14 @@ extension locationManagerViewController: CLLocationManagerDelegate {
         guard let location = locations.first else { return }
         
         let coordinate = location.coordinate
-        if fromLocation == nil {
-            fromLocation = coordinate
-            moveCamera(to: coordinate, zoom: 18)
-            reverseGeocode(coordinate, into: txtFrom)
-            
-            fromMarker?.map = nil
-            let marker = GMSMarker(position: coordinate)
-            marker.icon = UIImage(named: "redGPS")
-            marker.map = mapView
-            fromMarker = marker
-        }
+        fromLocation = coordinate
+        
+        moveCamera(to: coordinate, zoom: 18)
+        reverseGeocode(coordinate, into: txtFrom)
         
         locationManager.stopUpdatingLocation()
     }
+    
     
 }
 
@@ -279,10 +246,7 @@ extension locationManagerViewController: UITextFieldDelegate {
         let autocompleteController = GMSAutocompleteViewController()
         autocompleteController.delegate = self
         
-        // You should check if the view controller is already being presented to avoid crashes
-        if presentedViewController == nil {
-            present(autocompleteController, animated: true, completion: nil)
-        }
+        present(autocompleteController, animated: true, completion: nil)
         
         return false
     }
@@ -290,38 +254,40 @@ extension locationManagerViewController: UITextFieldDelegate {
 
 extension locationManagerViewController: GMSAutocompleteViewControllerDelegate {
     func viewController(_ viewController: GMSAutocompleteViewController, didAutocompleteWith place: GMSPlace) {
-        dismiss(animated: true) {
-            // Dismiss the controller first, then update the UI
-            DispatchQueue.main.async {
-                guard let activeTextField = self.activeTextField else { return }
-                
-                activeTextField.text = place.formattedAddress
-                
-                let marker = GMSMarker(position: place.coordinate)
-                
-                if activeTextField == self.txtFrom {
-                    self.fromLocation = place.coordinate
-                    self.fromMarker?.map = nil
-                    marker.icon = UIImage(named: "redGPS")
-                    marker.map = self.mapView
-                    self.fromMarker = marker
-                } else if activeTextField == self.txtTo {
-                    self.toLocation = place.coordinate
-                    self.toMarker?.map = nil
-                    marker.icon = UIImage(named: "greenGPS")
-                    marker.map = self.mapView
-                    self.toMarker = marker
-                }
-                
-                self.moveCamera(to: place.coordinate, zoom: 18)
-                
-                self.activeTextField = nil
+        dismiss(animated: true, completion: nil)
+        
+        DispatchQueue.main.async {
+            guard let activeTextField = self.activeTextField else { return }
+            
+            activeTextField.text = place.formattedAddress
+            
+            let marker = GMSMarker()
+            marker.position = place.coordinate
+            
+            if activeTextField == self.txtFrom {
+                self.fromLocation = place.coordinate
+                self.fromMarker?.map = nil
+                marker.icon = UIImage(named: "redGPS")
+                marker.map = self.mapView
+                self.fromMarker = marker
+            } else if activeTextField == self.txtTo {
+                self.toLocation = place.coordinate
+                self.toMarker?.map = nil
+                marker.icon = UIImage(named: "greenGPS")
+                marker.map = self.mapView
+                self.toMarker = marker
             }
+            
+            marker.map = self.mapView
+            self.moveCamera(to: place.coordinate, zoom: 18)
+            
+            self.activeTextField = nil
         }
+        
     }
     
     func viewController(_ viewController: GMSAutocompleteViewController, didFailAutocompleteWithError error: Error) {
-        print("Autocomplete Error: \(error.localizedDescription)")
+        print("Error: \(error.localizedDescription)")
         dismiss(animated: true, completion: nil)
     }
     

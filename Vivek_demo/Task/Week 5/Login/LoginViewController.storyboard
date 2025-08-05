@@ -18,7 +18,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="aGh-LT-OwU">
-                                <rect key="frame" x="0.0" y="59" width="393" height="50"/>
+                                <rect key="frame" x="0.0" y="103" width="393" height="50"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="kG8-Rp-9cu">
                                         <rect key="frame" x="8" y="11" width="38" height="28"/>
@@ -28,15 +28,23 @@
                                             <backgroundConfiguration key="background" image="back"/>
                                         </buttonConfiguration>
                                         <connections>
-                                            <action selector="btnBack:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="pgE-Dm-RHw"/>
+                                            <action selector="btnBack:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="gLk-co-hse"/>
                                         </connections>
                                     </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Facebook/Google Login" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MGS-Vh-ZLa">
+                                        <rect key="frame" x="68.666666666666671" y="10" width="255.66666666666663" height="30"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
                                 </subviews>
                                 <viewLayoutGuide key="safeArea" id="cis-vm-til"/>
                                 <constraints>
+                                    <constraint firstItem="MGS-Vh-ZLa" firstAttribute="centerX" secondItem="aGh-LT-OwU" secondAttribute="centerX" id="Kd9-ZN-xyd"/>
                                     <constraint firstItem="kG8-Rp-9cu" firstAttribute="top" secondItem="aGh-LT-OwU" secondAttribute="top" constant="11" id="M1Z-Tu-Prr"/>
                                     <constraint firstItem="kG8-Rp-9cu" firstAttribute="leading" secondItem="aGh-LT-OwU" secondAttribute="leading" constant="8" id="QG0-ql-lZ5"/>
                                     <constraint firstAttribute="bottom" secondItem="kG8-Rp-9cu" secondAttribute="bottom" constant="11" id="eBK-sw-w1x"/>
+                                    <constraint firstItem="MGS-Vh-ZLa" firstAttribute="centerY" secondItem="aGh-LT-OwU" secondAttribute="centerY" id="hbq-r5-JpX"/>
                                     <constraint firstAttribute="height" constant="50" id="sxu-w0-31Z"/>
                                 </constraints>
                             </view>
@@ -67,6 +75,9 @@
                                             <fontDescription key="titleFontDescription" name="HelveticaNeue-Bold" family="Helvetica Neue" pointSize="20"/>
                                             <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         </buttonConfiguration>
+                                        <connections>
+                                            <action selector="btnGoogleLogin:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="jLr-6T-CwO"/>
+                                        </connections>
                                     </button>
                                 </subviews>
                                 <constraints>
@@ -86,13 +97,14 @@
                             <constraint firstItem="qFq-jI-3t3" firstAttribute="centerX" secondItem="5EZ-qb-Rvc" secondAttribute="centerX" id="za8-ac-xpy"/>
                         </constraints>
                     </view>
+                    <navigationItem key="navigationItem" id="2pS-G0-yMk"/>
                     <connections>
                         <outlet property="btnFacebook" destination="S1L-TZ-Vor" id="dg8-Zy-prC"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="130.53435114503816" y="-27.464788732394368"/>
+            <point key="canvasLocation" x="1057.2519083969464" y="-27.464788732394368"/>
         </scene>
         <!--Home Page View Controller-->
         <scene sceneID="OHi-3F-NUX">
@@ -105,19 +117,8 @@
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="JqD-HH-0yS">
                                 <rect key="frame" x="0.0" y="59" width="393" height="50"/>
                                 <subviews>
-                                    <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2lo-L2-jYN">
-                                        <rect key="frame" x="8" y="11" width="38" height="28"/>
-                                        <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                        <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="plain">
-                                            <backgroundConfiguration key="background" image="back"/>
-                                        </buttonConfiguration>
-                                        <connections>
-                                            <action selector="btnBack:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="Khi-iI-fB0"/>
-                                        </connections>
-                                    </button>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="User Detail" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0fT-fQ-7yK">
-                                        <rect key="frame" x="137.66666666666666" y="10" width="118" height="30"/>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Facebook Login" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0fT-fQ-7yK">
+                                        <rect key="frame" x="111" y="10" width="171" height="30"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="25"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
@@ -126,9 +127,6 @@
                                 <viewLayoutGuide key="safeArea" id="x60-Tr-DMC"/>
                                 <constraints>
                                     <constraint firstItem="0fT-fQ-7yK" firstAttribute="centerX" secondItem="JqD-HH-0yS" secondAttribute="centerX" id="C2l-vp-ovS"/>
-                                    <constraint firstItem="2lo-L2-jYN" firstAttribute="leading" secondItem="JqD-HH-0yS" secondAttribute="leading" constant="8" id="Gox-EW-b0j"/>
-                                    <constraint firstItem="2lo-L2-jYN" firstAttribute="top" secondItem="JqD-HH-0yS" secondAttribute="top" constant="11" id="KkX-bX-H0l"/>
-                                    <constraint firstAttribute="bottom" secondItem="2lo-L2-jYN" secondAttribute="bottom" constant="11" id="TyP-J3-g2F"/>
                                     <constraint firstAttribute="height" constant="50" id="gjx-ms-4C8"/>
                                     <constraint firstItem="0fT-fQ-7yK" firstAttribute="centerY" secondItem="JqD-HH-0yS" secondAttribute="centerY" id="kPs-hu-hcN"/>
                                 </constraints>
@@ -187,7 +185,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="wWL-gx-VOq" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="876" y="-27"/>
+            <point key="canvasLocation" x="1802.2900763358778" y="-27.464788732394368"/>
         </scene>
         <!--View Controller-->
         <scene sceneID="97l-Vo-Uyv">
@@ -397,7 +395,106 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="fgI-oN-5Sa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-668" y="-27"/>
+            <point key="canvasLocation" x="-355" y="-27"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="tdu-9N-XkD">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="gBu-h8-cf9" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="9LW-h5-EOQ">
+                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="Y6W-OH-hqX" kind="relationship" relationship="rootViewController" id="7S1-O8-4Aw"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="cLs-5a-KPj" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="324" y="-27"/>
+        </scene>
+        <!--Google Home View Controller-->
+        <scene sceneID="vco-Zf-Xm7">
+            <objects>
+                <viewController storyboardIdentifier="GoogleHomeViewController" id="nlA-hn-bdc" customClass="GoogleHomeViewController" customModule="Vivek_demo" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="ri5-CK-GZh">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="0g1-wS-3HD">
+                                <rect key="frame" x="0.0" y="59" width="393" height="50"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Google Login" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="V9P-Wd-nG3">
+                                        <rect key="frame" x="125" y="10" width="143" height="30"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <viewLayoutGuide key="safeArea" id="5tB-bf-01a"/>
+                                <constraints>
+                                    <constraint firstItem="V9P-Wd-nG3" firstAttribute="centerX" secondItem="0g1-wS-3HD" secondAttribute="centerX" id="IPf-TK-yex"/>
+                                    <constraint firstItem="V9P-Wd-nG3" firstAttribute="centerY" secondItem="0g1-wS-3HD" secondAttribute="centerY" id="boO-gd-I9a"/>
+                                    <constraint firstAttribute="height" constant="50" id="uJw-MB-7TI"/>
+                                </constraints>
+                            </view>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="UserName:-" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Zj8-MV-ubO">
+                                <rect key="frame" x="20" y="159" width="353" height="30"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="30" id="6I0-Ol-DeA"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="20"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Jqh-ZU-Ui7">
+                                <rect key="frame" x="20" y="199" width="353" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="3IR-iB-K6f"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="20"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6px-9m-U4D">
+                                <rect key="frame" x="20" y="269" width="353" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="wRC-gu-sQN"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Logout"/>
+                                <connections>
+                                    <action selector="btnLogout:" destination="nlA-hn-bdc" eventType="touchUpInside" id="y4L-fo-kl3"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="rHd-k4-YGu"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Jqh-ZU-Ui7" firstAttribute="trailing" secondItem="Zj8-MV-ubO" secondAttribute="trailing" id="01c-dz-6Yy"/>
+                            <constraint firstItem="0g1-wS-3HD" firstAttribute="trailing" secondItem="rHd-k4-YGu" secondAttribute="trailing" id="G57-aL-76n"/>
+                            <constraint firstItem="6px-9m-U4D" firstAttribute="top" secondItem="Jqh-ZU-Ui7" secondAttribute="bottom" constant="30" id="GzR-l6-l7f"/>
+                            <constraint firstItem="6px-9m-U4D" firstAttribute="centerX" secondItem="ri5-CK-GZh" secondAttribute="centerX" id="ZfH-s3-RHd"/>
+                            <constraint firstItem="Jqh-ZU-Ui7" firstAttribute="top" secondItem="Zj8-MV-ubO" secondAttribute="bottom" constant="10" id="a6K-F5-fgy"/>
+                            <constraint firstItem="Zj8-MV-ubO" firstAttribute="leading" secondItem="rHd-k4-YGu" secondAttribute="leading" constant="20" id="d9j-Zx-MA8"/>
+                            <constraint firstItem="Zj8-MV-ubO" firstAttribute="top" secondItem="0g1-wS-3HD" secondAttribute="bottom" constant="50" id="dQP-GH-AFa"/>
+                            <constraint firstItem="0g1-wS-3HD" firstAttribute="top" secondItem="rHd-k4-YGu" secondAttribute="top" id="eYl-z5-wdn"/>
+                            <constraint firstItem="6px-9m-U4D" firstAttribute="leading" secondItem="rHd-k4-YGu" secondAttribute="leading" constant="20" id="h1e-lS-Qyt"/>
+                            <constraint firstItem="Jqh-ZU-Ui7" firstAttribute="leading" secondItem="Zj8-MV-ubO" secondAttribute="leading" id="kkX-UB-kVA"/>
+                            <constraint firstItem="0g1-wS-3HD" firstAttribute="leading" secondItem="rHd-k4-YGu" secondAttribute="leading" id="uU4-bx-McN"/>
+                            <constraint firstItem="rHd-k4-YGu" firstAttribute="trailing" secondItem="6px-9m-U4D" secondAttribute="trailing" constant="20" id="wQ0-Rf-8mL"/>
+                            <constraint firstItem="rHd-k4-YGu" firstAttribute="trailing" secondItem="Zj8-MV-ubO" secondAttribute="trailing" constant="20" id="zbc-Fg-zBm"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="lblName" destination="Jqh-ZU-Ui7" id="j70-94-9s6"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="TSy-lc-NzR" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2466" y="-27"/>
         </scene>
     </scenes>
     <resources>
@@ -415,7 +512,7 @@
             <color red="1" green="0.80000000000000004" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
         <systemColor name="tableCellBlueTextColor">
-            <color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

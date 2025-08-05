@@ -59,5 +59,12 @@ class Notification2ViewController: UIViewController,UITextFieldDelegate {
         alert.addAction(UIAlertAction(title: "OK", style: .default))
         present(alert, animated: true)
     }
-    
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        
+        if textField == txtName{
+            let allowedCharacters = CharacterSet.letters
+            return string.rangeOfCharacter(from: allowedCharacters.inverted) == nil
+        }
+        return true
+    }
 }

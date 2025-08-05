@@ -12,7 +12,8 @@ import UserNotifications
 import GoogleMaps
 import GooglePlaces
 import FBSDKCoreKit
-
+import Firebase
+import GoogleSignIn
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -29,6 +30,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                    didFinishLaunchingWithOptions: launchOptions
                )
         
+        
         GMSPlacesClient.provideAPIKey("AIzaSyCKsLPlGdnoV_pGe3BrrTqd3oxqlhKBUJc")
         GMSServices.provideAPIKey("AIzaSyCKsLPlGdnoV_pGe3BrrTqd3oxqlhKBUJc")
 
@@ -42,6 +44,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         
         IQKeyboardManager.shared.isEnabled = true
+        FirebaseApp.configure()
+        
+        let googleClientID = "425401439627-da70hjhseju4ool1d6eab55h9vjt6sas.apps.googleusercontent.com"
+        let configuration = GIDConfiguration(clientID: googleClientID)
+        GIDSignIn.sharedInstance.configuration = configuration
+        
         return true
     }
     
@@ -50,12 +58,24 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         open url: URL,
         options: [UIApplication.OpenURLOptionsKey : Any] = [:]
     ) -> Bool {
-        return ApplicationDelegate.shared.application(
+        var flag : Bool = false
+         if ApplicationDelegate.shared.application(
             app,
             open: url,
             sourceApplication: options[UIApplication.OpenURLOptionsKey.sourceApplication] as? String,
             annotation: options[UIApplication.OpenURLOptionsKey.annotation]
-        )
+         ){
+             flag = ApplicationDelegate.shared.application(
+                app,
+                open: url,
+                sourceApplication: options[UIApplication.OpenURLOptionsKey.sourceApplication] as? String,
+                annotation: options[UIApplication.OpenURLOptionsKey.annotation]
+             )
+         }
+        else{
+            flag = GIDSignIn.sharedInstance.handle(url)
+        }
+        return flag
     }
 
     

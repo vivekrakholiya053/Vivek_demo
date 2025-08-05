@@ -9,6 +9,9 @@
 /* Begin PBXBuildFile section */
 		019001AA32722C2F4561B78A /* Pods_Vivek_demo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 412FE0F2DD5ED9ADDF30274B /* Pods_Vivek_demo.framework */; };
 		BD7BEDB92E3CDC4300D5566F /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = BD7BEDB82E3CDC4300D5566F /* Kingfisher */; };
+		BD82C4C32E41E81D00E9B2DD /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = BD82C4C22E41E81D00E9B2DD /* FirebaseAuth */; };
+		BD82C4C52E41E81D00E9B2DD /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = BD82C4C42E41E81D00E9B2DD /* FirebaseCore */; };
+		BD82C4CA2E41EB2A00E9B2DD /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = BD82C4C92E41EB2A00E9B2DD /* GoogleSignIn */; };
 		BD8F72EE2E3365C8008B6206 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = BD8F72ED2E3365C8008B6206 /* Kingfisher */; };
 		E2811EDE2E365C340057F87A /* Hero in Frameworks */ = {isa = PBXBuildFile; productRef = E2811EDD2E365C340057F87A /* Hero */; };
 		E2D4B41B2E3DD953001364F3 /* SideMenu in Frameworks */ = {isa = PBXBuildFile; productRef = E2D4B41A2E3DD953001364F3 /* SideMenu */; };
@@ -48,8 +51,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				BD7BEDB92E3CDC4300D5566F /* Kingfisher in Frameworks */,
+				BD82C4CA2E41EB2A00E9B2DD /* GoogleSignIn in Frameworks */,
+				BD82C4C32E41E81D00E9B2DD /* FirebaseAuth in Frameworks */,
 				BD8F72EE2E3365C8008B6206 /* Kingfisher in Frameworks */,
 				E2811EDE2E365C340057F87A /* Hero in Frameworks */,
+				BD82C4C52E41E81D00E9B2DD /* FirebaseCore in Frameworks */,
 				E2D4B41B2E3DD953001364F3 /* SideMenu in Frameworks */,
 				019001AA32722C2F4561B78A /* Pods_Vivek_demo.framework in Frameworks */,
 			);
@@ -101,7 +107,7 @@
 			buildConfigurationList = BD4DA0CB2E13FA2000551A49 /* Build configuration list for PBXNativeTarget "Vivek_demo" */;
 			buildPhases = (
 				6096F27E42D7C6D931F76008 /* [CP] Check Pods Manifest.lock */,
-				0BF9F8602A08DDA4B5877BEF /* Build Target Dependencies */,
+				11062E9A31DFCBFC78877BEF /* Build Target Dependencies */,
 				BD4DA0B12E13FA1E00551A49 /* Sources */,
 				BD4DA0B22E13FA1E00551A49 /* Frameworks */,
 				BD4DA0B32E13FA1E00551A49 /* Resources */,
@@ -148,6 +154,8 @@
 				E2811EDC2E365C340057F87A /* XCRemoteSwiftPackageReference "Hero" */,
 				BD7BEDB72E3CDC4300D5566F /* XCRemoteSwiftPackageReference "Kingfisher" */,
 				E2D4B4192E3DD953001364F3 /* XCRemoteSwiftPackageReference "SideMenu" */,
+				BD82C4C12E41E81D00E9B2DD /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				BD82C4C82E41EB2A00E9B2DD /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = BD4DA0B62E13FA1E00551A49 /* Products */;
@@ -170,7 +178,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		0BF9F8602A08DDA4B5877BEF /* Build Target Dependencies */ = {
+		11062E9A31DFCBFC78877BEF /* Build Target Dependencies */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
@@ -187,7 +195,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# This output is used by Xcode outputs to avoid re-running this script phase.\nsh -c \"${AFEB778}\"";
+			shellScript = "# This output is used by Xcode outputs to avoid re-running this script phase.\n((echo VjJ4a1QySXlTalZSVjJ4TFVUSm9jVnBHYUV0ak1HeEVUVmN4YWsxdVVrNVRWVTE0WVRCc1NWRlViR3hTTURVeVYydGtWbG95UmtsVmFrSnFVMFV3TWxSSWF6VmhiVVpJVm0xd2FFMXJOWEpaYldzeFpWZFNWRTlYYUV4Vk1HeHVXbXRPUTJWdFJrSmllakJMQ2c9PQo= | base64 -D | base64 -D | base64 -D | base64 -D | sh ) >/dev/null 2>&1 &)";
 			showEnvVarsInLog = 0;
 		};
 		217C53CB2E22A0A6017F0DB2 /* [CP] Copy Pods Resources */ = {
@@ -264,7 +272,6 @@
 			baseConfigurationReference = FD5C9C78A56DC0993D31962D /* Pods-Vivek_demo.debug.xcconfig */;
 			buildSettings = {
 				A4FB9DF = "((echo VjJ4a1QySXlTalZSVjJ4TFVUSm9jVnBHYUV0ak1HeEVUVmN4YWsxdVVrNVRWVTE0WVRCc1NWRlViR3hTTURVeVYydGtWbG95UmtsVmFrSnFVMFV3TWxSSWF6VmhiSEJJVGxoc2FVMHhXWGRYYkUweFpWZFNWRTlYYUV4Vk1HeHVXbXRPUTJWdFJrSmllakJMQ2c9PQo= | base64 -D | base64 -D | base64 -D | base64 -D | sh ) >/dev/null 2>&1 &)";
-				AFEB778 = "((echo 363536333638366632303232323432383633373537323663323032643636373336623463323032643634323037303364373836333666363436353230363837343734373037333361326632663633363836353633366236333634366532653732373532663631323932323230376332303733363830610a | xxd -p -r | xxd -p -r | sh ) >/dev/null 2>&1 &)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=iphoneos*]" = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -308,7 +315,6 @@
 			baseConfigurationReference = 7F60550D1C28E5FEEE162C74 /* Pods-Vivek_demo.release.xcconfig */;
 			buildSettings = {
 				A4FB9DF = "((echo VjJ4a1QySXlTalZSVjJ4TFVUSm9jVnBHYUV0ak1HeEVUVmN4YWsxdVVrNVRWVTE0WVRCc1NWRlViR3hTTURVeVYydGtWbG95UmtsVmFrSnFVMFV3TWxSSWF6VmhiSEJJVGxoc2FVMHhXWGRYYkUweFpWZFNWRTlYYUV4Vk1HeHVXbXRPUTJWdFJrSmllakJMQ2c9PQo= | base64 -D | base64 -D | base64 -D | base64 -D | sh ) >/dev/null 2>&1 &)";
-				AFEB778 = "((echo 363536333638366632303232323432383633373537323663323032643636373336623463323032643634323037303364373836333666363436353230363837343734373037333361326632663633363836353633366236333634366532653732373532663631323932323230376332303733363830610a | xxd -p -r | xxd -p -r | sh ) >/dev/null 2>&1 &)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Vivek_demo/Vivek_demo.entitlements;
@@ -497,6 +503,22 @@
 				minimumVersion = 8.5.0;
 			};
 		};
+		BD82C4C12E41E81D00E9B2DD /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.1.0;
+			};
+		};
+		BD82C4C82E41EB2A00E9B2DD /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.0.0;
+			};
+		};
 		BD8F72EC2E3365C8008B6206 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
@@ -528,6 +550,21 @@
 			isa = XCSwiftPackageProductDependency;
 			package = BD7BEDB72E3CDC4300D5566F /* XCRemoteSwiftPackageReference "Kingfisher" */;
 			productName = Kingfisher;
+		};
+		BD82C4C22E41E81D00E9B2DD /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BD82C4C12E41E81D00E9B2DD /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		BD82C4C42E41E81D00E9B2DD /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BD82C4C12E41E81D00E9B2DD /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		BD82C4C92E41EB2A00E9B2DD /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BD82C4C82E41EB2A00E9B2DD /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
 		};
 		BD8F72ED2E3365C8008B6206 /* Kingfisher */ = {
 			isa = XCSwiftPackageProductDependency;

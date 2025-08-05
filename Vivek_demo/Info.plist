@@ -2,48 +2,41 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fb745320224811552</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.425401439627-da70hjhseju4ool1d6eab55h9vjt6sas</string>
+			</array>
+		</dict>
+	</array>
+	<key>FacebookAdvertiserIDCollectionEnabled</key>
+	<false/>
+	<key>FacebookAppID</key>
+	<string>745320224811552</string>
+	<key>FacebookAutoLogAppEventsEnabled</key>
+	<true/>
+	<key>FacebookClientToken</key>
+	<string>d99a92056146c820f2d4aae1690e16de</string>
+	<key>FacebookDisplayName</key>
+	<string>FirstApp</string>
 	<key>GMSApiKey</key>
 	<string>AIzaSyCKsLPlGdnoV_pGe3BrrTqd3oxqlhKBUJc</string>
 	<key>GMSPlacesClientApiKey</key>
 	<string>AIzaSyCKsLPlGdnoV_pGe3BrrTqd3oxqlhKBUJc</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
-		<string>googlegmail</string>
 		<string>fbapi</string>
-		<string>fb-messenger-api</string>
-		<string>fbauth2</string>
-		<string>fbshareextension</string>
+		<string>fb-messenger-share-api</string>
 	</array>
-    
-    
-    
-    <key>CFBundleURLTypes</key>
-    <array>
-      <dict>
-      <key>CFBundleURLSchemes</key>
-      <array>
-        <string>fb745320224811552</string>
-      </array>
-      </dict>
-    </array>
-    <key>FacebookAppID</key>
-    <string>745320224811552</string>
-    <key>FacebookClientToken</key>
-    <string>d99a92056146c820f2d4aae1690e16de</string>
-    <key>FacebookDisplayName</key>
-    <string>FirstApp</string>
-   
-   
-   <key>LSApplicationQueriesSchemes</key>
-   <array>
-     <string>fbapi</string>
-     <string>fb-messenger-share-api</string>
-   </array>
-
-    <key>FacebookAutoLogAppEventsEnabled</key>
-    <true/>
-    <key>FacebookAdvertiserIDCollectionEnabled</key>
-    <false/>
-
 </dict>
 </plist>

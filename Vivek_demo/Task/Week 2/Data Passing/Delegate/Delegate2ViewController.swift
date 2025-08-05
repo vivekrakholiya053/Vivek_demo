@@ -24,6 +24,8 @@ class Delegate2ViewController: UIViewController,UITextFieldDelegate {
         super.viewDidLoad()
         txtContactNo.keyboardType = .numberPad
         txtContactNo.delegate = self
+        txtCity.delegate = self
+        txtName.delegate = self
         navigationController?.setNavigationBarHidden(true, animated: true)
     }
     
@@ -65,13 +67,21 @@ class Delegate2ViewController: UIViewController,UITextFieldDelegate {
     }
     
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
-        let currenText = textField.text ?? ""
-        guard let stringRange = Range(range,in: currenText)
-        else { return false }
+        if textField == txtContactNo{
+            let currenText = textField.text ?? ""
+            guard let stringRange = Range(range,in: currenText)
+            else { return false }
+            
+            let UpdateText = currenText.replacingCharacters(in: stringRange, with: string)
+            
+            return UpdateText.count <= 10
+        }
         
-        let UpdateText = currenText.replacingCharacters(in: stringRange, with: string)
-        
-        return UpdateText.count <= 10
+        if textField == txtName || textField == txtCity{
+            let allowedCharacters = CharacterSet.letters
+            return string.rangeOfCharacter(from: allowedCharacters.inverted) == nil
+        }
+        return true
     }
 }
 

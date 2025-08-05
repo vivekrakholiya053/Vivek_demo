@@ -9,5 +9,6 @@ target 'Vivek_demo' do
   pod 'GoogleMaps', '9.4.0'
   pod 'GooglePlaces', '9.0.0'
   pod 'FBSDKLoginKit'
-    
+  pod 'FBSDKShareKit'
+
 end
