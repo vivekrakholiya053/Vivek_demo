@@ -19,6 +19,9 @@ class SharingViewController: UIViewController  {
         imgView.addGestureRecognizer(tap)
     }
     
+    @IBAction func btnBack(_ sender: UIButton) {
+        self.navigationController?.popViewController(animated: true)
+    }
     @IBAction func btnFaceBook(_ sender: UIButton) {
         guard let imageToShare = imgView.image,
               let textToShare = txtContent.text,
