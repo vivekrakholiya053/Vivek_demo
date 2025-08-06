@@ -7,7 +7,7 @@
 
 import UIKit
 
-class UpdateFileViewController: UIViewController {
+class UpdateFileViewController: UIViewController,UITextFieldDelegate {
 
     @IBOutlet weak var txtFileContent: UITextView!
     @IBOutlet weak var txtFileName: UITextField!
@@ -23,16 +23,20 @@ class UpdateFileViewController: UIViewController {
         txtFileName.text = name
         txtFileContent.text = content
         
+        txtFileName.delegate = self
         txtFileContent.layer.borderWidth = 1
         txtFileContent.layer.borderColor = UIColor.systemGray4.cgColor
         txtFileContent.layer.cornerRadius = 5
-        txtFileContent.font = UIFont.systemFont(ofSize: 14)
-        txtFileContent.heightAnchor.constraint(equalToConstant: 80).isActive = true
+        
 
 
     }
     
 
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        textField.resignFirstResponder()
+        return true
+    }
     @IBAction func btnBack(_ sender: UIButton) {
         self.navigationController?.popViewController(animated: true)
     }

@@ -33,7 +33,7 @@ class APIViewController: UIViewController {
         
         activityIndicator.startAnimating()
         
-        guard let url = URL(string: "http://192.168.29.42/blog/api/get_user_list") else {
+        guard let url = URL(string: "http://192.168.29.41/blog/api/get_user_list") else {
             print("Invalid URL")
             activityIndicator.stopAnimating()
             return
@@ -73,7 +73,7 @@ class APIViewController: UIViewController {
     
     func deleteData(id:Int,completion:@escaping () ->())
     {
-        let url = URL(string: "http://192.168.29.42/blog/api/delete_user")
+        let url = URL(string: "http://192.168.29.41/blog/api/delete_user")
         var request = URLRequest(url: url!)
         
         request.httpMethod = "POST"

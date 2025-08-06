@@ -96,7 +96,7 @@ class UpdateDataViewController: UIViewController, UITextFieldDelegate, UIImagePi
         }
 
         let boundary = "Boundary-\(UUID().uuidString)"
-        guard let url = URL(string: "http://192.168.29.42/blog/api/edit_user_details") else { return }
+        guard let url = URL(string: "http://192.168.29.41/blog/api/edit_user_details") else { return }
 
         var request = URLRequest(url: url)
         request.httpMethod = "POST"

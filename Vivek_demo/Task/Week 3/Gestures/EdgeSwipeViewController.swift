@@ -25,9 +25,9 @@ class EdgeSwipeViewController: UIViewController {
     {
             switch sender.edges{
             case .left:
-                GlobalData.toastView(messsage: "Edge swipe from Left side", view: self.view)
+                self.navigationController?.popViewController(animated: true)
             case .right:
-                GlobalData.toastView(messsage: "Edge swipe from Right side", view: self.view)
+                self.navigationController?.popViewController(animated: true)
             default:
                 print("Default")
             }

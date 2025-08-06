@@ -1,0 +1,248 @@
+{
+	"info": {
+		"_postman_id": "2fe694a5-3158-4f74-8a3f-1f59a6a600bb",
+		"name": "blog",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "21571798"
+	},
+	"item": [
+		{
+			"name": "http://192.168.29.41/blog/api/add_user",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "name",
+							"value": "sidhart",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "sidhart1515@gmail..com",
+							"type": "text"
+						},
+						{
+							"key": "profile_pic",
+							"type": "file",
+							"src": "postman-cloud:///1eecbd4f-7491-4050-8f7b-1b9edcdf05db"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://192.168.29.41/blog/api/add_user",
+					"protocol": "http",
+					"host": [
+						"192",
+						"168",
+						"29",
+						"41"
+					],
+					"path": [
+						"blog",
+						"api",
+						"add_user"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://192.168.29.41/blog/api/get_user_list",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "page",
+							"value": "1",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "perPage",
+							"value": "2",
+							"type": "text",
+							"disabled": true
+						}
+					]
+				},
+				"url": {
+					"raw": "http://192.168.29.41/blog/api/get_user_list",
+					"protocol": "http",
+					"host": [
+						"192",
+						"168",
+						"29",
+						"41"
+					],
+					"path": [
+						"blog",
+						"api",
+						"get_user_list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://192.168.29.41/blog/api/get_user_details",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "4",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://192.168.29.41/blog/api/get_user_details",
+					"protocol": "http",
+					"host": [
+						"192",
+						"168",
+						"29",
+						"41"
+					],
+					"path": [
+						"blog",
+						"api",
+						"get_user_details"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://192.168.29.41/blog/api/edit_user_details",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "348",
+							"type": "text"
+						},
+						{
+							"key": "name",
+							"value": "deep",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "test14@gmail.com",
+							"type": "text"
+						},
+						{
+							"key": "profile_pic",
+							"type": "file",
+							"src": "postman-cloud:///1eecbd4f-724e-4680-9df6-abc1f9843be2"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://192.168.29.41/blog/api/edit_user_details",
+					"protocol": "http",
+					"host": [
+						"192",
+						"168",
+						"29",
+						"41"
+					],
+					"path": [
+						"blog",
+						"api",
+						"edit_user_details"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://192.168.29.41/blog/api/delete_user",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "32",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://192.168.29.41/blog/api/delete_user",
+					"protocol": "http",
+					"host": [
+						"192",
+						"168",
+						"29",
+						"41"
+					],
+					"path": [
+						"blog",
+						"api",
+						"delete_user"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://192.168.29.41/blog/api/change_profile_pic",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "user_id",
+							"value": "18",
+							"type": "text"
+						},
+						{
+							"key": "profile_pic",
+							"type": "file",
+							"src": "postman-cloud:///1eed4784-a33d-4920-ab11-c2c46923f3d0"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://192.168.29.41/blog/api/change_profile_pic",
+					"protocol": "http",
+					"host": [
+						"192",
+						"168",
+						"29",
+						"41"
+					],
+					"path": [
+						"blog",
+						"api",
+						"change_profile_pic"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

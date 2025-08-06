@@ -74,7 +74,7 @@ class InsertDataViewController: UIViewController, UIImagePickerControllerDelegat
             return
         }
 
-        guard let url = URL(string: "http://192.168.29.42/blog/api/add_user") else {
+        guard let url = URL(string: "http://192.168.29.41/blog/api/add_user") else {
             print("Invalid URL")
             return
         }

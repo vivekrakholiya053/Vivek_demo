@@ -47,7 +47,7 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
         }
         videoContentVC = storyboard?.instantiateViewController(withIdentifier: "VideoCollectionViewController") as? VideoCollectionViewController
 
-
+        receivedVideoURLs1 = receivedVideoURLs
         updateUIForMediaType(.photos)
     }
 
@@ -88,9 +88,9 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
             print("Error: VideoCollectionViewController could not be instantiated.")
             return
         }
-                videoVC.videoURLs = receivedVideoURLs
+                videoVC.videoURLs = receivedVideoURLs1
+//                videoURLs1 = videoVC.videoURLs
         
-
         if receivedVideoURLs.isEmpty {
             label.isHidden = false
             label.text = "No video Recorded..!"

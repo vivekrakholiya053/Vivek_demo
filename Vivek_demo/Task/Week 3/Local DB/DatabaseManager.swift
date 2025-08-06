@@ -75,7 +75,6 @@ class DatabaseManager
         }catch{
             print("Error while Updating..!")
         }
-        
     }
 
     

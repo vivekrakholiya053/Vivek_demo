@@ -43,6 +43,16 @@ class SQliteViewController: UIViewController{
 extension SQliteViewController:UITableViewDelegate,UITableViewDataSource
 {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        if students.isEmpty {
+            let label = UILabel()
+            label.text = "No Student's Records Found..!"
+            label.textAlignment = .center
+            label.textColor = .black
+            label.font = .systemFont(ofSize: 20)
+            tableView.backgroundView = label
+        } else {
+            tableView.backgroundView = nil
+        }
         return students.count
     }
     

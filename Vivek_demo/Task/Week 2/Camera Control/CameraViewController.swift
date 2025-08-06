@@ -67,6 +67,8 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
         configureSessionInputsAndOutputs()
         setupPreviewLayerDisplay()
         startRunningCaptureSession()
+        imgArr = imgArr1
+        receivedVideoURLs1 = recordedVideos1
     }
     
     override func didReceiveMemoryWarning() {
@@ -227,7 +229,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
             if mediaType == UTType.image.identifier {
                 if let ogImage = info[.originalImage] as? UIImage {
                     btnimageView.image = ogImage
-                    imgArr.append(ogImage)
+                    imgArr1.append(ogImage)
                     UIImageWriteToSavedPhotosAlbum(ogImage, nil, nil, nil)
                 }
                 
@@ -569,6 +571,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
     func didSaveImage(_ image: UIImage) {
         btnimageView.image = image
         imgArr.append(image)
+        imgArr1 = imgArr
     }
     func normalizedRotatedImage(_ image: UIImage) -> UIImage {
         guard let cgImage = image.cgImage else { return image }
@@ -827,7 +830,7 @@ extension CameraViewController: AVCapturePhotoCaptureDelegate {
         print("Photo captured successfully and saved to album!")
 
         btnimageView.image = finalImage
-        imgArr.append(finalImage)
+        imgArr1.append(finalImage)
     }
     
     func fileOutput(_ output: AVCaptureFileOutput, didFinishRecordingTo
@@ -1089,6 +1092,7 @@ extension CameraViewController {
                     case .completed:
                         print("Video merging completed successfully! Saved to: \(outputURL.path)")
                         self.recordedVideos.append(outputURL)
+                        recordedVideos1 = self.recordedVideos
                         UISaveVideoAtPathToSavedPhotosAlbum(outputURL.path, nil,nil, nil)
                         self.cleanupTemporaryFiles()
                         
@@ -1096,7 +1100,8 @@ extension CameraViewController {
                             if let videoCollectionVC =
                                 self.storyboard?.instantiateViewController(withIdentifier:"PhotoCollectionViewController") as?
                                 PhotoCollectionViewController {
-                                videoCollectionVC.receivedVideoURLs = self.recordedVideos
+                                videoCollectionVC.receivedVideoURLs = recordedVideos1
+//                                receivedVideoURLs1 = videoCollectionVC.receivedVideoURLs
                                 
                             } else {
                                 print("VideoCollectionViewController not found or could not be instantiated.")
@@ -1141,10 +1146,10 @@ extension CameraViewController: UIImagePickerControllerDelegate,
     @objc func openGallary(tapgestureRecognizer: UITapGestureRecognizer) {
             if let photoCollectionVC = storyboard?.instantiateViewController(withIdentifier:"PhotoCollectionViewController") as? PhotoCollectionViewController {
 
-                photoCollectionVC.receivedImages = self.imgArr
+                photoCollectionVC.receivedImages = imgArr1
                 photoCollectionVC.receivedVideoURLs = self.recordedVideos
 
-                if !self.imgArr.isEmpty {
+                if !imgArr1.isEmpty {
                     photoCollectionVC.currentMediaType = .photos
                 } else if !self.recordedVideos.isEmpty {
                     photoCollectionVC.currentMediaType = .videos

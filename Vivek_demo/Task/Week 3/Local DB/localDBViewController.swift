@@ -42,8 +42,19 @@ class localDBViewController: UIViewController,UITextFieldDelegate {
 extension localDBViewController:UITableViewDelegate,UITableViewDataSource
 {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        if filesDetails.isEmpty {
+            let label = UILabel()
+            label.text = "No File Found..!"
+            label.textAlignment = .center
+            label.textColor = .black
+            label.font = .systemFont(ofSize: 20)
+            tableView.backgroundView = label
+        } else {
+            tableView.backgroundView = nil
+        }
         return filesDetails.count
     }
+
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "cell") as! FilesDetailTableViewCell

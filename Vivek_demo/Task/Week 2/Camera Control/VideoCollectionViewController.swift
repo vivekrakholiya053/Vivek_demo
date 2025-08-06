@@ -19,24 +19,24 @@ class VideoCollectionViewController: UIViewController, UICollectionViewDataSourc
         if let layout = collectionView.collectionViewLayout as? UICollectionViewFlowLayout {
             layout.estimatedItemSize = .zero
         }
-
+        videoURLs1 = videoURLs
     }
 
 
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return videoURLs.count
+        return videoURLs1.count
     }
 
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "VideoCell", for: indexPath) as! VideoCollectionViewCell
-            let videoURL = videoURLs[indexPath.row]
+            let videoURL = videoURLs1[indexPath.row]
             
             DispatchQueue.global().async {
                 if let thumbnail = self.generateThumbnail(for: videoURL) {
                     DispatchQueue.main.async {
                         cell.imageView.image = thumbnail
                         
-                        if indexPath.row == self.videoURLs.count - 1 {
+                        if indexPath.row == videoURLs1.count - 1 {
                             self.onThumbnailsLoaded?()
                             self.onThumbnailsLoaded = nil
                         }
@@ -49,7 +49,7 @@ class VideoCollectionViewController: UIViewController, UICollectionViewDataSourc
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         if let videoPlayerVC = storyboard?.instantiateViewController(withIdentifier: "VideoPlayerViewController") as? VideoPlayerViewController {
-            videoPlayerVC.videoURLs = videoURLs
+            videoPlayerVC.videoURLs = videoURLs1
             videoPlayerVC.selectedIndex = indexPath.row
             self.navigationController?.pushViewController(videoPlayerVC, animated: true)
         }

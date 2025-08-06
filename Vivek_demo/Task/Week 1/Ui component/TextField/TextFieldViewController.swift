@@ -45,13 +45,16 @@ class TextFieldViewController: UIViewController ,UITextFieldDelegate{
     }
     
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
-        let currenText = textField.text ?? ""
-        guard let stringRange = Range(range,in: currenText)
-        else { return false }
-        
-        let UpdateText = currenText.replacingCharacters(in: stringRange, with: string)
-        
-        return UpdateText.count <= 10
+        if textField == myTExtField{
+            let currenText = textField.text ?? ""
+            guard let stringRange = Range(range,in: currenText)
+            else { return false }
+            
+            let UpdateText = currenText.replacingCharacters(in: stringRange, with: string)
+            
+            return UpdateText.count <= 10
+        }
+        return true
     }
     
     func textFieldDidBeginEditing(_ textField: UITextField) {
@@ -65,22 +68,22 @@ class TextFieldViewController: UIViewController ,UITextFieldDelegate{
         
     }
     
-    func textField(_ textField: UITextField, editMenuForCharactersIn range: NSRange, suggestedActions: [UIMenuElement]) -> UIMenu? {
-
-        let cities = ["Surat", "Rajkot", "Delhi", "Mumbai","Surat", "Rajkot", "Delhi", "Mumbai","Surat", "Rajkot", "Delhi", "Mumbai"]
-        let ogCity = Array(NSOrderedSet(array:cities)) as! [String]
-
-        let actions = ogCity.map { city in
-            UIAction(title: city) { _ in
-                if let textRange = Range(range, in: textField.text ?? "") {
-                    let updatedText = (textField.text ?? "").replacingCharacters(in: textRange, with: city)
-                    textField.text = updatedText
-                }
-            }
-        }
-
-        return UIMenu(title: "Select City", children: actions)
-    }
+//    func textField(_ textField: UITextField, editMenuForCharactersIn range: NSRange, suggestedActions: [UIMenuElement]) -> UIMenu? {
+//
+//        let cities = ["Surat", "Rajkot", "Delhi", "Mumbai","Surat", "Rajkot", "Delhi", "Mumbai","Surat", "Rajkot", "Delhi", "Mumbai"]
+//        let ogCity = Array(NSOrderedSet(array:cities)) as! [String]
+//
+//        let actions = ogCity.map { city in
+//            UIAction(title: city) { _ in
+//                if let textRange = Range(range, in: textField.text ?? "") {
+//                    let updatedText = (textField.text ?? "").replacingCharacters(in: textRange, with: city)
+//                    textField.text = updatedText
+//                }
+//            }
+//        }
+//
+//        return UIMenu(title: "Select City", children: actions)
+//    }
 
     
         

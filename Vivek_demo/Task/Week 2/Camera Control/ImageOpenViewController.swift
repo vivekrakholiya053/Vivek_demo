@@ -34,14 +34,14 @@ class ImageOpenViewController: UIViewController,UICollectionViewDelegate,UIColle
         }
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         print(imageArr.count)
-        return imageArr.count
+        return imgArr1.count
         
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath) as! ImageScrollCollectionViewCell
         
-        cell.imageView.image = imageArr[indexPath.row]
+        cell.imageView.image = imgArr1[indexPath.row]
         
         return cell
     }

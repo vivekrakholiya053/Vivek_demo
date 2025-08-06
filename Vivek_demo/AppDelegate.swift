@@ -15,11 +15,18 @@ import FBSDKCoreKit
 import Firebase
 import GoogleSignIn
 
+var imgArr1: [UIImage] = []
+var recordedVideos1 : [URL] = []
+var videoURLs1 : [URL] = []
+var receivedVideoURLs1 : [URL] = []
+
+
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
 
     var window: UIWindow?
+
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         print("Document Directory : ",FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).last ?? "Not Found")
@@ -92,7 +99,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
     
     func applicationWillEnterForeground(_ application: UIApplication) {
-        print("Application move in Inactive State")
+        print("Application move in foreground State")
     }
     
     func applicationWillTerminate(_ application: UIApplication) {
