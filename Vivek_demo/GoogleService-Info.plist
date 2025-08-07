@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>425401439627-da70hjhseju4ool1d6eab55h9vjt6sas.apps.googleusercontent.com</string>
+	<string>425401439627-kpgl1bjl5r339hio6gks5buf3v0cidhr.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.425401439627-da70hjhseju4ool1d6eab55h9vjt6sas</string>
+	<string>com.googleusercontent.apps.425401439627-kpgl1bjl5r339hio6gks5buf3v0cidhr</string>
 	<key>API_KEY</key>
 	<string>AIzaSyCOICk7zhq3tpqVOfZCWpkSW6G6vXszyUw</string>
 	<key>GCM_SENDER_ID</key>
@@ -13,7 +13,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.app.pocketcoach</string>
+	<string>com.app.kardder</string>
 	<key>PROJECT_ID</key>
 	<string>firstapp-2778a</string>
 	<key>STORAGE_BUCKET</key>
@@ -29,6 +29,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:425401439627:ios:f0825c1c1a176899bd8b8e</string>
+	<string>1:425401439627:ios:6020f468265201e4bd8b8e</string>
 </dict>
 </plist>

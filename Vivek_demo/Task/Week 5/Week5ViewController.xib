@@ -52,12 +52,12 @@
                     </constraints>
                 </view>
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="i9h-zH-g2I">
-                    <rect key="frame" x="10" y="139" width="373" height="290"/>
+                    <rect key="frame" x="10" y="139" width="373" height="350"/>
                     <subviews>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ANf-nu-cHM">
-                            <rect key="frame" x="0.0" y="0.0" width="373" height="40"/>
+                            <rect key="frame" x="0.0" y="0.0" width="373" height="50"/>
                             <constraints>
-                                <constraint firstAttribute="height" constant="40" id="aZy-5N-3ew"/>
+                                <constraint firstAttribute="height" constant="50" id="dWr-92-m5K"/>
                             </constraints>
                             <state key="normal" title="Button"/>
                             <buttonConfiguration key="configuration" style="plain" title="Location Manager with Map Integration">
@@ -72,9 +72,9 @@
                             </connections>
                         </button>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="NFY-vo-po9">
-                            <rect key="frame" x="0.0" y="50" width="373" height="40"/>
+                            <rect key="frame" x="0.0" y="60" width="373" height="50"/>
                             <constraints>
-                                <constraint firstAttribute="height" constant="40" id="Bbw-43-TUm"/>
+                                <constraint firstAttribute="height" constant="50" id="r3A-FF-8rY"/>
                             </constraints>
                             <state key="normal" title="Button"/>
                             <buttonConfiguration key="configuration" style="plain" title="Slider">
@@ -89,9 +89,9 @@
                             </connections>
                         </button>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="NXS-eb-M7T">
-                            <rect key="frame" x="0.0" y="100" width="373" height="40"/>
+                            <rect key="frame" x="0.0" y="120" width="373" height="50"/>
                             <constraints>
-                                <constraint firstAttribute="height" constant="40" id="BLs-eV-5oP"/>
+                                <constraint firstAttribute="height" constant="50" id="cNa-or-9nd"/>
                             </constraints>
                             <state key="normal" title="Button"/>
                             <buttonConfiguration key="configuration" style="plain" title="send Email/SMS/Call">
@@ -106,9 +106,9 @@
                             </connections>
                         </button>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="KJ2-Bn-86s">
-                            <rect key="frame" x="0.0" y="150" width="373" height="40"/>
+                            <rect key="frame" x="0.0" y="180" width="373" height="50"/>
                             <constraints>
-                                <constraint firstAttribute="height" constant="40" id="otx-a7-Q76"/>
+                                <constraint firstAttribute="height" constant="50" id="r1d-Ka-pMm"/>
                             </constraints>
                             <state key="normal" title="Button"/>
                             <buttonConfiguration key="configuration" style="plain" title="Animation">
@@ -123,9 +123,9 @@
                             </connections>
                         </button>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bcr-Em-B6b">
-                            <rect key="frame" x="0.0" y="200" width="373" height="40"/>
+                            <rect key="frame" x="0.0" y="240" width="373" height="50"/>
                             <constraints>
-                                <constraint firstAttribute="height" constant="40" id="zgs-6v-Hwh"/>
+                                <constraint firstAttribute="height" constant="50" id="TN9-kI-MEp"/>
                             </constraints>
                             <state key="normal" title="Button"/>
                             <buttonConfiguration key="configuration" style="plain" title="Login">
@@ -140,9 +140,9 @@
                             </connections>
                         </button>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="HIx-O5-XwC">
-                            <rect key="frame" x="0.0" y="250" width="373" height="40"/>
+                            <rect key="frame" x="0.0" y="300" width="373" height="50"/>
                             <constraints>
-                                <constraint firstAttribute="height" constant="40" id="QRE-Zo-3yT"/>
+                                <constraint firstAttribute="height" constant="50" id="FEd-SP-90h"/>
                             </constraints>
                             <state key="normal" title="Button"/>
                             <buttonConfiguration key="configuration" style="plain" title="Share on Social Media">

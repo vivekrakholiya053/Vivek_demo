@@ -68,7 +68,7 @@ class UpdateDataViewController: UIViewController, UITextFieldDelegate, UIImagePi
     @IBAction func btnUpdate(_ sender: UIButton) {
        
         if !checkEmpty() {
-            if self.name == self.txtName.text,self.email == self.txtEmail.text,self.imgView.image!.pngData() == ogImage!.pngData(){
+            if self.name == self.txtName.text,self.email == self.txtEmail.text,self.imgView.image!.pngData() == ogImage?.pngData(){
                 print("No changes detect..!")
                 self.navigationController?.popViewController(animated: true)
             }else{
@@ -96,7 +96,7 @@ class UpdateDataViewController: UIViewController, UITextFieldDelegate, UIImagePi
         }
 
         let boundary = "Boundary-\(UUID().uuidString)"
-        guard let url = URL(string: "http://192.168.29.41/blog/api/edit_user_details") else { return }
+        guard let url = URL(string: "http://192.168.1.19/blog/api/edit_user_details") else { return }
 
         var request = URLRequest(url: url)
         request.httpMethod = "POST"

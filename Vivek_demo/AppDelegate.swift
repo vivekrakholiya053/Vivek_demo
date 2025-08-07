@@ -8,6 +8,7 @@
 import UIKit
 import CoreData
 import IQKeyboardManagerSwift
+import IQKeyboardToolbarManager
 import UserNotifications
 import GoogleMaps
 import GooglePlaces
@@ -31,15 +32,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         print("Document Directory : ",FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).last ?? "Not Found")
         print("Application Open")
+        
+        addIQKeyboardManagerVariables()
+        //AIzaSyCpLJbuUUF_cM7UIcSTIJy7-TA3zRAvC3I
 
-        ApplicationDelegate.shared.application(
-                   application,
-                   didFinishLaunchingWithOptions: launchOptions
-               )
         
-        
-        GMSPlacesClient.provideAPIKey("AIzaSyCKsLPlGdnoV_pGe3BrrTqd3oxqlhKBUJc")
-        GMSServices.provideAPIKey("AIzaSyCKsLPlGdnoV_pGe3BrrTqd3oxqlhKBUJc")
+        GMSPlacesClient.provideAPIKey("AIzaSyDbArELia4n5rp8Jqq1NanUrzyEAA0BIPw") // AIzaSyCKsLPlGdnoV_pGe3BrrTqd3oxqlhKBUJc
+        GMSServices.provideAPIKey("AIzaSyDbArELia4n5rp8Jqq1NanUrzyEAA0BIPw")
 
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
             if granted {
@@ -50,14 +49,20 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         }
         
         
-        IQKeyboardManager.shared.isEnabled = true
+       
         FirebaseApp.configure()
         
-        let googleClientID = "425401439627-da70hjhseju4ool1d6eab55h9vjt6sas.apps.googleusercontent.com"
+        let googleClientID = "425401439627-kpgl1bjl5r339hio6gks5buf3v0cidhr.apps.googleusercontent.com"
         let configuration = GIDConfiguration(clientID: googleClientID)
         GIDSignIn.sharedInstance.configuration = configuration
         
         return true
+    }
+    
+    func addIQKeyboardManagerVariables() {
+        IQKeyboardManager.shared.isEnabled = true
+        IQKeyboardManager.shared.resignOnTouchOutside = true
+        IQKeyboardToolbarManager.shared.isEnabled = true
     }
     
     func application(

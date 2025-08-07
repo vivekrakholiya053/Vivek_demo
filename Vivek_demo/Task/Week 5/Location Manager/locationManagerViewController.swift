@@ -137,9 +137,9 @@ class locationManagerViewController: UIViewController,GMSMapViewDelegate {
 
         let originString = "\(origin.latitude),\(origin.longitude)"
         let destinationString = "\(destination.latitude),\(destination.longitude)"
-        let apikey = "AIzaSyCKsLPlGdnoV_pGe3BrrTqd3oxqlhKBUJc"
+        let apikey = "AIzaSyDbArELia4n5rp8Jqq1NanUrzyEAA0BIPw"
 
-        let directionURL = "https://maps.googleapis.com/maps/api/directions/json?origin=\(originString)&destination=\(destinationString)&key=\(apikey)"
+        let directionURL = "https://maps.googleapis.com/maps/api/directions/json?origin=\(originString)&destination=\(destinationString)&mode=driving&key=\(apikey)"
 
         guard let url = URL(string: directionURL) else { return }
 

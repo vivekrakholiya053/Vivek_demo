@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -18,7 +18,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="gxM-2n-s11">
-                                <rect key="frame" x="0.0" y="118" width="393" height="50"/>
+                                <rect key="frame" x="0.0" y="59" width="393" height="50"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="VSi-g3-9oK">
                                         <rect key="frame" x="8" y="11" width="24" height="28"/>
@@ -48,10 +48,10 @@
                                 </constraints>
                             </view>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="kQm-fO-73G">
-                                <rect key="frame" x="0.0" y="168" width="393" height="684"/>
+                                <rect key="frame" x="0.0" y="109" width="393" height="743"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Nr7-Yy-nY4">
-                                        <rect key="frame" x="0.0" y="0.0" width="393" height="743"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="650"/>
                                         <subviews>
                                             <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="ZdG-0Y-7Ic">
                                                 <rect key="frame" x="20" y="50" width="353" height="40"/>
@@ -71,11 +71,27 @@
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="e9Q-Ol-A19">
-                                                <rect key="frame" x="147" y="435" width="99" height="34.333333333333314"/>
+                                                <rect key="frame" x="20" y="435" width="353" height="50"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="50" id="Vrk-nE-1jz"/>
+                                                </constraints>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="filled" title="FaceBook"/>
                                                 <connections>
                                                     <action selector="btnFaceBook:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="9SL-es-Lx7"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="T5f-Hl-eMy">
+                                                <rect key="frame" x="20" y="505" width="353" height="50"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="50" id="99a-kg-p91"/>
+                                                </constraints>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="filled" title="Instagram">
+                                                    <color key="baseBackgroundColor" red="1" green="0.21730832620000001" blue="0.8889638192" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="btnInstagram:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="bB0-Gi-B9m"/>
                                                 </connections>
                                             </button>
                                             <imageView clipsSubviews="YES" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="z8O-fX-7de">
@@ -95,22 +111,56 @@
                                                 <nil key="textColor"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BIT-Ls-A9W">
+                                                <rect key="frame" x="20" y="575" width="353" height="50"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="50" id="nXZ-zL-CrD"/>
+                                                </constraints>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="filled" title="Whatsapp">
+                                                    <color key="baseBackgroundColor" red="0.0" green="0.78131565903172351" blue="0.2359287097628216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                </buttonConfiguration>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="color" keyPath="shadowColor">
+                                                        <color key="value" systemColor="labelColor"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="shadowOpacity">
+                                                        <real key="value" value="0.20000000000000001"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="shadowRadius">
+                                                        <real key="value" value="10"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                                <connections>
+                                                    <action selector="btnWhatsapp:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="ZfB-Zm-baA"/>
+                                                </connections>
+                                            </button>
                                         </subviews>
                                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                         <constraints>
                                             <constraint firstItem="e9Q-Ol-A19" firstAttribute="centerX" secondItem="Nr7-Yy-nY4" secondAttribute="centerX" id="2iO-0o-X9x"/>
                                             <constraint firstAttribute="trailing" secondItem="tog-Ak-bdQ" secondAttribute="trailing" constant="20" id="4yi-XB-fac"/>
                                             <constraint firstItem="z8O-fX-7de" firstAttribute="leading" secondItem="Nr7-Yy-nY4" secondAttribute="leading" constant="20" id="5Me-Vg-f6g"/>
-                                            <constraint firstAttribute="height" constant="743" id="DMR-gT-MDS"/>
+                                            <constraint firstAttribute="height" constant="650" id="DMR-gT-MDS"/>
+                                            <constraint firstItem="BIT-Ls-A9W" firstAttribute="trailing" secondItem="T5f-Hl-eMy" secondAttribute="trailing" id="GrO-8a-qjj"/>
                                             <constraint firstAttribute="trailing" secondItem="ZdG-0Y-7Ic" secondAttribute="trailing" constant="20" id="Ild-pn-egt"/>
                                             <constraint firstItem="ZdG-0Y-7Ic" firstAttribute="leading" secondItem="Nr7-Yy-nY4" secondAttribute="leading" constant="20" id="M7n-QW-gkj"/>
                                             <constraint firstItem="8o5-29-hvo" firstAttribute="trailing" secondItem="ZdG-0Y-7Ic" secondAttribute="trailing" id="NOC-29-1kf"/>
                                             <constraint firstItem="tog-Ak-bdQ" firstAttribute="top" secondItem="Nr7-Yy-nY4" secondAttribute="top" constant="10" id="OYW-wh-TP8"/>
+                                            <constraint firstItem="T5f-Hl-eMy" firstAttribute="top" secondItem="e9Q-Ol-A19" secondAttribute="bottom" constant="20" id="Qqa-dR-CDE"/>
+                                            <constraint firstItem="T5f-Hl-eMy" firstAttribute="leading" secondItem="e9Q-Ol-A19" secondAttribute="leading" id="QxC-XT-l7p"/>
+                                            <constraint firstItem="BIT-Ls-A9W" firstAttribute="centerX" secondItem="Nr7-Yy-nY4" secondAttribute="centerX" id="RCb-QO-pUV"/>
+                                            <constraint firstItem="e9Q-Ol-A19" firstAttribute="leading" secondItem="Nr7-Yy-nY4" secondAttribute="leading" constant="20" id="Vwe-aT-Za2"/>
+                                            <constraint firstItem="BIT-Ls-A9W" firstAttribute="top" secondItem="T5f-Hl-eMy" secondAttribute="bottom" constant="20" id="Yhn-zF-VZc"/>
                                             <constraint firstItem="8o5-29-hvo" firstAttribute="leading" secondItem="ZdG-0Y-7Ic" secondAttribute="leading" id="efH-10-mp7"/>
+                                            <constraint firstAttribute="trailing" secondItem="e9Q-Ol-A19" secondAttribute="trailing" constant="20" id="i1N-gJ-uvk"/>
                                             <constraint firstItem="e9Q-Ol-A19" firstAttribute="top" secondItem="z8O-fX-7de" secondAttribute="bottom" constant="115" id="jii-fS-YxH"/>
+                                            <constraint firstItem="T5f-Hl-eMy" firstAttribute="trailing" secondItem="e9Q-Ol-A19" secondAttribute="trailing" id="kZv-UV-iEd"/>
                                             <constraint firstItem="ZdG-0Y-7Ic" firstAttribute="top" secondItem="tog-Ak-bdQ" secondAttribute="bottom" constant="10" id="mIL-9O-TX8"/>
                                             <constraint firstItem="tog-Ak-bdQ" firstAttribute="leading" secondItem="Nr7-Yy-nY4" secondAttribute="leading" constant="20" id="nbJ-h7-HJf"/>
+                                            <constraint firstItem="BIT-Ls-A9W" firstAttribute="leading" secondItem="T5f-Hl-eMy" secondAttribute="leading" id="oKa-DR-3F8"/>
                                             <constraint firstItem="z8O-fX-7de" firstAttribute="top" secondItem="8o5-29-hvo" secondAttribute="bottom" constant="20" id="s7r-bC-AqG"/>
+                                            <constraint firstItem="T5f-Hl-eMy" firstAttribute="centerX" secondItem="Nr7-Yy-nY4" secondAttribute="centerX" id="vVu-K2-EB6"/>
                                             <constraint firstItem="8o5-29-hvo" firstAttribute="top" secondItem="ZdG-0Y-7Ic" secondAttribute="bottom" constant="20" id="yGm-xg-Pf0"/>
                                         </constraints>
                                     </view>
@@ -150,6 +200,9 @@
     </scenes>
     <resources>
         <image name="back" width="64" height="64"/>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
