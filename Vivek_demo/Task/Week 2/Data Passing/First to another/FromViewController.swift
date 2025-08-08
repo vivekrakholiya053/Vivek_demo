@@ -7,17 +7,9 @@
 
 import UIKit
 
-class Singleton{
-    static var sharedInstance = Singleton()
-    var name:String = ""
-    var contactNo : String = ""
-    var city : String = ""
-}
-
 class FromViewController: UIViewController ,UITextFieldDelegate{
    
     @IBOutlet weak var btnInstance: UIButton!
-    @IBOutlet weak var btnSingleton: UIButton!
     @IBOutlet weak var btnSegue: UIButton!
     
     @IBOutlet weak var txtCity: UITextField!
@@ -75,18 +67,6 @@ class FromViewController: UIViewController ,UITextFieldDelegate{
         }
     }
     
-    
-    @IBAction func btnSingleton(_ sender: UIButton) {
-        checkEmpty()
-        if let instanceVC = storyboard?.instantiateViewController(withIdentifier: "SingletonViewController") as? SingletonViewController {
-            
-            Singleton.sharedInstance.name = txtName.text!
-            Singleton.sharedInstance.contactNo = txtContactNo.text!
-            Singleton.sharedInstance.city = txtCity.text!
-          
-            self.navigationController?.pushViewController(instanceVC, animated: true)
-        }
-    }
     
     func checkEmpty() -> Bool {
         if txtName.text?.isEmpty == true {

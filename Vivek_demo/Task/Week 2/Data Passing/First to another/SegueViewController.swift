@@ -21,9 +21,9 @@ class SegueViewController: UIViewController {
         super.viewDidLoad()
         navigationController?.setNavigationBarHidden(true, animated: true)
 
-        lblName.text = "Name = \(name)"
-        lblContactNo.text = "Contact No = \(contactNo)"
-        lblCity.text = "City = \(city)"
+        lblName.text = "\(name)"
+        lblContactNo.text = "\(contactNo)"
+        lblCity.text = "\(city)"
     }
     
 

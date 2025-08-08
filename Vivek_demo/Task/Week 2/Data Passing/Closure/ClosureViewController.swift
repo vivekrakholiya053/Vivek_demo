@@ -9,9 +9,9 @@ import UIKit
 
 class ClosureViewController: UIViewController {
     
-    @IBOutlet weak var lblCity: UILabel!
-    @IBOutlet weak var lblContactNo: UILabel!
-    @IBOutlet weak var lblName: UILabel!
+    @IBOutlet weak var lblCity: UITextField!
+    @IBOutlet weak var lblContactNo: UITextField!
+    @IBOutlet weak var lblName: UITextField!
     override func viewDidLoad() {
         super.viewDidLoad()
         navigationController?.setNavigationBarHidden(true, animated: true)
@@ -25,9 +25,9 @@ class ClosureViewController: UIViewController {
     @IBAction func btnHome(_ sender: UIButton) {
         let closureVc = self.storyboard?.instantiateViewController(withIdentifier: "Closure2ViewController") as? Closure2ViewController
         closureVc?.completion = { dict in
-            self.lblName.text = "Name :- "+(dict["name"] as! String)
-            self.lblContactNo.text = "Contact No :- "+(dict["Contactno"] as! String)
-            self.lblCity.text = "City :- "+(dict["city"] as! String)
+            self.lblName.text = (dict["name"] as! String)
+            self.lblContactNo.text = (dict["Contactno"] as! String)
+            self.lblCity.text = (dict["city"] as! String)
             
         }
         self.navigationController?.pushViewController(closureVc!, animated: true)

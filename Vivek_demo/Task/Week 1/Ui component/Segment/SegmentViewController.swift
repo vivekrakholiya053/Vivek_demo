@@ -9,7 +9,7 @@ import UIKit
 
 class SegmentViewController: UIViewController {
 
-    @IBOutlet weak var lbl: UILabel!
+    @IBOutlet weak var viewColorChange: UIView!
     @IBOutlet weak var segmentView: UISegmentedControl!
     
     override func viewDidLoad() {
@@ -25,19 +25,19 @@ class SegmentViewController: UIViewController {
         segmentTapped()
     }
     
-       func segmentTapped()
+    func segmentTapped()
     {
         if segmentView.selectedSegmentIndex == 0
         {
-            lbl.text = "selected segment is First"
+            viewColorChange.backgroundColor = .red
         }
         else if segmentView.selectedSegmentIndex == 1
         {
-            lbl.text = "selected segment is Second"
+            viewColorChange.backgroundColor = .green
         }
         else if  segmentView.selectedSegmentIndex == 2
         {
-            lbl.text = "selected segment is Third"
+            viewColorChange.backgroundColor = .yellow
         }
     }
     

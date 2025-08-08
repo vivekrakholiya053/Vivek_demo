@@ -2,6 +2,7 @@
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
+        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -19,16 +20,16 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="eQv-6q-Pxe">
-                    <rect key="frame" x="30" y="159" width="333" height="40"/>
+                    <rect key="frame" x="10" y="401" width="373" height="50"/>
                     <constraints>
-                        <constraint firstAttribute="height" constant="40" id="0w7-Ez-uUi"/>
+                        <constraint firstAttribute="height" constant="50" id="0w7-Ez-uUi"/>
                     </constraints>
                     <state key="normal" title="Button"/>
                     <buttonConfiguration key="configuration" style="plain" title="Pop to Previous controller" cornerStyle="medium">
                         <backgroundConfiguration key="background">
                             <color key="backgroundColor" systemColor="systemGray5Color"/>
                         </backgroundConfiguration>
-                        <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="25"/>
+                        <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
                         <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     </buttonConfiguration>
                     <connections>
@@ -39,9 +40,10 @@
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
-                <constraint firstItem="eQv-6q-Pxe" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="30" id="1uG-7t-p3T"/>
-                <constraint firstItem="eQv-6q-Pxe" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="100" id="FEw-64-QVL"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="eQv-6q-Pxe" secondAttribute="trailing" constant="30" id="cOm-yE-0wq"/>
+                <constraint firstItem="eQv-6q-Pxe" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="10" id="1uG-7t-p3T"/>
+                <constraint firstItem="eQv-6q-Pxe" firstAttribute="centerY" secondItem="i5M-Pr-FkT" secondAttribute="centerY" id="bdw-G2-HNQ"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="eQv-6q-Pxe" secondAttribute="trailing" constant="10" id="cOm-yE-0wq"/>
+                <constraint firstItem="eQv-6q-Pxe" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="pJZ-CJ-E9U"/>
             </constraints>
             <point key="canvasLocation" x="22" y="-11"/>
         </view>

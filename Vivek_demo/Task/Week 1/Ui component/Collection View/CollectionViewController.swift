@@ -57,7 +57,7 @@ class CollectionViewController: UIViewController, UICollectionViewDataSource, UI
                         sizeForItemAt indexPath: IndexPath) -> CGSize {
         
         let itemsPerRow: CGFloat = 3
-        let spacing: CGFloat = 5
+        let spacing: CGFloat = 7
         let totalSpacing = (itemsPerRow - 1) * spacing + 26
         let width = (collectionView.bounds.width - totalSpacing) / itemsPerRow
         return CGSize(width: width, height: width)
@@ -65,12 +65,12 @@ class CollectionViewController: UIViewController, UICollectionViewDataSource, UI
 
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
-        return 5
+        return 7
     }
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumInteritemSpacingForSectionAt section: Int) -> CGFloat {
-        return 5
+        return 7
     }
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, insetForSectionAt section: Int) -> UIEdgeInsets {
-        return UIEdgeInsets(top: 10, left: 13, bottom: 10, right: 13)
+        return UIEdgeInsets(top: 10, left: 10, bottom: 10, right: 10)
     }
 }

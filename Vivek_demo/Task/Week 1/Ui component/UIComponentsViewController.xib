@@ -4,6 +4,7 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -20,7 +21,7 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="FOO-Pm-Sad">
-                    <rect key="frame" x="0.0" y="134" width="393" height="718"/>
+                    <rect key="frame" x="0.0" y="119" width="393" height="733"/>
                     <subviews>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="SVZ-1x-gXM">
                             <rect key="frame" x="0.0" y="0.0" width="393" height="670"/>
@@ -31,7 +32,7 @@
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MVa-u4-tNP">
                                             <rect key="frame" x="0.0" y="0.0" width="373" height="50"/>
                                             <constraints>
-                                                <constraint firstAttribute="height" constant="50" id="A82-hC-O23"/>
+                                                <constraint firstAttribute="height" constant="50" id="xvx-T1-Kd2"/>
                                             </constraints>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="Button/Label" cornerStyle="medium">
@@ -48,7 +49,7 @@
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="skZ-Tt-flI">
                                             <rect key="frame" x="0.0" y="60" width="373" height="50"/>
                                             <constraints>
-                                                <constraint firstAttribute="height" constant="50" id="ClZ-tK-JPu"/>
+                                                <constraint firstAttribute="height" constant="50" id="gvG-Zy-HEc"/>
                                             </constraints>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="Segment" cornerStyle="medium">
@@ -65,7 +66,7 @@
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="IBj-gl-BKU">
                                             <rect key="frame" x="0.0" y="120" width="373" height="50"/>
                                             <constraints>
-                                                <constraint firstAttribute="height" constant="50" id="5VB-vm-Tp8"/>
+                                                <constraint firstAttribute="height" constant="50" id="Zdh-aU-Qms"/>
                                             </constraints>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="Text Field" cornerStyle="medium">
@@ -82,7 +83,7 @@
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MRr-xf-C6M">
                                             <rect key="frame" x="0.0" y="180" width="373" height="50"/>
                                             <constraints>
-                                                <constraint firstAttribute="height" constant="50" id="uSk-mC-TBv"/>
+                                                <constraint firstAttribute="height" constant="50" id="HrN-BF-g0P"/>
                                             </constraints>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="Switch" cornerStyle="medium">
@@ -99,7 +100,7 @@
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="flB-GP-BN3">
                                             <rect key="frame" x="0.0" y="240" width="373" height="50"/>
                                             <constraints>
-                                                <constraint firstAttribute="height" constant="50" id="xrc-br-LyH"/>
+                                                <constraint firstAttribute="height" constant="50" id="fqL-ia-TR0"/>
                                             </constraints>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="ImageView" cornerStyle="medium">
@@ -116,7 +117,7 @@
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ri0-j0-P6C">
                                             <rect key="frame" x="0.0" y="300" width="373" height="50"/>
                                             <constraints>
-                                                <constraint firstAttribute="height" constant="50" id="B7p-cp-Nrv"/>
+                                                <constraint firstAttribute="height" constant="50" id="ZRy-FL-Db9"/>
                                             </constraints>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="Table View" cornerStyle="medium">
@@ -133,7 +134,7 @@
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="r6k-Uq-yvG">
                                             <rect key="frame" x="0.0" y="360" width="373" height="50"/>
                                             <constraints>
-                                                <constraint firstAttribute="height" constant="50" id="Eam-lz-KW5"/>
+                                                <constraint firstAttribute="height" constant="50" id="wh9-2j-MnE"/>
                                             </constraints>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="CollectionView" cornerStyle="medium">
@@ -150,7 +151,7 @@
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="oY9-8Z-Qgs">
                                             <rect key="frame" x="0.0" y="420" width="373" height="50"/>
                                             <constraints>
-                                                <constraint firstAttribute="height" constant="50" id="OF1-fG-c1q"/>
+                                                <constraint firstAttribute="height" constant="50" id="lYS-lI-QSM"/>
                                             </constraints>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="Date Picker" cornerStyle="medium">
@@ -167,7 +168,7 @@
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bZX-N9-eII">
                                             <rect key="frame" x="0.0" y="480" width="373" height="50"/>
                                             <constraints>
-                                                <constraint firstAttribute="height" constant="50" id="djO-nQ-xU6"/>
+                                                <constraint firstAttribute="height" constant="50" id="Mhd-Iz-aIH"/>
                                             </constraints>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="Navigation Bar" cornerStyle="medium">
@@ -183,6 +184,9 @@
                                         </button>
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8P6-zc-4CT">
                                             <rect key="frame" x="0.0" y="540" width="373" height="50"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="50" id="eOe-bg-B78"/>
+                                            </constraints>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="Stack" cornerStyle="medium">
                                                 <backgroundConfiguration key="background">
@@ -197,6 +201,9 @@
                                         </button>
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="vON-YC-o49">
                                             <rect key="frame" x="0.0" y="600" width="373" height="50"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="50" id="ln2-Nd-3Ic"/>
+                                            </constraints>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="Alert" cornerStyle="medium">
                                                 <backgroundConfiguration key="background">
@@ -234,15 +241,21 @@
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="mBT-FV-fcg">
                     <rect key="frame" x="0.0" y="59" width="393" height="50"/>
                     <subviews>
-                        <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="3fT-fc-etB">
-                            <rect key="frame" x="8" y="11" width="38" height="28"/>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="yrn-pp-Wea">
+                            <rect key="frame" x="0.0" y="0.0" width="50" height="50"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="50" id="4bO-pZ-l33"/>
+                                <constraint firstAttribute="height" constant="50" id="q1h-6f-QGH"/>
+                            </constraints>
                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <state key="normal" title="Button"/>
                             <buttonConfiguration key="configuration" style="plain">
-                                <backgroundConfiguration key="background" image="back"/>
+                                <imageReference key="image" image="chevron.backward" catalog="system" symbolScale="large"/>
+                                <backgroundConfiguration key="background"/>
+                                <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="23"/>
                             </buttonConfiguration>
                             <connections>
-                                <action selector="btnBack:" destination="-1" eventType="touchUpInside" id="Mw1-c0-1Gq"/>
+                                <action selector="btnBack:" destination="-1" eventType="touchUpInside" id="NAQ-wc-DFY"/>
                             </connections>
                         </button>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="UI Components" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aJa-ij-7wd">
@@ -254,13 +267,13 @@
                     </subviews>
                     <viewLayoutGuide key="safeArea" id="sog-cR-z7j"/>
                     <constraints>
-                        <constraint firstItem="3fT-fc-etB" firstAttribute="leading" secondItem="mBT-FV-fcg" secondAttribute="leading" constant="8" id="46u-aH-RHl"/>
                         <constraint firstItem="aJa-ij-7wd" firstAttribute="centerX" secondItem="mBT-FV-fcg" secondAttribute="centerX" id="8eY-bk-faD"/>
                         <constraint firstItem="sog-cR-z7j" firstAttribute="bottom" secondItem="aJa-ij-7wd" secondAttribute="bottom" constant="10" id="J2X-oE-eWE"/>
+                        <constraint firstItem="yrn-pp-Wea" firstAttribute="leading" secondItem="sog-cR-z7j" secondAttribute="leading" id="Jdz-jI-RuL"/>
                         <constraint firstItem="aJa-ij-7wd" firstAttribute="top" secondItem="sog-cR-z7j" secondAttribute="top" constant="10" id="Ki3-ar-Oab"/>
-                        <constraint firstItem="3fT-fc-etB" firstAttribute="top" secondItem="mBT-FV-fcg" secondAttribute="top" constant="11" id="U9k-vg-MRd"/>
-                        <constraint firstAttribute="bottom" secondItem="3fT-fc-etB" secondAttribute="bottom" constant="11" id="Uag-2P-7Ht"/>
                         <constraint firstAttribute="height" constant="50" id="Xpc-Mn-i7N"/>
+                        <constraint firstItem="yrn-pp-Wea" firstAttribute="bottom" secondItem="sog-cR-z7j" secondAttribute="bottom" id="ezn-W4-77F"/>
+                        <constraint firstItem="yrn-pp-Wea" firstAttribute="top" secondItem="sog-cR-z7j" secondAttribute="top" id="wa3-Ey-HML"/>
                     </constraints>
                 </view>
             </subviews>
@@ -269,7 +282,7 @@
             <constraints>
                 <constraint firstItem="mBT-FV-fcg" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="242-CF-3uO"/>
                 <constraint firstItem="FOO-Pm-Sad" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="DsX-PV-wrb"/>
-                <constraint firstItem="FOO-Pm-Sad" firstAttribute="top" secondItem="mBT-FV-fcg" secondAttribute="bottom" constant="25" id="IkR-T7-VDp"/>
+                <constraint firstItem="FOO-Pm-Sad" firstAttribute="top" secondItem="mBT-FV-fcg" secondAttribute="bottom" constant="10" id="IkR-T7-VDp"/>
                 <constraint firstItem="mBT-FV-fcg" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="fEu-J7-QEH"/>
                 <constraint firstAttribute="bottom" secondItem="FOO-Pm-Sad" secondAttribute="bottom" id="fg5-hB-rQm"/>
                 <constraint firstItem="FOO-Pm-Sad" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="r18-Pp-HOM"/>
@@ -279,7 +292,7 @@
         </view>
     </objects>
     <resources>
-        <image name="back" width="64" height="64"/>
+        <image name="chevron.backward" catalog="system" width="97" height="128"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

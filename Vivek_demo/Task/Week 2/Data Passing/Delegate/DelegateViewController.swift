@@ -10,9 +10,9 @@ import UIKit
 class DelegateViewController: UIViewController, dataPass {
     
     
-    @IBOutlet weak var lblCity: UILabel!
-    @IBOutlet weak var lblContactNo: UILabel!
-    @IBOutlet weak var lblName: UILabel!
+    @IBOutlet weak var lblCity: UITextField!
+    @IBOutlet weak var lblContactNo: UITextField!
+    @IBOutlet weak var lblName: UITextField!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -31,9 +31,9 @@ class DelegateViewController: UIViewController, dataPass {
         self.navigationController?.pushViewController(homeVC!, animated: true)
     }
     func dataPassing(name: String, contactNo: String, city: String) {
-        lblName.text = "Name :- \(name)"
-        lblContactNo.text = "ContactNo :- \(contactNo)"
-        lblCity.text = "City :- \(city)"
+        lblName.text = "\(name)"
+        lblContactNo.text = "\(contactNo)"
+        lblCity.text = "\(city)"
     }
     
     

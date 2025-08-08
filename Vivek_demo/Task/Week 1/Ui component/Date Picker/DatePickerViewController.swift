@@ -16,14 +16,14 @@ class DatePickerViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        // Do any additional setup after loading the view.
+        
     }
 
     @IBAction func segmentTapped(_ sender: UISegmentedControl) {
         
         if(segment.selectedSegmentIndex == 0)
         {
-            datePicker.preferredDatePickerStyle = .automatic
+            datePicker.preferredDatePickerStyle = .inline
         }
         else if segment.selectedSegmentIndex == 1
         {
@@ -32,10 +32,6 @@ class DatePickerViewController: UIViewController {
         else if segment.selectedSegmentIndex == 2
         {
             datePicker.preferredDatePickerStyle = .compact
-        }
-        else if segment.selectedSegmentIndex == 3
-        {
-            datePicker.preferredDatePickerStyle = .inline
         }
     }
     

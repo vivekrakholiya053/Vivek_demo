@@ -13,7 +13,6 @@ class ContactViewController: UIViewController {
         super.viewDidLoad()
         navigationController?.setNavigationBarHidden(true, animated: true)
 
-        // Do any additional setup after loading the view.
     }
     
 

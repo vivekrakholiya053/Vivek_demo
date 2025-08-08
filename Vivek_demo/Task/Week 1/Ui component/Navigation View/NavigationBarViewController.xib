@@ -23,19 +23,20 @@
                     <rect key="frame" x="0.0" y="59" width="393" height="44"/>
                     <items>
                         <navigationItem title="Title" id="tQj-Ie-sim">
-                            <barButtonItem key="leftBarButtonItem" title="Back" style="plain" id="2Yl-eu-C0c">
-                                <button key="customView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" id="E0i-VM-Z0E">
-                                    <rect key="frame" x="16" y="8" width="30" height="28"/>
+                            <barButtonItem key="leftBarButtonItem" image="back" style="plain" id="PVc-L4-Yld">
+                                <button key="customView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" id="mdH-Mq-vRy">
+                                    <rect key="frame" x="16" y="0.0" width="50" height="44"/>
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                     <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                     <state key="normal" title="Button"/>
-                                    <buttonConfiguration key="configuration" style="plain">
-                                        <backgroundConfiguration key="background" image="back"/>
+                                    <buttonConfiguration key="configuration" style="plain" image="chevron.backward" catalog="system">
+                                        <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="23"/>
                                     </buttonConfiguration>
                                     <connections>
-                                        <action selector="btnBack:" destination="-1" eventType="touchUpInside" id="XOk-gp-hg7"/>
+                                        <action selector="btnBack:" destination="-1" eventType="touchUpInside" id="n8z-zP-mWO"/>
                                     </connections>
                                 </button>
+                                <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </barButtonItem>
                             <barButtonItem key="rightBarButtonItem" style="plain" systemItem="add" id="ZyL-Vh-GKl">
                                 <connections>
@@ -57,7 +58,8 @@
         </view>
     </objects>
     <resources>
-        <image name="back" width="64" height="64"/>
+        <image name="back" width="21" height="34"/>
+        <image name="chevron.backward" catalog="system" width="97" height="128"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

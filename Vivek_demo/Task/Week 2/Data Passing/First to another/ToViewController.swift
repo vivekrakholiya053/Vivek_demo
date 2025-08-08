@@ -9,10 +9,10 @@ import UIKit
 
 class ToViewController: UIViewController {
 
-    @IBOutlet weak var lblName: UILabel!
-
-    @IBOutlet weak var lblContactNo: UILabel!
-    @IBOutlet weak var lblCity: UILabel!
+    @IBOutlet weak var lblName: UITextField!
+    @IBOutlet weak var lblContactNo: UITextField!
+    @IBOutlet weak var lblCity: UITextField!
+    
     var Name : String = ""
     var contactNo : String = ""
     var city : String = ""
@@ -20,9 +20,9 @@ class ToViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        lblName.text = "Name = \(Name)"
-        lblContactNo.text = "Contact No = \(contactNo)"
-        lblCity.text = "City = \(city)"
+        lblName.text = "\(Name)"
+        lblContactNo.text = "\(contactNo)"
+        lblCity.text = "\(city)"
 
     }
     

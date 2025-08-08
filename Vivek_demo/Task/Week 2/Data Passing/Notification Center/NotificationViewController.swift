@@ -10,8 +10,8 @@ import UIKit
 class NotificationViewController: UIViewController {
     
     
-    @IBOutlet weak var lblEmail: UILabel!
-    @IBOutlet weak var lblName: UILabel!
+    @IBOutlet weak var lblEmail: UITextField!
+    @IBOutlet weak var lblName: UITextField!
     override func viewDidLoad() {
         super.viewDidLoad()
         navigationController?.setNavigationBarHidden(true, animated: true)
@@ -36,10 +36,10 @@ class NotificationViewController: UIViewController {
         if let userInfo = notification.userInfo!["userInfo"] as? [String:String]
         {
             if let name = userInfo["name"] {
-                lblName.text = "Name :- \(name)"
+                lblName.text = "\(name)"
             }
             if let email = userInfo["email"] {
-                lblEmail.text = "Email :- \(email)"
+                lblEmail.text = "\(email)"
             } 
 
         }

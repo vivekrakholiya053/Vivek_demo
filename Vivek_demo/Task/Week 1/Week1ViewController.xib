@@ -65,8 +65,8 @@
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rfd-Qe-xpX">
                             <rect key="frame" x="0.0" y="0.0" width="50" height="50"/>
                             <constraints>
-                                <constraint firstAttribute="width" constant="50" id="Uaa-bo-iQN"/>
-                                <constraint firstAttribute="height" constant="50" id="uMo-cU-O3Z"/>
+                                <constraint firstAttribute="width" constant="50" id="Ngf-RN-DgJ"/>
+                                <constraint firstAttribute="height" constant="50" id="sfV-QZ-sJM"/>
                             </constraints>
                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <state key="normal" title="Button"/>
@@ -88,12 +88,12 @@
                     </subviews>
                     <viewLayoutGuide key="safeArea" id="gx3-ym-xcE"/>
                     <constraints>
-                        <constraint firstItem="XA2-gC-WTT" firstAttribute="centerX" secondItem="Dkm-Mm-tnX" secondAttribute="centerX" id="2kK-2d-ant"/>
-                        <constraint firstItem="gx3-ym-xcE" firstAttribute="bottom" secondItem="rfd-Qe-xpX" secondAttribute="bottom" id="4lx-td-JDs"/>
-                        <constraint firstItem="XA2-gC-WTT" firstAttribute="top" secondItem="gx3-ym-xcE" secondAttribute="top" constant="10" id="68X-v0-2QP"/>
-                        <constraint firstItem="gx3-ym-xcE" firstAttribute="bottom" secondItem="XA2-gC-WTT" secondAttribute="bottom" constant="10" id="RrT-Ou-WhU"/>
-                        <constraint firstItem="rfd-Qe-xpX" firstAttribute="top" secondItem="gx3-ym-xcE" secondAttribute="top" id="Z1H-dN-Od7"/>
-                        <constraint firstItem="rfd-Qe-xpX" firstAttribute="leading" secondItem="Dkm-Mm-tnX" secondAttribute="leading" id="gs1-vB-axi"/>
+                        <constraint firstItem="rfd-Qe-xpX" firstAttribute="leading" secondItem="gx3-ym-xcE" secondAttribute="leading" id="2lI-YD-xSx"/>
+                        <constraint firstItem="rfd-Qe-xpX" firstAttribute="top" secondItem="gx3-ym-xcE" secondAttribute="top" id="BKm-V0-Naz"/>
+                        <constraint firstItem="XA2-gC-WTT" firstAttribute="top" secondItem="gx3-ym-xcE" secondAttribute="top" constant="10" id="RBS-Y9-g9P"/>
+                        <constraint firstItem="XA2-gC-WTT" firstAttribute="centerX" secondItem="Dkm-Mm-tnX" secondAttribute="centerX" id="Rwm-oB-R7e"/>
+                        <constraint firstItem="rfd-Qe-xpX" firstAttribute="bottom" secondItem="gx3-ym-xcE" secondAttribute="bottom" id="UNN-OC-cM8"/>
+                        <constraint firstItem="gx3-ym-xcE" firstAttribute="bottom" secondItem="XA2-gC-WTT" secondAttribute="bottom" constant="10" id="j8F-gZ-vPR"/>
                     </constraints>
                 </view>
             </subviews>
@@ -116,7 +116,7 @@
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemGray5Color">
-            <color red="0.89803921568627454" green="0.89803921568627454" blue="0.91764705882352937" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.8980392157" green="0.8980392157" blue="0.91764705879999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>
