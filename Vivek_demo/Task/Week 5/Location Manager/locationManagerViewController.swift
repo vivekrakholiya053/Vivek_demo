@@ -19,6 +19,7 @@ class locationManagerViewController: UIViewController,GMSMapViewDelegate {
     @IBOutlet weak var txtTo: UITextField!
     @IBOutlet weak var mapLocateView: UIView!
     
+    private var currentPolyline: GMSPolyline?
     var fromLocation: CLLocationCoordinate2D?
     var toLocation: CLLocationCoordinate2D?
     var activeTextField: UITextField?
@@ -125,13 +126,14 @@ class locationManagerViewController: UIViewController,GMSMapViewDelegate {
                     
                     self.moveCamera(to: coordinate, zoom: 18)
                     self.activeTextField = nil
+                    self.direction()
                 }
             }
         }
     }
     
-    @IBAction func btnDirection(_ sender: UIButton) {
-        
+    func direction()
+    {
         print("Direction button tapped..!")
         guard let origin = fromLocation, let destination = toLocation else { return }
 
@@ -182,13 +184,22 @@ class locationManagerViewController: UIViewController,GMSMapViewDelegate {
         }.resume()
     }
     
-    private func drawPath(from polyStr: String) {
-        let path = GMSPath(fromEncodedPath: polyStr)
-        let polyline = GMSPolyline(path: path)
-        polyline.strokeWidth = 5.0
-        polyline.strokeColor = .systemBlue
-        polyline.map = mapView
+    @IBAction func btnDirection(_ sender: UIButton) {
+        direction()
+        
     }
+    
+    private func drawPath(from polyStr: String) {
+           currentPolyline?.map = nil
+           
+           let path = GMSPath(fromEncodedPath: polyStr)
+           let polyline = GMSPolyline(path: path)
+           polyline.strokeWidth = 5.0
+           polyline.strokeColor = .systemBlue
+           polyline.map = mapView
+           
+           currentPolyline = polyline
+       }
 
 }
 

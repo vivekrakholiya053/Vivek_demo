@@ -4,6 +4,7 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -20,16 +21,21 @@
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3eY-ws-aT5">
                                 <rect key="frame" x="0.0" y="118" width="393" height="50"/>
                                 <subviews>
-                                    <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="vir-u1-Lnu">
-                                        <rect key="frame" x="8" y="11" width="24" height="28"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="vQP-xU-FMD">
+                                        <rect key="frame" x="0.0" y="0.0" width="50" height="50"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="50" id="9un-QJ-qgn"/>
+                                            <constraint firstAttribute="height" constant="50" id="S9z-95-Yh7"/>
+                                        </constraints>
                                         <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <state key="normal" title="Button"/>
                                         <buttonConfiguration key="configuration" style="plain">
-                                            <backgroundConfiguration key="background" image="back"/>
+                                            <imageReference key="image" image="chevron.backward" catalog="system" symbolScale="large"/>
+                                            <backgroundConfiguration key="background"/>
+                                            <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="23"/>
                                         </buttonConfiguration>
                                         <connections>
-                                            <action selector="btnBack:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="aw0-FN-3Dl"/>
+                                            <action selector="btnBack:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="eRC-5t-bp0"/>
                                         </connections>
                                     </button>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Slider/Drawer" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mWo-om-1Yo">
@@ -41,18 +47,21 @@
                                 </subviews>
                                 <viewLayoutGuide key="safeArea" id="gum-dI-MQY"/>
                                 <constraints>
+                                    <constraint firstItem="vQP-xU-FMD" firstAttribute="leading" secondItem="gum-dI-MQY" secondAttribute="leading" id="CAu-Yh-L60"/>
                                     <constraint firstItem="mWo-om-1Yo" firstAttribute="centerX" secondItem="3eY-ws-aT5" secondAttribute="centerX" id="CfI-8z-X1x"/>
+                                    <constraint firstItem="vQP-xU-FMD" firstAttribute="bottom" secondItem="gum-dI-MQY" secondAttribute="bottom" id="E49-a1-h5X"/>
+                                    <constraint firstItem="vQP-xU-FMD" firstAttribute="top" secondItem="gum-dI-MQY" secondAttribute="top" id="dh8-U6-MK2"/>
                                     <constraint firstItem="gum-dI-MQY" firstAttribute="bottom" secondItem="mWo-om-1Yo" secondAttribute="bottom" constant="10" id="icj-kp-biO"/>
                                     <constraint firstItem="mWo-om-1Yo" firstAttribute="top" secondItem="gum-dI-MQY" secondAttribute="top" constant="10" id="ooU-C7-MRW"/>
                                 </constraints>
                             </view>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="SVj-Fo-XWL">
-                                <rect key="frame" x="10" y="218" width="373" height="90"/>
+                                <rect key="frame" x="10" y="178" width="373" height="110"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="HJM-wR-Q1J">
-                                        <rect key="frame" x="0.0" y="0.0" width="373" height="40"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="373" height="50"/>
                                         <constraints>
-                                            <constraint firstAttribute="height" constant="40" id="9e1-gT-cTh"/>
+                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="50" id="Jj4-17-tO3"/>
                                         </constraints>
                                         <state key="normal" title="Button"/>
                                         <buttonConfiguration key="configuration" style="plain" title="Inbuilt Slider" cornerStyle="medium">
@@ -67,9 +76,9 @@
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5PJ-ta-kXE">
-                                        <rect key="frame" x="0.0" y="50" width="373" height="40"/>
+                                        <rect key="frame" x="0.0" y="60" width="373" height="50"/>
                                         <constraints>
-                                            <constraint firstAttribute="height" constant="40" id="15S-6T-Eu5"/>
+                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="50" id="JBt-Ke-YLR"/>
                                         </constraints>
                                         <state key="normal" title="Button"/>
                                         <buttonConfiguration key="configuration" style="plain" title="Custom Slider" cornerStyle="medium">
@@ -92,7 +101,7 @@
                             <constraint firstAttribute="trailing" secondItem="SVj-Fo-XWL" secondAttribute="trailing" constant="10" id="CRd-a5-5Sk"/>
                             <constraint firstItem="SVj-Fo-XWL" firstAttribute="leading" secondItem="5EZ-qb-Rvc" secondAttribute="leading" constant="10" id="Cad-by-j9a"/>
                             <constraint firstItem="3eY-ws-aT5" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="Gqi-a4-CsE"/>
-                            <constraint firstItem="SVj-Fo-XWL" firstAttribute="top" secondItem="3eY-ws-aT5" secondAttribute="bottom" constant="50" id="i35-8y-RyY"/>
+                            <constraint firstItem="SVj-Fo-XWL" firstAttribute="top" secondItem="3eY-ws-aT5" secondAttribute="bottom" constant="10" id="i35-8y-RyY"/>
                             <constraint firstItem="3eY-ws-aT5" firstAttribute="trailing" secondItem="vDu-zF-Fre" secondAttribute="trailing" id="ry9-Ht-knn"/>
                             <constraint firstItem="3eY-ws-aT5" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" id="uAt-12-MNF"/>
                         </constraints>
@@ -104,12 +113,12 @@
         </scene>
     </scenes>
     <resources>
-        <image name="back" width="64" height="64"/>
+        <image name="chevron.backward" catalog="system" width="97" height="128"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemGray5Color">
-            <color red="0.8980392157" green="0.8980392157" blue="0.91764705879999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.89803921568627454" green="0.89803921568627454" blue="0.91764705882352937" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

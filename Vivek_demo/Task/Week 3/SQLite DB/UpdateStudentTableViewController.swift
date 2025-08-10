@@ -7,7 +7,7 @@
 
 import UIKit
 
-class UpdateStudentTableViewController: UITableViewController,UIImagePickerControllerDelegate & UINavigationControllerDelegate,UITextFieldDelegate  {
+class UpdateStudentTableViewController: UIViewController,UIImagePickerControllerDelegate & UINavigationControllerDelegate,UITextFieldDelegate  {
 
     @IBOutlet weak var imgView: UIImageView!
     @IBOutlet weak var txtEmail: UITextField!

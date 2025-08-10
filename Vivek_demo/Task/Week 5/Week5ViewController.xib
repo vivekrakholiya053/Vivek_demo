@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
         <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -21,7 +21,7 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="1RG-0P-rbc">
-                    <rect key="frame" x="0.0" y="59" width="393" height="50"/>
+                    <rect key="frame" x="0.0" y="118" width="393" height="50"/>
                     <subviews>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="kqh-0R-a0b">
                             <rect key="frame" x="0.0" y="0.0" width="50" height="50"/>
@@ -36,6 +36,9 @@
                                 <backgroundConfiguration key="background"/>
                                 <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="23"/>
                             </buttonConfiguration>
+                            <connections>
+                                <action selector="btnBack:" destination="-1" eventType="touchUpInside" id="UCc-Ob-izR"/>
+                            </connections>
                         </button>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Week 5" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pNU-nK-azN">
                             <rect key="frame" x="156" y="10" width="81.333333333333314" height="30"/>
@@ -56,7 +59,7 @@
                     </constraints>
                 </view>
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="i9h-zH-g2I">
-                    <rect key="frame" x="10" y="119" width="373" height="350"/>
+                    <rect key="frame" x="10" y="178" width="373" height="350"/>
                     <subviews>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ANf-nu-cHM">
                             <rect key="frame" x="0.0" y="0.0" width="373" height="50"/>
@@ -68,7 +71,7 @@
                                 <backgroundConfiguration key="background">
                                     <color key="backgroundColor" systemColor="systemGray5Color"/>
                                 </backgroundConfiguration>
-                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="18"/>
+                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
                                 <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </buttonConfiguration>
                             <connections>
@@ -85,7 +88,7 @@
                                 <backgroundConfiguration key="background">
                                     <color key="backgroundColor" systemColor="systemGray5Color"/>
                                 </backgroundConfiguration>
-                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="18"/>
+                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
                                 <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </buttonConfiguration>
                             <connections>
@@ -102,7 +105,7 @@
                                 <backgroundConfiguration key="background">
                                     <color key="backgroundColor" systemColor="systemGray5Color"/>
                                 </backgroundConfiguration>
-                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="18"/>
+                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
                                 <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </buttonConfiguration>
                             <connections>
@@ -119,7 +122,7 @@
                                 <backgroundConfiguration key="background">
                                     <color key="backgroundColor" systemColor="systemGray5Color"/>
                                 </backgroundConfiguration>
-                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="18"/>
+                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
                                 <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </buttonConfiguration>
                             <connections>
@@ -136,7 +139,7 @@
                                 <backgroundConfiguration key="background">
                                     <color key="backgroundColor" systemColor="systemGray5Color"/>
                                 </backgroundConfiguration>
-                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="18"/>
+                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
                                 <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </buttonConfiguration>
                             <connections>
@@ -153,7 +156,7 @@
                                 <backgroundConfiguration key="background">
                                     <color key="backgroundColor" systemColor="systemGray5Color"/>
                                 </backgroundConfiguration>
-                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="18"/>
+                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
                                 <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </buttonConfiguration>
                             <connections>
@@ -175,6 +178,24 @@
             </constraints>
             <point key="canvasLocation" x="12.977099236641221" y="-11.267605633802818"/>
         </view>
+        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1QX-bK-8Ep">
+            <rect key="frame" x="0.0" y="0.0" width="50" height="50"/>
+            <constraints>
+                <constraint firstAttribute="width" constant="50" id="Fjl-52-fo6"/>
+                <constraint firstAttribute="height" constant="50" id="nXx-hm-5wd"/>
+            </constraints>
+            <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <state key="normal" title="Button"/>
+            <buttonConfiguration key="configuration" style="plain">
+                <imageReference key="image" image="chevron.backward" catalog="system" symbolScale="large"/>
+                <backgroundConfiguration key="background"/>
+                <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="23"/>
+            </buttonConfiguration>
+            <connections>
+                <action selector="btnBack:" destination="-1" eventType="touchUpInside" id="HXH-F2-nMc"/>
+            </connections>
+            <point key="canvasLocation" x="-429" y="-27"/>
+        </button>
     </objects>
     <resources>
         <image name="chevron.backward" catalog="system" width="97" height="128"/>

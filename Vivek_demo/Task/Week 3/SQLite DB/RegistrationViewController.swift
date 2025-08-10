@@ -8,7 +8,7 @@
 import UIKit
 
 
-class RegistrationViewController: UITableViewController,UITextFieldDelegate, UIImagePickerControllerDelegate & UINavigationControllerDelegate {
+class RegistrationViewController: UIViewController,UITextFieldDelegate, UIImagePickerControllerDelegate & UINavigationControllerDelegate {
 
     @IBOutlet weak var btnSave: UIButton!
     @IBOutlet weak var txtEmail: UITextField!

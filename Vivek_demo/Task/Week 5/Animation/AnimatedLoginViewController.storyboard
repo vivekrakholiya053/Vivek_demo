@@ -4,6 +4,7 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -20,15 +21,21 @@
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="oud-gH-Soh">
                                 <rect key="frame" x="0.0" y="118" width="393" height="50"/>
                                 <subviews>
-                                    <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ZWs-g4-asb">
-                                        <rect key="frame" x="8" y="11" width="38" height="28"/>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="seU-Bq-Ymj">
+                                        <rect key="frame" x="0.0" y="0.0" width="50" height="50"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="50" id="6cO-Fl-GfV"/>
+                                            <constraint firstAttribute="height" constant="50" id="dub-y0-ibE"/>
+                                        </constraints>
                                         <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <state key="normal" title="Button"/>
                                         <buttonConfiguration key="configuration" style="plain">
-                                            <backgroundConfiguration key="background" image="back"/>
+                                            <imageReference key="image" image="chevron.backward" catalog="system" symbolScale="large"/>
+                                            <backgroundConfiguration key="background"/>
+                                            <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="23"/>
                                         </buttonConfiguration>
                                         <connections>
-                                            <action selector="btnBack:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="wgU-Bt-33W"/>
+                                            <action selector="btnBack:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="SlD-1j-Rv3"/>
                                         </connections>
                                     </button>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Login Form" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5MW-nm-gdW">
@@ -42,11 +49,11 @@
                                 <constraints>
                                     <constraint firstAttribute="height" constant="50" id="A3M-x6-CmN"/>
                                     <constraint firstItem="5MW-nm-gdW" firstAttribute="top" secondItem="Vg4-wi-fTa" secondAttribute="top" constant="10" id="B40-3c-O8M"/>
-                                    <constraint firstItem="ZWs-g4-asb" firstAttribute="top" secondItem="oud-gH-Soh" secondAttribute="top" constant="11" id="HYb-5X-30r"/>
+                                    <constraint firstItem="seU-Bq-Ymj" firstAttribute="leading" secondItem="Vg4-wi-fTa" secondAttribute="leading" id="HrX-Pm-z9n"/>
                                     <constraint firstItem="Vg4-wi-fTa" firstAttribute="bottom" secondItem="5MW-nm-gdW" secondAttribute="bottom" constant="10" id="Jy9-Bm-uhF"/>
-                                    <constraint firstItem="ZWs-g4-asb" firstAttribute="leading" secondItem="oud-gH-Soh" secondAttribute="leading" constant="8" id="ZcH-RY-DES"/>
+                                    <constraint firstItem="seU-Bq-Ymj" firstAttribute="top" secondItem="Vg4-wi-fTa" secondAttribute="top" id="XHG-yw-VY2"/>
+                                    <constraint firstItem="seU-Bq-Ymj" firstAttribute="bottom" secondItem="Vg4-wi-fTa" secondAttribute="bottom" id="ixZ-mS-9wR"/>
                                     <constraint firstItem="5MW-nm-gdW" firstAttribute="centerX" secondItem="oud-gH-Soh" secondAttribute="centerX" id="qvv-qz-Hbv"/>
-                                    <constraint firstAttribute="bottom" secondItem="ZWs-g4-asb" secondAttribute="bottom" constant="11" id="vsw-OQ-c0e"/>
                                 </constraints>
                             </view>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2C8-pE-IBE">
@@ -176,7 +183,7 @@
         </scene>
     </scenes>
     <resources>
-        <image name="back" width="64" height="64"/>
+        <image name="chevron.backward" catalog="system" width="97" height="128"/>
         <image name="person.crop.circle" catalog="system" width="128" height="123"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>

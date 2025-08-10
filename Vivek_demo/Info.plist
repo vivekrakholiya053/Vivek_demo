@@ -23,10 +23,8 @@
 	<false/>
 	<key>FacebookAppID</key>
 	<string>745320224811552</string>
-	<key>FacebookAutoLogAppEventsEnabled</key>
-	<true/>
 	<key>FacebookClientToken</key>
-	<string>d99a92056146c820f2d4aae1690e16de</string>
+	<string>d99a92056146c820f2d4aae1690e16deN</string>
 	<key>FacebookDisplayName</key>
 	<string>FirstApp</string>
 	<key>GMSApiKey</key>

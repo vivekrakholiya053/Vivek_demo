@@ -20,6 +20,8 @@ var imgArr1: [UIImage] = []
 var recordedVideos1 : [URL] = []
 var videoURLs1 : [URL] = []
 var receivedVideoURLs1 : [URL] = []
+var videoArr1: [URL] = []
+
 
 
 @UIApplicationMain
@@ -32,7 +34,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         print("Document Directory : ",FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).last ?? "Not Found")
         print("Application Open")
-        
+        ApplicationDelegate.shared.application(
+                application,
+                didFinishLaunchingWithOptions: launchOptions
+            )
         addIQKeyboardManagerVariables()
         //AIzaSyCpLJbuUUF_cM7UIcSTIJy7-TA3zRAvC3I
 
