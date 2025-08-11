@@ -49,7 +49,9 @@ class MenuListController: UITableViewController {
         case "Settings":
             parentController?.switchToChildView(withIdentifier: "SettingDrawerViewController")
         case "Logout":
-            parentController?.navigationController?.popViewController(animated: true)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3){
+                self.parentController?.navigationController?.popViewController(animated: true)
+            }
             break
         default:
             break

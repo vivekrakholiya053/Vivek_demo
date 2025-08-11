@@ -38,6 +38,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                 application,
                 didFinishLaunchingWithOptions: launchOptions
             )
+
         addIQKeyboardManagerVariables()
         //AIzaSyCpLJbuUUF_cM7UIcSTIJy7-TA3zRAvC3I
 

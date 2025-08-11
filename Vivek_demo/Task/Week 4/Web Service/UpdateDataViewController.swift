@@ -175,7 +175,7 @@ class UpdateDataViewController: UIViewController, UITextFieldDelegate, UIImagePi
             return true
         }
 
-        if imgView.image == UIImage(systemName: "person") {
+        if imgView.image == UIImage(systemName: "person.circle") {
             showAlert(title: "Alert!", message: "Please select a profile picture")
             return true
         }

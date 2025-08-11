@@ -5,13 +5,21 @@ import GoogleSignIn
 class UserManager {
     static let shared = UserManager()
     
-    private init() {}
+    private init() {
+        // ✅ Clear expired Facebook token at startup
+        if let token = AccessToken.current, token.isExpired {
+            print("Clearing expired Facebook token at startup...")
+            AccessToken.current = nil
+            Profile.current = nil
+        }
+    }
     
     var currentUserEmail: String?
     var currentUserName: String?
     
     var isUserLoggedIn: Bool {
-        return AccessToken.current != nil && !(AccessToken.current?.isExpired ?? true) || GIDSignIn.sharedInstance.hasPreviousSignIn()
+        return (AccessToken.current != nil && !(AccessToken.current?.isExpired ?? true))
+            || GIDSignIn.sharedInstance.hasPreviousSignIn()
     }
     
     var isLoggedIn: Bool {
@@ -29,32 +37,50 @@ class UserManager {
     }
     
     func fetchLoggedInUserEmail(completion: @escaping (String?) -> Void) {
-        guard let token = AccessToken.current else {
-            completion(nil)
-            return
+        if let token = AccessToken.current, !token.isExpired {
+            // Token is valid → fetch email
+            self.requestFacebookEmail(token: token, completion: completion)
+        } else {
+            // Token expired or nil → re-login
+            print("Facebook token missing or expired, logging in again...")
+            
+            LoginManager().logIn(permissions: ["public_profile", "email"], from: nil) { [weak self] result, error in
+                guard let self = self else { return }
+                if let error = error {
+                    print("Login error: \(error.localizedDescription)")
+                    completion(nil)
+                    return
+                }
+                if let result = result, !result.isCancelled, let token = AccessToken.current {
+                    self.requestFacebookEmail(token: token, completion: completion)
+                } else {
+                    completion(nil)
+                }
+            }
         }
-        
+    }
+
+    private func requestFacebookEmail(token: AccessToken, completion: @escaping (String?) -> Void) {
         let request = GraphRequest(graphPath: "me",
                                    parameters: ["fields": "email,name"],
                                    tokenString: token.tokenString,
                                    version: nil,
                                    httpMethod: .get)
         
-        request.start { [weak self] connection, result, error in
+        request.start { [weak self] _, result, error in
             guard let self = self else { return }
-            
             guard let resultDict = result as? [String: Any],
                   let email = resultDict["email"] as? String else {
                 print("Error getting user data: \(error?.localizedDescription ?? "Unknown error")")
                 completion(nil)
                 return
             }
-            
             self.currentUserEmail = email
-            print("Successfully stored email: \(self.currentUserEmail ?? "N/A")")
-            completion(self.currentUserEmail)
+            print("Successfully stored email: \(email)")
+            completion(email)
         }
     }
+
     
     func fetchLoggedInUserName(completion: @escaping (String?) -> Void) {
         GIDSignIn.sharedInstance.restorePreviousSignIn { [weak self] user, error in

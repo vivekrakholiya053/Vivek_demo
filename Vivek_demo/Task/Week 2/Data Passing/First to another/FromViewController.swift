@@ -70,21 +70,21 @@ class FromViewController: UIViewController ,UITextFieldDelegate{
     
     func checkEmpty() -> Bool {
         if txtName.text?.isEmpty == true {
-            showAlert(message: "Name field is empty..!")
+            showAlert(message: "Please enter your name..!")
             return false
         } else if txtContactNo.text?.isEmpty == true {
-            showAlert(message: "Contact No field is empty..!")
+            showAlert(message: "Please enter your Contact no..!")
             return false
         }else if txtContactNo.text!.count < 10 {
-            showAlert(message: "Please Enter 10 digit number..!")
+            showAlert(message: "Please enter 10 digit contact number..!")
             return false
-        }
-        else if txtCity.text?.isEmpty == true {
-            showAlert(message: "City field is empty..!")
+        } else if txtCity.text?.isEmpty == true {
+            showAlert(message: "Please enter your city..!")
             return false
         }
         return true
     }
+
 
     func showAlert(message: String) {
         let alert = UIAlertController(title: "Alert", message: message, preferredStyle: .alert)

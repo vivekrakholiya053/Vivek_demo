@@ -167,8 +167,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
     func setupPreviewLayerDisplay() {
         if cameraPreviewLayer == nil {
             cameraPreviewLayer = AVCaptureVideoPreviewLayer(session: captureSession)
-            cameraPreviewLayer?.videoGravity = .resizeAspectFill
-            
+            cameraPreviewLayer?.videoGravity = .resize
             cameralayerView.layer.addSublayer(cameraPreviewLayer!)
         }
         cameraPreviewLayer?.frame = cameralayerView.bounds
@@ -256,23 +255,24 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
                 isRecording = false
                 isPaused = false
                 stopTimer()
+                if let device = currentCamera, device.hasTorch && device.isTorchAvailable {
+                    do {
+                        try device.lockForConfiguration()
+                        if device.torchMode == .on {
+                            device.torchMode = .off
+                        }
+                        device.unlockForConfiguration()
+                        flashimgView.image = UIImage(named: "flash")
+                        currentFlashMode = .on
+                    } catch {
+                        print("Error turning off torch when switching to photo mode: \(error)")
+                    }
+                }
             }
             
-            //        if let device = currentCamera, device.hasTorch && device.isTorchAvailable {
-            //            do {
-            //                try device.lockForConfiguration()
-            //                if device.torchMode == .on {
-            //                    device.torchMode = .off
-            //                }
-            //                device.unlockForConfiguration()
-            //                flashimgView.image = UIImage(named: "flash")
-            //                currentFlashMode = .on
-            //            } catch {
-            //                print("Error turning off torch when switching to photo mode: \(error)")
-            //            }
-            //        }
+                    
             defaultCamera = true
-            photoTappedImage.setImage(UIImage(systemName: "circle"), for: .normal)
+            photoTappedImage.setImage(UIImage(named: "button"), for: .normal)
             btnPhoto.tintColor = .yellow
             btnVideo.tintColor = .white
             btnTap = true
@@ -285,7 +285,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
     @IBAction func btnVideoTapped(_ sender: UIButton) {
         print("btnVideo tapped")
             if btnTap {
-                photoTappedImage.setImage(UIImage(named: "button"), for: .normal)
+                photoTappedImage.setImage(UIImage(named: "redCircle"), for: .normal)
                 btnVideo.tintColor = .yellow
                 btnPhoto.tintColor = .white
                 btnTap = false
@@ -366,7 +366,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
                     }
                 }
                 
-                photoTappedImage.setImage(UIImage(named: "redCircle"), for: .normal)
+                photoTappedImage.setImage(UIImage(named: "stop"), for: .normal)
                 lblTimer.isHidden = false
                 
                 let formatter = DateFormatter()
@@ -389,7 +389,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
             } else {
                 print("Recording stop initiated from main button.")
                 movieOutput?.stopRecording()
-                photoTappedImage.setImage(UIImage(named: "button"), for: .normal)
+                photoTappedImage.setImage(UIImage(named: "redCircle"), for: .normal)
                 isRecording = false
                 isPaused = false
                 stopTimer()

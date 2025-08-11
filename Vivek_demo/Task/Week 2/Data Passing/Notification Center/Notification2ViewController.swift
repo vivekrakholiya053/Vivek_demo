@@ -13,11 +13,16 @@ class Notification2ViewController: UIViewController,UITextFieldDelegate {
     @IBOutlet weak var txtEmail: UITextField!
     @IBOutlet weak var txtName: UITextField!
     
+    var name : String = ""
+    var email : String = ""
     override func viewDidLoad() {
         super.viewDidLoad()
         navigationController?.setNavigationBarHidden(true, animated: true)
         txtName.delegate = self
         txtEmail.delegate = self
+        
+        txtName.text = name
+        txtEmail.text = email
         
         txtEmail.keyboardType = .emailAddress
     }
@@ -40,15 +45,15 @@ class Notification2ViewController: UIViewController,UITextFieldDelegate {
     {
         
         if txtName.text?.isEmpty == true {
-            showAlert(title: "Alert!", message: "Name Field is empty")
+            showAlert(title: "Alert!", message: "Please enter your name")
             return true
         }
         if txtEmail.text?.isEmpty == true {
-            showAlert(title: "Alert!", message: "Email Field is empty")
+            showAlert(title: "Alert!", message: "Please enter your email")
             return true
         }
         if txtEmail.text?.isValidEmail == false{
-            showAlert(title: "Alert!", message: "Enter valid Email")
+            showAlert(title: "Alert!", message: "Please enter valid Email")
             return true
         }
         

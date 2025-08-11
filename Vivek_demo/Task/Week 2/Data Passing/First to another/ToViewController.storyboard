@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
         <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -19,7 +19,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Name " textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="D1v-HP-hJa">
-                                <rect key="frame" x="10" y="178" width="373" height="40"/>
+                                <rect key="frame" x="10" y="119" width="373" height="40"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="40" id="h0N-2y-8hy"/>
                                 </constraints>
@@ -28,11 +28,10 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="F3u-yb-nWY">
-                                <rect key="frame" x="0.0" y="118" width="393" height="50"/>
+                                <rect key="frame" x="0.0" y="59" width="393" height="50"/>
                                 <subviews>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Instance way" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xh7-YL-S5Z">
-                                        <rect key="frame" x="152.33333333333331" y="10" width="141" height="30"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Instance way" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xh7-YL-S5Z">
+                                        <rect key="frame" x="126" y="10" width="141" height="30"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="25"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
@@ -56,14 +55,17 @@
                                     </button>
                                 </subviews>
                                 <constraints>
+                                    <constraint firstItem="xh7-YL-S5Z" firstAttribute="centerX" secondItem="F3u-yb-nWY" secondAttribute="centerX" id="0Q7-18-AgS"/>
                                     <constraint firstItem="ifw-6v-Tii" firstAttribute="leading" secondItem="F3u-yb-nWY" secondAttribute="leading" id="ByG-DO-Qlp"/>
                                     <constraint firstAttribute="bottom" secondItem="ifw-6v-Tii" secondAttribute="bottom" id="I5p-hX-BLh"/>
                                     <constraint firstAttribute="height" constant="50" id="SRk-CC-ae4"/>
+                                    <constraint firstAttribute="bottom" secondItem="xh7-YL-S5Z" secondAttribute="bottom" constant="10" id="XTd-hh-KMJ"/>
+                                    <constraint firstItem="xh7-YL-S5Z" firstAttribute="top" secondItem="F3u-yb-nWY" secondAttribute="top" constant="10" id="ebZ-KK-eVr"/>
                                     <constraint firstItem="ifw-6v-Tii" firstAttribute="top" secondItem="F3u-yb-nWY" secondAttribute="top" id="qXG-m8-Xxq"/>
                                 </constraints>
                             </view>
                             <textField opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="UUa-qF-htx">
-                                <rect key="frame" x="10" y="223" width="373" height="40"/>
+                                <rect key="frame" x="10" y="164" width="373" height="40"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="40" id="YHH-dl-T02"/>
                                 </constraints>
@@ -71,7 +73,7 @@
                                 <textInputTraits key="textInputTraits"/>
                             </textField>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Contact No" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6DR-Ui-n4Q">
-                                <rect key="frame" x="10" y="273" width="373" height="40"/>
+                                <rect key="frame" x="10" y="214" width="373" height="40"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="40" id="jnM-iT-9rs"/>
                                 </constraints>
@@ -80,7 +82,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <textField opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="fA4-4I-Hx8">
-                                <rect key="frame" x="10" y="318" width="373" height="40"/>
+                                <rect key="frame" x="10" y="259" width="373" height="40"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="40" id="63M-yH-iU2"/>
                                 </constraints>
@@ -88,7 +90,7 @@
                                 <textInputTraits key="textInputTraits"/>
                             </textField>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="City" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1Re-tB-qDp">
-                                <rect key="frame" x="10" y="368" width="373" height="40"/>
+                                <rect key="frame" x="10" y="309" width="373" height="40"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="40" id="vuh-WH-IAI"/>
                                 </constraints>
@@ -97,7 +99,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <textField opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="pVX-65-o1k">
-                                <rect key="frame" x="10" y="413" width="373" height="40"/>
+                                <rect key="frame" x="10" y="354" width="373" height="40"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="40" id="TtB-ni-ySD"/>
                                 </constraints>

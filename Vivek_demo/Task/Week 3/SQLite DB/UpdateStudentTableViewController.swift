@@ -25,7 +25,7 @@ class UpdateStudentTableViewController: UIViewController,UIImagePickerController
 
         txtUname.text = name
         txtEmail.text = email
-        imgView.image = image ?? UIImage(systemName: "person")
+        imgView.image = image ?? UIImage(systemName: "person.circle")
         txtEmail.delegate = self
         txtUname.delegate = self
         txtEmail.keyboardType = .emailAddress

@@ -82,7 +82,7 @@ class RegistrationViewController: UIViewController,UITextFieldDelegate, UIImageP
             showAlert(title: "Alert!", message: "Please Enter valid Email Address")
             return true
         }
-        if imgView.image == UIImage(systemName: "person") {
+        if imgView.image == UIImage(systemName: "person.circle") {
             showAlert(title: "Alert!", message: "Profile picture is not selected!")
             return true
         }

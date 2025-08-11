@@ -72,26 +72,18 @@ class LoginViewController: UIViewController, LoginButtonDelegate {
     }
     
     func fetchUserDataAndNavigate() {
-        guard let token = AccessToken.current else { return }
-        
-        DispatchQueue.global(qos: .userInitiated).async {
-            let request = GraphRequest(graphPath: "me", parameters: ["fields": "email,name"], tokenString: token.tokenString, version: nil, httpMethod: .get)
+        UserManager.shared.fetchLoggedInUserEmail { [weak self] email in
+            guard let self = self else { return }
             
-            request.start { [weak self] connection, result, error in
-                guard let self = self else { return }
-                
-                guard let resultDict = result as? [String: Any],
-                      let email = resultDict["email"] as? String else {
-                    print("Error getting user data: \(error?.localizedDescription ?? "Unknown error")")
-                    return
-                }
-                
+            guard let email = email else {
+                print("Failed to fetch Facebook email")
+                return
+            }
+            
+            DispatchQueue.main.async {
+                let homeVC = self.storyboard?.instantiateViewController(withIdentifier: "HomePageViewController") as! HomePageViewController
                 UserManager.shared.currentUserEmail = email
-                
-                DispatchQueue.main.async {
-                    let homeVC = self.storyboard?.instantiateViewController(withIdentifier: "HomePageViewController") as! HomePageViewController
-                    self.navigationController?.pushViewController(homeVC, animated: true)
-                }
+                self.navigationController?.pushViewController(homeVC, animated: true)
             }
         }
     }

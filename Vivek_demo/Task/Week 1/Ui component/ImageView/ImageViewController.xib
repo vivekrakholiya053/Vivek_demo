@@ -59,12 +59,13 @@
                         <constraint firstItem="gYD-BJ-bGR" firstAttribute="bottom" secondItem="n3U-vK-lMZ" secondAttribute="bottom" id="seA-Gb-OmE"/>
                     </constraints>
                 </view>
-                <imageView clipsSubviews="YES" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="person.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="7wQ-zC-ghq">
+                <imageView clipsSubviews="YES" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="7wQ-zC-ghq">
                     <rect key="frame" x="121.66666666666669" y="352.66666666666669" width="150" height="146.66666666666669"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="150" id="dGt-02-cVe"/>
                         <constraint firstAttribute="width" constant="150" id="wtU-Mp-O0J"/>
                     </constraints>
+                    <imageReference key="image" image="person.fill" catalog="system" symbolScale="default"/>
                 </imageView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>

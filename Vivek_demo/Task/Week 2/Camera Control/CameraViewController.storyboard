@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Y6W-OH-hqX">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Y6W-OH-hqX">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
         <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -41,9 +41,10 @@
                                                     <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="yH3-Fg-RIj">
                                                         <rect key="frame" x="20" y="-14" width="90" height="90"/>
                                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                        <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                         <state key="normal" title="Button"/>
                                                         <buttonConfiguration key="configuration" style="plain">
-                                                            <backgroundConfiguration key="background" image="circle" catalog="system"/>
+                                                            <backgroundConfiguration key="background" image="button"/>
                                                         </buttonConfiguration>
                                                         <connections>
                                                             <action selector="btnTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="0qG-93-aH0"/>
@@ -144,7 +145,7 @@
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PcA-bx-rtk">
-                                <rect key="frame" x="0.0" y="117.99999999999999" width="393" height="38.333333333333329"/>
+                                <rect key="frame" x="0.0" y="59" width="393" height="38.333333333333343"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="EdE-MP-MvC">
                                         <rect key="frame" x="0.0" y="0.0" width="50" height="41.666666666666664"/>
@@ -163,7 +164,7 @@
                                         </connections>
                                     </button>
                                     <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="00:00" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iLa-ZH-rcd">
-                                        <rect key="frame" x="166.66666666666666" y="10.666666666666655" width="60" height="20.333333333333329"/>
+                                        <rect key="frame" x="166.66666666666666" y="10.66666666666667" width="60" height="20.333333333333329"/>
                                         <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
                                             <constraint firstAttribute="width" constant="60" id="BzV-g2-pym"/>
@@ -199,7 +200,7 @@
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Qpn-uG-6ew">
-                                <rect key="frame" x="0.0" y="156.33333333333331" width="393" height="535.66666666666674"/>
+                                <rect key="frame" x="0.0" y="107.33333333333331" width="393" height="584.66666666666674"/>
                                 <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </view>
                         </subviews>
@@ -214,12 +215,13 @@
                             <constraint firstItem="sfJ-wZ-b6N" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="VJ7-Jl-gYm"/>
                             <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="sfJ-wZ-b6N" secondAttribute="trailing" id="X7c-ne-t5t"/>
                             <constraint firstItem="PcA-bx-rtk" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="d5A-OG-T6S"/>
-                            <constraint firstItem="Qpn-uG-6ew" firstAttribute="top" secondItem="PcA-bx-rtk" secondAttribute="bottom" id="h2v-sT-9ki"/>
+                            <constraint firstItem="Qpn-uG-6ew" firstAttribute="top" secondItem="PcA-bx-rtk" secondAttribute="bottom" constant="10" id="h2v-sT-9ki"/>
                             <constraint firstAttribute="bottom" secondItem="sfJ-wZ-b6N" secondAttribute="bottom" id="mp2-cc-zCC"/>
                             <constraint firstItem="sfJ-wZ-b6N" firstAttribute="top" secondItem="Qpn-uG-6ew" secondAttribute="bottom" id="wP0-sp-3JG"/>
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="btnBack" destination="EdE-MP-MvC" id="pLT-M9-rZv"/>
                         <outlet property="btnPhoto" destination="rbD-Cp-yTA" id="oNJ-BP-0CN"/>
                         <outlet property="btnReload" destination="cf4-Vx-THy" id="Zyu-4x-ikf"/>
                         <outlet property="btnVideo" destination="npG-N0-dhb" id="qzo-AJ-xex"/>
@@ -246,10 +248,10 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="ErC-MY-tml">
-                                <rect key="frame" x="0.0" y="168" width="393" height="573.66666666666663"/>
+                                <rect key="frame" x="0.0" y="109" width="393" height="666.66666666666663"/>
                             </imageView>
                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="LSV-2W-XOs">
-                                <rect key="frame" x="0.0" y="749.66666666666663" width="393" height="34.333333333333371"/>
+                                <rect key="frame" x="0.0" y="783.66666666666663" width="393" height="34.333333333333371"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lDM-aO-U2V">
                                         <rect key="frame" x="0.0" y="0.0" width="191.66666666666666" height="34.333333333333336"/>
@@ -299,7 +301,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <navigationBar contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="FjM-at-u0n">
-                                <rect key="frame" x="0.0" y="118" width="393" height="44"/>
+                                <rect key="frame" x="0.0" y="59" width="393" height="44"/>
                                 <items>
                                     <navigationItem title="Photos" id="skD-Um-Xxe">
                                         <barButtonItem key="leftBarButtonItem" style="plain" systemItem="cancel" id="MWX-MS-BtI">
@@ -311,7 +313,7 @@
                                 </items>
                             </navigationBar>
                             <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sZr-NM-CgC">
-                                <rect key="frame" x="0.0" y="167" width="393" height="34.333333333333343"/>
+                                <rect key="frame" x="0.0" y="108" width="393" height="34.333333333333343"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="daE-Ss-ifX">
                                         <rect key="frame" x="0.0" y="0.0" width="196.66666666666666" height="34.333333333333336"/>
@@ -332,7 +334,7 @@
                                 </subviews>
                             </stackView>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="juR-jv-F3x">
-                                <rect key="frame" x="0.0" y="201.33333333333331" width="393" height="650.66666666666674"/>
+                                <rect key="frame" x="0.0" y="142.33333333333331" width="393" height="709.66666666666674"/>
                                 <subviews>
                                     <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" id="JDt-TT-hO6">
                                         <rect key="frame" x="0.0" y="14" width="393" height="696"/>
@@ -419,7 +421,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="1fv-pe-MSu">
-                                <rect key="frame" x="0.0" y="118" width="393" height="50"/>
+                                <rect key="frame" x="0.0" y="59" width="393" height="50"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1NI-54-IwC">
                                         <rect key="frame" x="0.0" y="0.0" width="50" height="50"/>
@@ -448,7 +450,7 @@
                                 </constraints>
                             </view>
                             <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" pagingEnabled="YES" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="ROv-u2-TDE">
-                                <rect key="frame" x="0.0" y="168" width="393" height="616"/>
+                                <rect key="frame" x="0.0" y="109" width="393" height="709"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" minimumLineSpacing="10" minimumInteritemSpacing="10" id="HZ8-qb-mQ1">
                                     <size key="itemSize" width="176" height="222"/>
@@ -517,7 +519,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="w0J-xf-hmz">
-                                <rect key="frame" x="0.0" y="118" width="393" height="666"/>
+                                <rect key="frame" x="0.0" y="59" width="393" height="759"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="SsS-wq-wUS">
                                     <size key="itemSize" width="152" height="173"/>
@@ -592,7 +594,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="41Q-Ju-rF2">
-                                <rect key="frame" x="0.0" y="118" width="393" height="50"/>
+                                <rect key="frame" x="0.0" y="59" width="393" height="50"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="mLb-md-gV7">
                                         <rect key="frame" x="0.0" y="0.0" width="50" height="50"/>
@@ -620,7 +622,7 @@
                                 </constraints>
                             </view>
                             <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" pagingEnabled="YES" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="SFG-eT-Fte">
-                                <rect key="frame" x="0.0" y="168" width="393" height="616"/>
+                                <rect key="frame" x="0.0" y="109" width="393" height="709"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" minimumLineSpacing="10" minimumInteritemSpacing="10" id="aJG-R3-Qjg">
                                     <size key="itemSize" width="139" height="173"/>
@@ -683,9 +685,9 @@
         </scene>
     </scenes>
     <resources>
+        <image name="button" width="64" height="64"/>
         <image name="cameraRotate" width="512" height="512"/>
         <image name="chevron.backward" catalog="system" width="97" height="128"/>
-        <image name="circle" catalog="system" width="128" height="123"/>
         <image name="defaultCamera" width="64" height="64"/>
         <image name="flash" width="64" height="64"/>
         <image name="gallary" width="64" height="64"/>

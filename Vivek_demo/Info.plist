@@ -2,31 +2,23 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CFBundleURLTypes</key>
-	<array>
-		<dict>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>fb745320224811552</string>
-			</array>
-		</dict>
-		<dict>
-			<key>CFBundleTypeRole</key>
-			<string>Editor</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>com.googleusercontent.apps.425401439627-kpgl1bjl5r339hio6gks5buf3v0cidhr</string>
-			</array>
-		</dict>
-	</array>
-	<key>FacebookAdvertiserIDCollectionEnabled</key>
-	<false/>
-	<key>FacebookAppID</key>
-	<string>745320224811552</string>
-	<key>FacebookClientToken</key>
-	<string>d99a92056146c820f2d4aae1690e16deN</string>
-	<key>FacebookDisplayName</key>
-	<string>FirstApp</string>
+    
+    <key>CFBundleURLTypes</key>
+    <array>
+      <dict>
+      <key>CFBundleURLSchemes</key>
+      <array>
+        <string>fb745320224811552</string>
+      </array>
+      </dict>
+    </array>
+    <key>FacebookAppID</key>
+    <string>745320224811552</string>
+    <key>FacebookClientToken</key>
+    <string>d99a92056146c820f2d4aae1690e16de</string>
+    <key>FacebookDisplayName</key>
+    <string>FirstApp</string>
+    
 	<key>GMSApiKey</key>
 	<string>AIzaSyCKsLPlGdnoV_pGe3BrrTqd3oxqlhKBUJc</string>
 	<key>GMSPlacesClientApiKey</key>
