@@ -66,6 +66,7 @@ extension localDBViewController:UITableViewDelegate,UITableViewDataSource
         }
         cell.btnDownload.tag = indexPath.row
         cell.btnDownload.addTarget(self, action: #selector(downloadFile(_:)), for: .touchUpInside)
+        cell.selectionStyle = .none
         return cell
     }
     

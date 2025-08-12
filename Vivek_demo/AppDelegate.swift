@@ -16,18 +16,16 @@ import FBSDKCoreKit
 import Firebase
 import GoogleSignIn
 
-var imgArr1: [UIImage] = []
-var recordedVideos1 : [URL] = []
 var videoURLs1 : [URL] = []
 var receivedVideoURLs1 : [URL] = []
 var videoArr1: [URL] = []
 
-
-
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
-
+    var imgArr1: [UIImage] = []
+    var btnImageView1 : UIImage?
+    var recordedVideos1 : [URL] = []
     var window: UIWindow?
 
 

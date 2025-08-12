@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import IQKeyboardManagerSwift
 
 class FromViewController: UIViewController ,UITextFieldDelegate{
    
@@ -27,7 +28,16 @@ class FromViewController: UIViewController ,UITextFieldDelegate{
 
         txtContactNo.keyboardType = .numberPad
     }
-
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        IQKeyboardManager.shared.resignFirstResponder() // Keyboard hide kare
+        IQKeyboardManager.shared.isEnabled = false
+    }
+    
+    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
+            IQKeyboardManager.shared.isEnabled = true       // Enable wapas
+            return true
+        }
     @IBAction func btnBack(_ sender: UIButton) {
         self.navigationController?.popViewController(animated: true)
     }

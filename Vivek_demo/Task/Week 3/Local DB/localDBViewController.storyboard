@@ -45,28 +45,28 @@
                                                             <nil key="highlightedColor"/>
                                                         </label>
                                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6Hw-LX-JoN">
-                                                            <rect key="frame" x="348" y="23" width="25" height="18"/>
+                                                            <rect key="frame" x="343" y="0.0" width="50" height="61"/>
                                                             <constraints>
-                                                                <constraint firstAttribute="height" constant="25" id="Qj7-DW-AlB"/>
-                                                                <constraint firstAttribute="width" constant="25" id="kaD-DM-F75"/>
+                                                                <constraint firstAttribute="width" constant="50" id="1n6-me-0fC"/>
+                                                                <constraint firstAttribute="height" constant="50" id="ReN-MP-xN6"/>
                                                             </constraints>
                                                             <state key="normal" title="Button"/>
-                                                            <buttonConfiguration key="configuration" style="plain">
-                                                                <backgroundConfiguration key="background" image="downloads"/>
+                                                            <buttonConfiguration key="configuration" style="plain" image="downloads">
+                                                                <backgroundConfiguration key="background"/>
+                                                                <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage"/>
                                                             </buttonConfiguration>
                                                         </button>
                                                     </subviews>
                                                     <constraints>
                                                         <constraint firstItem="RXM-xh-jgG" firstAttribute="top" secondItem="5IL-L0-Tms" secondAttribute="topMargin" constant="-1" id="5yF-wW-zWF"/>
                                                         <constraint firstItem="RXM-xh-jgG" firstAttribute="top" secondItem="tbJ-c3-Rso" secondAttribute="top" id="AJ6-Hn-FxX"/>
+                                                        <constraint firstAttribute="trailing" secondItem="6Hw-LX-JoN" secondAttribute="trailing" id="Dbd-ZI-lcg"/>
                                                         <constraint firstItem="RXM-xh-jgG" firstAttribute="bottom" secondItem="tbJ-c3-Rso" secondAttribute="bottom" id="Huj-CB-mls"/>
-                                                        <constraint firstAttribute="trailing" secondItem="6Hw-LX-JoN" secondAttribute="trailing" constant="20" id="LPr-DK-7uw"/>
+                                                        <constraint firstItem="6Hw-LX-JoN" firstAttribute="top" secondItem="5IL-L0-Tms" secondAttribute="top" id="OdI-nG-uYM"/>
                                                         <constraint firstItem="RXM-xh-jgG" firstAttribute="leading" secondItem="tbJ-c3-Rso" secondAttribute="trailing" constant="32" id="RcQ-fc-uTg"/>
                                                         <constraint firstAttribute="bottomMargin" secondItem="RXM-xh-jgG" secondAttribute="bottom" constant="1" id="WDa-is-IaJ"/>
-                                                        <constraint firstAttribute="bottom" secondItem="6Hw-LX-JoN" secondAttribute="bottom" constant="20" id="X83-96-ecm"/>
                                                         <constraint firstItem="tbJ-c3-Rso" firstAttribute="leading" secondItem="5IL-L0-Tms" secondAttribute="leading" constant="20" id="ZfB-rE-DFa"/>
-                                                        <constraint firstItem="6Hw-LX-JoN" firstAttribute="top" secondItem="5IL-L0-Tms" secondAttribute="top" constant="23" id="eYY-gA-GSh"/>
-                                                        <constraint firstItem="6Hw-LX-JoN" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="RXM-xh-jgG" secondAttribute="trailing" constant="20" id="lqk-Y8-62e"/>
+                                                        <constraint firstAttribute="bottom" secondItem="6Hw-LX-JoN" secondAttribute="bottom" id="bkJ-na-go6"/>
                                                     </constraints>
                                                 </tableViewCellContentView>
                                                 <connections>
@@ -474,7 +474,7 @@
     </scenes>
     <resources>
         <image name="chevron.backward" catalog="system" width="97" height="128"/>
-        <image name="downloads" width="64" height="64"/>
+        <image name="downloads" width="32" height="32"/>
         <image name="plus" width="256" height="256"/>
         <systemColor name="labelColor">
             <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>

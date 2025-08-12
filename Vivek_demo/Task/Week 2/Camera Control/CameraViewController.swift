@@ -13,6 +13,10 @@ enum FlashMode {
 class CameraViewController: UIViewController, GallaryViewControllerDelegate,
                             AVCaptureFileOutputRecordingDelegate {
     
+    private var appDelegate: AppDelegate {
+            return UIApplication.shared.delegate as! AppDelegate
+        }
+    
     weak var delegate: CameraViewControllerDelegate?
     var currentFlashMode: FlashMode = .on
     var imgArr: [UIImage] = []
@@ -57,6 +61,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
     var videoSegments: [URL] = []
     var didPauseDuringRecording: Bool = false
     
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         navigationController?.setNavigationBarHidden(true, animated: true)
@@ -67,14 +72,18 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
         configureSessionInputsAndOutputs()
         setupPreviewLayerDisplay()
         startRunningCaptureSession()
-        imgArr = imgArr1
-        receivedVideoURLs1 = recordedVideos1
+        imgArr = appDelegate.imgArr1
+//        receivedVideoURLs1 = recordedVideos1
     }
     
     override func didReceiveMemoryWarning() {
         super.didReceiveMemoryWarning()
         
         imgArr.removeAll()
+    }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        btnimageView.image = appDelegate.btnImageView1 ?? UIImage(named: "gallary")
     }
     
     @IBAction func btnBack(_ sender: UIButton) {
@@ -228,13 +237,14 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
             if mediaType == UTType.image.identifier {
                 if let ogImage = info[.originalImage] as? UIImage {
                     btnimageView.image = ogImage
-                    imgArr1.append(ogImage)
+                    appDelegate.imgArr1.append(ogImage)
                     UIImageWriteToSavedPhotosAlbum(ogImage, nil, nil, nil)
                 }
                 
             } else if mediaType == UTType.movie.identifier {
                 if let videoURL = info[.mediaURL] as? URL {
-                    recordedVideos.append(videoURL)
+//                    recordedVideos.append(videoURL)
+                    appDelegate.recordedVideos1.append(videoURL)
                     print("Video URL = ",videoURL)
                     UISaveVideoAtPathToSavedPhotosAlbum(videoURL.path, nil,nil, nil)
                 }
@@ -272,7 +282,8 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
             
                     
             defaultCamera = true
-            photoTappedImage.setImage(UIImage(named: "button"), for: .normal)
+            photoTappedImage.setImage(UIImage(named: "redCircle"), for: .normal)
+        photoTappedImage.tintColor = .white
             btnPhoto.tintColor = .yellow
             btnVideo.tintColor = .white
             btnTap = true
@@ -286,6 +297,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
         print("btnVideo tapped")
             if btnTap {
                 photoTappedImage.setImage(UIImage(named: "redCircle"), for: .normal)
+                photoTappedImage.tintColor = .red
                 btnVideo.tintColor = .yellow
                 btnPhoto.tintColor = .white
                 btnTap = false
@@ -571,7 +583,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
     func didSaveImage(_ image: UIImage) {
         btnimageView.image = image
         imgArr.append(image)
-        imgArr1 = imgArr
+        appDelegate.imgArr1 = imgArr
     }
     func normalizedRotatedImage(_ image: UIImage) -> UIImage {
         guard let cgImage = image.cgImage else { return image }
@@ -829,8 +841,9 @@ extension CameraViewController: AVCapturePhotoCaptureDelegate {
         UIImageWriteToSavedPhotosAlbum(finalImage, nil, nil, nil)
         print("Photo captured successfully and saved to album!")
 
-        btnimageView.image = finalImage
-        imgArr1.append(finalImage)
+        appDelegate.btnImageView1 = finalImage
+        btnimageView.image = appDelegate.btnImageView1
+        appDelegate.imgArr1.append(finalImage)
     }
     
     func fileOutput(_ output: AVCaptureFileOutput, didFinishRecordingTo
@@ -871,6 +884,7 @@ extension CameraViewController: AVCapturePhotoCaptureDelegate {
                     self.present(alert, animated: true, completion: nil)
                 }
             }
+            
             
             if let index = videoSegments.firstIndex(of: outputFileURL) {
                 videoSegments.remove(at: index)
@@ -1092,7 +1106,9 @@ extension CameraViewController {
                     case .completed:
                         print("Video merging completed successfully! Saved to: \(outputURL.path)")
                         self.recordedVideos.append(outputURL)
-                        recordedVideos1 = self.recordedVideos
+//                        recordedVideos1 = self.recordedVideos
+                        self.appDelegate.recordedVideos1.append(outputURL)
+                        print("Video recorded successfully and saved to global array: \(outputURL)")
                         UISaveVideoAtPathToSavedPhotosAlbum(outputURL.path, nil,nil, nil)
                         self.cleanupTemporaryFiles()
                         
@@ -1100,7 +1116,7 @@ extension CameraViewController {
                             if let videoCollectionVC =
                                 self.storyboard?.instantiateViewController(withIdentifier:"PhotoCollectionViewController") as?
                                 PhotoCollectionViewController {
-                                videoCollectionVC.receivedVideoURLs = recordedVideos1
+                                videoCollectionVC.receivedVideoURLs = self.appDelegate.recordedVideos1
 //                                receivedVideoURLs1 = videoCollectionVC.receivedVideoURLs
                                 
                             } else {
@@ -1146,10 +1162,10 @@ extension CameraViewController: UIImagePickerControllerDelegate,
     @objc func openGallary(tapgestureRecognizer: UITapGestureRecognizer) {
             if let photoCollectionVC = storyboard?.instantiateViewController(withIdentifier:"PhotoCollectionViewController") as? PhotoCollectionViewController {
 
-                photoCollectionVC.receivedImages = imgArr1
+                photoCollectionVC.receivedImages = appDelegate.imgArr1
                 photoCollectionVC.receivedVideoURLs = self.recordedVideos
 
-                if !imgArr1.isEmpty {
+                if !appDelegate.imgArr1.isEmpty {
                     photoCollectionVC.currentMediaType = .photos
                 } else if !self.recordedVideos.isEmpty {
                     photoCollectionVC.currentMediaType = .videos

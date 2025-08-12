@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import IQKeyboardManagerSwift
 
 class DelegateViewController: UIViewController, dataPass,UITextFieldDelegate {
     
@@ -23,7 +24,16 @@ class DelegateViewController: UIViewController, dataPass,UITextFieldDelegate {
         lblContactNo.delegate = self
         
     }
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        IQKeyboardManager.shared.resignFirstResponder() // Keyboard hide kare
+        IQKeyboardManager.shared.isEnabled = false
+    }
     
+    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
+            IQKeyboardManager.shared.isEnabled = true       // Enable wapas
+            return true
+        }
     @IBAction func btnBack(_ sender: UIButton) {
         self.navigationController?.popViewController(animated: true)
     }

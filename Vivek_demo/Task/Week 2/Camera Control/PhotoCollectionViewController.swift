@@ -7,25 +7,29 @@ public enum MediaType {
     case videos
 }
 
-
-
 class PhotoCollectionViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate {
 
+    // MARK: - Global Variables (from AppDelegate)
+    private var appDelegate: AppDelegate {
+        return UIApplication.shared.delegate as! AppDelegate
+    }
+
+    // MARK: - Outlets
     @IBOutlet weak var containerView: UIView!
     @IBOutlet weak var videosButton: UIButton!
     @IBOutlet weak var photosButton: UIButton!
     @IBOutlet weak var collectionView: UICollectionView!
 
+    // MARK: - Properties
     var receivedImages: [UIImage] = []
     var receivedVideoURLs: [URL] = []
     let label = UILabel()
 
     public var currentMediaType: MediaType = .photos
     private var videoContentVC: VideoCollectionViewController?
-    
     private var currentEmbeddedChildVC: UIViewController?
 
-
+    // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -33,26 +37,35 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
         collectionView.dataSource = self
         collectionView.translatesAutoresizingMaskIntoConstraints = false
 
-            NSLayoutConstraint.activate([
-                collectionView.topAnchor.constraint(equalTo: containerView.topAnchor),
-                collectionView.bottomAnchor.constraint(equalTo: containerView.bottomAnchor),
-                collectionView.leadingAnchor.constraint(equalTo: containerView.leadingAnchor),
-                collectionView.trailingAnchor.constraint(equalTo: containerView.trailingAnchor)
-            ])
+        NSLayoutConstraint.activate([
+            collectionView.topAnchor.constraint(equalTo: containerView.topAnchor),
+            collectionView.bottomAnchor.constraint(equalTo: containerView.bottomAnchor),
+            collectionView.leadingAnchor.constraint(equalTo: containerView.leadingAnchor),
+            collectionView.trailingAnchor.constraint(equalTo: containerView.trailingAnchor)
+        ])
 
         navigationItem.setHidesBackButton(true, animated: true)
         
         if let layout = collectionView.collectionViewLayout as? UICollectionViewFlowLayout {
             layout.estimatedItemSize = .zero
         }
+        
         videoContentVC = storyboard?.instantiateViewController(withIdentifier: "VideoCollectionViewController") as? VideoCollectionViewController
-
-        receivedVideoURLs1 = receivedVideoURLs
+        
+        // Initial data load from AppDelegate
+        receivedImages = appDelegate.imgArr1
+        receivedVideoURLs = appDelegate.recordedVideos1
+        
         updateUIForMediaType(.photos)
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        
+        // Reload data from AppDelegate every time the view appears to get the latest videos/images
+        receivedImages = appDelegate.imgArr1
+        receivedVideoURLs = appDelegate.recordedVideos1
+        
         updateUIForMediaType(currentMediaType)
         
         currentEmbeddedChildVC?.beginAppearanceTransition(true, animated: animated)
@@ -65,7 +78,7 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
         currentEmbeddedChildVC?.endAppearanceTransition()
     }
 
-
+    // MARK: - Actions
     @IBAction func photosButtonTapped(_ sender: UIButton) {
         currentMediaType = .photos
         updateUIForMediaType(currentMediaType)
@@ -83,13 +96,9 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
         }
         
         collectionView.isHidden = true
-
-        guard let videoVC = videoContentVC else {
-            print("Error: VideoCollectionViewController could not be instantiated.")
-            return
-        }
-                videoVC.videoURLs = receivedVideoURLs1
-//                videoURLs1 = videoVC.videoURLs
+        
+        // Fetch the latest videos from the app delegate
+        receivedVideoURLs = appDelegate.recordedVideos1
         
         if receivedVideoURLs.isEmpty {
             label.isHidden = false
@@ -112,6 +121,13 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
             return
         }
 
+        guard let videoVC = videoContentVC else {
+            print("Error: VideoCollectionViewController could not be instantiated.")
+            return
+        }
+        
+        // Pass the videos from the updated `receivedVideoURLs` to the child view controller
+        videoVC.videoURLs = receivedVideoURLs
 
         addChild(videoVC)
         videoVC.view.translatesAutoresizingMaskIntoConstraints = false
@@ -127,9 +143,9 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
         videoVC.didMove(toParent: self)
         currentEmbeddedChildVC = videoVC
         
+        // Ensure the video collection view reloads its data
         videoVC.collectionView.reloadData()
     }
-
 
     func updateUIForMediaType(_ type: MediaType) {
         photosButton.setTitleColor(type == .photos ? .blue : .gray, for: .normal)
@@ -151,8 +167,7 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
         }
     }
 
-
-
+    // MARK: - UICollectionViewDataSource
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         return receivedImages.count
     }
@@ -174,30 +189,10 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
         self.navigationController?.pushViewController(openPhoto, animated: true)
     }
 
-    @IBAction func btnCancel(_ sender: UIBarButtonItem) {
+    @IBAction func btnCancel(_ sender: UIButton) {
         self.navigationController?.popViewController(animated: true)
     }
 }
-
-extension PhotoCollectionViewController: CameraViewControllerDelegate {
-    func cameraViewController(_ controller: CameraViewController, didFinishCapturingImages images: [UIImage]) {
-        self.receivedImages = images
-        DispatchQueue.main.async {
-            self.currentMediaType = .photos
-            self.updateUIForMediaType(self.currentMediaType)
-        }
-    }
-
-
-    func cameraViewController(_ controller: CameraViewController, didFinishRecordingVideos videoURLs: [URL]) {
-        self.receivedVideoURLs = videoURLs
-        DispatchQueue.main.async {
-            self.currentMediaType = .videos
-            self.updateUIForMediaType(self.currentMediaType)
-        }
-    }
-}
-
 
 extension PhotoCollectionViewController: UICollectionViewDelegateFlowLayout {
     func collectionView(_ collectionView: UICollectionView,

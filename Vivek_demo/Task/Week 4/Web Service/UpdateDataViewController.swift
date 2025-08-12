@@ -1,4 +1,5 @@
 import UIKit
+import IQKeyboardManagerSwift
 
 protocol UpdateDataProvider{
     func dataUpdate()
@@ -52,6 +53,8 @@ class UpdateDataViewController: UIViewController, UITextFieldDelegate, UIImagePi
         picker.delegate = self
         picker.sourceType = .savedPhotosAlbum
         self.present(picker, animated: true)
+        IQKeyboardManager.shared.resignFirstResponder() // Keyboard hide kare
+        IQKeyboardManager.shared.isEnabled = false
     }
 
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
@@ -77,12 +80,15 @@ class UpdateDataViewController: UIViewController, UITextFieldDelegate, UIImagePi
         }
     }
 
+    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
+            IQKeyboardManager.shared.isEnabled = true       // Enable wapas
+            return true
+        }
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         textField.resignFirstResponder()
         return true
     }
     func updateData() {
-        
         
         guard let updatedName = txtName.text,
               let updatedEmail = txtEmail.text else {
@@ -96,7 +102,7 @@ class UpdateDataViewController: UIViewController, UITextFieldDelegate, UIImagePi
         }
 
         let boundary = "Boundary-\(UUID().uuidString)"
-        guard let url = URL(string: "http://192.168.1.19/blog/api/edit_user_details") else { return }
+        guard let url = URL(string: "http://192.168.29.41/blog/api/edit_user_details") else { return }
 
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
@@ -161,12 +167,12 @@ class UpdateDataViewController: UIViewController, UITextFieldDelegate, UIImagePi
 
     func checkEmpty() -> Bool {
         if txtName.text?.isEmpty == true {
-            showAlert(title: "Alert!", message: "Name field is empty")
+            showAlert(title: "Alert!", message: "Please enter your name")
             return true
         }
 
         if txtEmail.text?.isEmpty == true {
-            showAlert(title: "Alert!", message: "Email field is empty")
+            showAlert(title: "Alert!", message: "Please enter your email")
             return true
         }
 

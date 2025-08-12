@@ -9,6 +9,9 @@ import UIKit
 
 class ImageOpenViewController: UIViewController,UICollectionViewDelegate,UICollectionViewDataSource {
 
+    private var appDelegate: AppDelegate {
+            return UIApplication.shared.delegate as! AppDelegate
+        }
     @IBOutlet weak var collectionView: UICollectionView!
     var imageArr : [UIImage] = []
     var selectedImage : UIImage?
@@ -34,14 +37,14 @@ class ImageOpenViewController: UIViewController,UICollectionViewDelegate,UIColle
         }
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         print(imageArr.count)
-        return imgArr1.count
+        return appDelegate.imgArr1.count
         
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath) as! ImageScrollCollectionViewCell
         
-        cell.imageView.image = imgArr1[indexPath.row]
+        cell.imageView.image = appDelegate.imgArr1[indexPath.row]
         
         return cell
     }

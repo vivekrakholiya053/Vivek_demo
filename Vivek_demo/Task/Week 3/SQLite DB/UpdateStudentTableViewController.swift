@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import IQKeyboardManagerSwift
 
 class UpdateStudentTableViewController: UIViewController,UIImagePickerControllerDelegate & UINavigationControllerDelegate,UITextFieldDelegate  {
 
@@ -41,7 +42,10 @@ class UpdateStudentTableViewController: UIViewController,UIImagePickerController
         self.navigationController?.popViewController(animated: true)
     }
     
- 
+    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
+            IQKeyboardManager.shared.isEnabled = true       // Enable wapas
+            return true
+        }
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         textField.resignFirstResponder()
         return true
@@ -54,6 +58,8 @@ class UpdateStudentTableViewController: UIViewController,UIImagePickerController
         picker.delegate = self
         picker.sourceType = .photoLibrary
         self.present(picker, animated: true)
+        IQKeyboardManager.shared.resignFirstResponder() // Keyboard hide kare
+        IQKeyboardManager.shared.isEnabled = false
     }
     
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {

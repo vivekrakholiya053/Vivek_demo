@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import IQKeyboardManagerSwift
 
 
 class RegistrationViewController: UIViewController,UITextFieldDelegate, UIImagePickerControllerDelegate & UINavigationControllerDelegate {
@@ -29,15 +30,16 @@ class RegistrationViewController: UIViewController,UITextFieldDelegate, UIImageP
         imgView.layer.cornerRadius = imgView.frame.size.width / 2
         imgView.clipsToBounds = true
         
-        navigationController?.setNavigationBarHidden(true, animated: true)
-
-        
+        navigationController?.setNavigationBarHidden(true, animated: true)        
     }
 
     @IBAction func btnBack(_ sender: UIButton) {
         self.navigationController?.popViewController(animated: true)
     }
-    
+    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
+            IQKeyboardManager.shared.isEnabled = true       // Enable wapas
+            return true
+        }
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         textField.resignFirstResponder()
         return true
@@ -61,6 +63,8 @@ class RegistrationViewController: UIViewController,UITextFieldDelegate, UIImageP
         picker.delegate = self
         picker.sourceType = .photoLibrary
         self.present(picker, animated: true)
+        IQKeyboardManager.shared.resignFirstResponder() // Keyboard hide kare
+        IQKeyboardManager.shared.isEnabled = false
     }
     
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {

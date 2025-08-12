@@ -33,7 +33,7 @@ class APIViewController: UIViewController {
         
         activityIndicator.startAnimating()
         
-        guard let url = URL(string: "http://192.168.1.19/blog/api/get_user_list") else {
+        guard let url = URL(string: "http://192.168.29.41/blog/api/get_user_list") else {
             print("Invalid URL")
             activityIndicator.stopAnimating()
             return
@@ -73,7 +73,7 @@ class APIViewController: UIViewController {
     
     func deleteData(id:Int,completion:@escaping () ->())
     {
-        let url = URL(string: "http://192.168.1.19/blog/api/delete_user")
+        let url = URL(string: "http://192.168.29.41/blog/api/delete_user")
         var request = URLRequest(url: url!)
         
         request.httpMethod = "POST"
@@ -117,7 +117,7 @@ extension APIViewController:UITableViewDelegate,UITableViewDataSource
         cell.lblEmail.text = std[indexPath.row].email
         cell.imgView.kf.setImage(with:URL(string: std[indexPath.row].profile_pic))
 
-
+        cell.selectionStyle = .none
         return cell
     }
     

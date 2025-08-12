@@ -66,7 +66,7 @@ extension SQliteViewController:UITableViewDelegate,UITableViewDataSource
            } else {
                cell.imgView?.image = UIImage(systemName: "person.circle") 
            }
-           
+        cell.selectionStyle = .none
         return cell
     }
     
@@ -85,7 +85,6 @@ extension SQliteViewController:UITableViewDelegate,UITableViewDataSource
         let email = students[indexPath.row].email
         let profile = students[indexPath.row].image
         
-
         let updateVC = self.storyboard?.instantiateViewController(withIdentifier: "UpdateStudentTableViewController") as! UpdateStudentTableViewController
         updateVC.id = students[indexPath.row].id
         updateVC.name = name

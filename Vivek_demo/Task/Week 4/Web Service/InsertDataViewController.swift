@@ -1,4 +1,5 @@
 import UIKit
+import IQKeyboardManagerSwift
 
 protocol InsertDataProvider{
     func dataInsert()
@@ -18,7 +19,6 @@ class InsertDataViewController: UIViewController, UIImagePickerControllerDelegat
         imgView.layer.cornerRadius = imgView.frame.size.width / 2
         imgView.clipsToBounds = true
         imgView.isUserInteractionEnabled = true
-        imgView.image = UIImage(systemName: "person")
 
         txtName.delegate = self
         txtEmail.delegate = self
@@ -27,7 +27,6 @@ class InsertDataViewController: UIViewController, UIImagePickerControllerDelegat
         let gesture = UITapGestureRecognizer(target: self, action: #selector(openGallery))
         imgView.addGestureRecognizer(gesture)
     }
-
     @IBAction func btnBack(_ sender: UIButton) {
         self.navigationController?.popViewController(animated: true)
     }
@@ -46,6 +45,8 @@ class InsertDataViewController: UIViewController, UIImagePickerControllerDelegat
         picker.delegate = self
         picker.sourceType = .savedPhotosAlbum
         self.present(picker, animated: true)
+        IQKeyboardManager.shared.resignFirstResponder() // Keyboard hide kare
+        IQKeyboardManager.shared.isEnabled = false
     }
 
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
@@ -54,7 +55,10 @@ class InsertDataViewController: UIViewController, UIImagePickerControllerDelegat
         }
         picker.dismiss(animated: true)
     }
-
+    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
+            IQKeyboardManager.shared.isEnabled = true       // Enable wapas
+            return true
+        }
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         textField.resignFirstResponder()
         return true
@@ -74,7 +78,7 @@ class InsertDataViewController: UIViewController, UIImagePickerControllerDelegat
             return
         }
 
-        guard let url = URL(string: "http://192.168.1.19/blog/api/add_user") else {
+        guard let url = URL(string: "http://192.168.29.41/blog/api/add_user") else {
             print("Invalid URL")
             return
         }
@@ -139,12 +143,12 @@ class InsertDataViewController: UIViewController, UIImagePickerControllerDelegat
 
     func checkEmpty() -> Bool {
         if txtName.text?.isEmpty == true {
-            showAlert(title: "Alert!", message: "Name field is empty")
+            showAlert(title: "Alert!", message: "Please enter your name")
             return true
         }
 
         if txtEmail.text?.isEmpty == true {
-            showAlert(title: "Alert!", message: "Email field is empty")
+            showAlert(title: "Alert!", message: "please enter your email")
             return true
         }
 

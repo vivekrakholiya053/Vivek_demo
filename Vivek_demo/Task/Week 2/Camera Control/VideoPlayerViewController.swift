@@ -12,6 +12,10 @@ class VideoPlayerViewController: UIViewController, UICollectionViewDelegate, UIC
     override func viewDidLoad() {
         super.viewDidLoad()
         collectionView.isPagingEnabled = true
+        
+        if let appDelegate = UIApplication.shared.delegate as? AppDelegate {
+            self.videoURLs = appDelegate.recordedVideos1
+        }
     }
 
     override func viewDidLayoutSubviews() {
