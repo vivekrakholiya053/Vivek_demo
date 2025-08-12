@@ -282,8 +282,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
             
                     
             defaultCamera = true
-            photoTappedImage.setImage(UIImage(named: "redCircle"), for: .normal)
-        photoTappedImage.tintColor = .white
+            photoTappedImage.setImage(UIImage(named: "button"), for: .normal)
             btnPhoto.tintColor = .yellow
             btnVideo.tintColor = .white
             btnTap = true
@@ -297,7 +296,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
         print("btnVideo tapped")
             if btnTap {
                 photoTappedImage.setImage(UIImage(named: "redCircle"), for: .normal)
-                photoTappedImage.tintColor = .red
+//                photoTappedImage.tintColor = .red
                 btnVideo.tintColor = .yellow
                 btnPhoto.tintColor = .white
                 btnTap = false
@@ -1106,7 +1105,6 @@ extension CameraViewController {
                     case .completed:
                         print("Video merging completed successfully! Saved to: \(outputURL.path)")
                         self.recordedVideos.append(outputURL)
-//                        recordedVideos1 = self.recordedVideos
                         self.appDelegate.recordedVideos1.append(outputURL)
                         print("Video recorded successfully and saved to global array: \(outputURL)")
                         UISaveVideoAtPathToSavedPhotosAlbum(outputURL.path, nil,nil, nil)
@@ -1117,7 +1115,6 @@ extension CameraViewController {
                                 self.storyboard?.instantiateViewController(withIdentifier:"PhotoCollectionViewController") as?
                                 PhotoCollectionViewController {
                                 videoCollectionVC.receivedVideoURLs = self.appDelegate.recordedVideos1
-//                                receivedVideoURLs1 = videoCollectionVC.receivedVideoURLs
                                 
                             } else {
                                 print("VideoCollectionViewController not found or could not be instantiated.")

@@ -1,7 +1,6 @@
 import UIKit
 import AVFoundation
 
-// Define MediaType enum to distinguish between photos and videos
 public enum MediaType {
     case photos
     case videos
@@ -9,18 +8,15 @@ public enum MediaType {
 
 class PhotoCollectionViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate {
 
-    // MARK: - Global Variables (from AppDelegate)
     private var appDelegate: AppDelegate {
         return UIApplication.shared.delegate as! AppDelegate
     }
 
-    // MARK: - Outlets
     @IBOutlet weak var containerView: UIView!
     @IBOutlet weak var videosButton: UIButton!
     @IBOutlet weak var photosButton: UIButton!
     @IBOutlet weak var collectionView: UICollectionView!
 
-    // MARK: - Properties
     var receivedImages: [UIImage] = []
     var receivedVideoURLs: [URL] = []
     let label = UILabel()
@@ -29,7 +25,6 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
     private var videoContentVC: VideoCollectionViewController?
     private var currentEmbeddedChildVC: UIViewController?
 
-    // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -52,7 +47,6 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
         
         videoContentVC = storyboard?.instantiateViewController(withIdentifier: "VideoCollectionViewController") as? VideoCollectionViewController
         
-        // Initial data load from AppDelegate
         receivedImages = appDelegate.imgArr1
         receivedVideoURLs = appDelegate.recordedVideos1
         
@@ -62,7 +56,6 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
-        // Reload data from AppDelegate every time the view appears to get the latest videos/images
         receivedImages = appDelegate.imgArr1
         receivedVideoURLs = appDelegate.recordedVideos1
         
@@ -78,7 +71,6 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
         currentEmbeddedChildVC?.endAppearanceTransition()
     }
 
-    // MARK: - Actions
     @IBAction func photosButtonTapped(_ sender: UIButton) {
         currentMediaType = .photos
         updateUIForMediaType(currentMediaType)
@@ -97,7 +89,6 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
         
         collectionView.isHidden = true
         
-        // Fetch the latest videos from the app delegate
         receivedVideoURLs = appDelegate.recordedVideos1
         
         if receivedVideoURLs.isEmpty {
@@ -126,7 +117,6 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
             return
         }
         
-        // Pass the videos from the updated `receivedVideoURLs` to the child view controller
         videoVC.videoURLs = receivedVideoURLs
 
         addChild(videoVC)
@@ -143,7 +133,6 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
         videoVC.didMove(toParent: self)
         currentEmbeddedChildVC = videoVC
         
-        // Ensure the video collection view reloads its data
         videoVC.collectionView.reloadData()
     }
 
@@ -167,7 +156,6 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
         }
     }
 
-    // MARK: - UICollectionViewDataSource
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         return receivedImages.count
     }
