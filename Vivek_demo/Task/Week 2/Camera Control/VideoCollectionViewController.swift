@@ -5,6 +5,10 @@ import AVKit
 
 class VideoCollectionViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout {
 
+    private var appDelegate: AppDelegate {
+            return UIApplication.shared.delegate as! AppDelegate
+        }
+    
     @IBOutlet weak var collectionView: UICollectionView!
     var videoURLs: [URL] = []
     var receivedImages = [UIImage]()
@@ -35,6 +39,7 @@ class VideoCollectionViewController: UIViewController, UICollectionViewDataSourc
                 if let thumbnail = self.generateThumbnail(for: videoURL) {
                     DispatchQueue.main.async {
                         cell.imageView.image = thumbnail
+                        self.appDelegate.btnImageView1 = thumbnail
                         
                         if indexPath.row == videoURLs1.count - 1 {
                             self.onThumbnailsLoaded?()

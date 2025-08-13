@@ -73,7 +73,7 @@ public class GlobalData{
             toastLabel.alpha = 1.0
             toastLabel.layer.cornerRadius = 10;
             toastLabel.clipsToBounds  =  true
-            UIView.animate(withDuration: 3.0, delay: 0.1, options: UIView.AnimationOptions.curveEaseOut, animations: {
+            UIView.animate(withDuration: 5.0, delay: 0.1, options: UIView.AnimationOptions.curveEaseOut, animations: {
                 toastLabel.alpha = 0.0
                 
             })

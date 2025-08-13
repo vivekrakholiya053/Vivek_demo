@@ -236,7 +236,8 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
         if let mediaType = info[.mediaType] as? String {
             if mediaType == UTType.image.identifier {
                 if let ogImage = info[.originalImage] as? UIImage {
-                    btnimageView.image = ogImage
+                    appDelegate.btnImageView1 = ogImage
+                    btnimageView.image = appDelegate.btnImageView1
                     appDelegate.imgArr1.append(ogImage)
                     UIImageWriteToSavedPhotosAlbum(ogImage, nil, nil, nil)
                 }
@@ -282,7 +283,8 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
             
                     
             defaultCamera = true
-            photoTappedImage.setImage(UIImage(named: "button"), for: .normal)
+            photoTappedImage.setImage(UIImage(systemName: "circle.inset.filled"), for: .normal)
+            photoTappedImage.tintColor = .white
             btnPhoto.tintColor = .yellow
             btnVideo.tintColor = .white
             btnTap = true
@@ -295,8 +297,8 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
     @IBAction func btnVideoTapped(_ sender: UIButton) {
         print("btnVideo tapped")
             if btnTap {
-                photoTappedImage.setImage(UIImage(named: "redCircle"), for: .normal)
-//                photoTappedImage.tintColor = .red
+                photoTappedImage.setImage(UIImage(systemName: "circle.fill"), for: .normal)
+                photoTappedImage.tintColor = .red
                 btnVideo.tintColor = .yellow
                 btnPhoto.tintColor = .white
                 btnTap = false
@@ -377,7 +379,7 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
                     }
                 }
                 
-                photoTappedImage.setImage(UIImage(named: "stop"), for: .normal)
+                photoTappedImage.setImage(UIImage(systemName: "stop.circle"), for: .normal)
                 lblTimer.isHidden = false
                 
                 let formatter = DateFormatter()
@@ -400,7 +402,8 @@ class CameraViewController: UIViewController, GallaryViewControllerDelegate,
             } else {
                 print("Recording stop initiated from main button.")
                 movieOutput?.stopRecording()
-                photoTappedImage.setImage(UIImage(named: "redCircle"), for: .normal)
+                photoTappedImage.setImage(UIImage(systemName: "circle.fill"), for: .normal)
+                photoTappedImage.tintColor = .red
                 isRecording = false
                 isPaused = false
                 stopTimer()
@@ -1110,7 +1113,7 @@ extension CameraViewController {
                         UISaveVideoAtPathToSavedPhotosAlbum(outputURL.path, nil,nil, nil)
                         self.cleanupTemporaryFiles()
                         
-                       
+                        GlobalData.toastView(messsage: "Video Successfully Captured..!", view: self.view)
                             if let videoCollectionVC =
                                 self.storyboard?.instantiateViewController(withIdentifier:"PhotoCollectionViewController") as?
                                 PhotoCollectionViewController {

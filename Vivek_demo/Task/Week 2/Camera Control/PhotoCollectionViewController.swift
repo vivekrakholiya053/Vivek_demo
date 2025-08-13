@@ -57,6 +57,26 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
         super.viewWillAppear(animated)
         
         receivedImages = appDelegate.imgArr1
+        if receivedImages.isEmpty {
+            label.isHidden = false
+            label.text = "No photos captured..!"
+            label.textColor = .black
+            label.textAlignment = .center
+            label.font = UIFont.systemFont(ofSize: 18, weight: .medium)
+            label.numberOfLines = 0
+            label.translatesAutoresizingMaskIntoConstraints = false
+            
+            containerView.addSubview(label)
+            
+            NSLayoutConstraint.activate([
+                label.centerXAnchor.constraint(equalTo: containerView.centerXAnchor),
+                label.centerYAnchor.constraint(equalTo: containerView.centerYAnchor),
+                label.leadingAnchor.constraint(greaterThanOrEqualTo: containerView.leadingAnchor, constant: 20),
+                label.trailingAnchor.constraint(lessThanOrEqualTo: containerView.trailingAnchor, constant: -20)
+            ])
+            
+            return
+        }
         receivedVideoURLs = appDelegate.recordedVideos1
         
         updateUIForMediaType(currentMediaType)
@@ -71,10 +91,32 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
         currentEmbeddedChildVC?.endAppearanceTransition()
     }
 
+    
     @IBAction func photosButtonTapped(_ sender: UIButton) {
         currentMediaType = .photos
         updateUIForMediaType(currentMediaType)
         label.isHidden = true
+        
+        if receivedImages.isEmpty {
+            label.isHidden = false
+            label.text = "No photos captured..!"
+            label.textColor = .black
+            label.textAlignment = .center
+            label.font = UIFont.systemFont(ofSize: 18, weight: .medium)
+            label.numberOfLines = 0
+            label.translatesAutoresizingMaskIntoConstraints = false
+            
+            containerView.addSubview(label)
+            
+            NSLayoutConstraint.activate([
+                label.centerXAnchor.constraint(equalTo: containerView.centerXAnchor),
+                label.centerYAnchor.constraint(equalTo: containerView.centerYAnchor),
+                label.leadingAnchor.constraint(greaterThanOrEqualTo: containerView.leadingAnchor, constant: 20),
+                label.trailingAnchor.constraint(lessThanOrEqualTo: containerView.trailingAnchor, constant: -20)
+            ])
+            
+            return
+        }
     }
 
     @IBAction func videosButtonTapped(_ sender: UIButton) {
@@ -165,6 +207,8 @@ class PhotoCollectionViewController: UIViewController, UICollectionViewDataSourc
             fatalError("Unable to dequeue PhotoCollectionViewCell with identifier 'PhotoCell'. Check registration and Custom Class.")
         }
         cell.imageView.image = receivedImages[indexPath.row]
+        cell.layer.cornerRadius = 10
+        cell.clipsToBounds = true
         return cell
     }
 
@@ -186,25 +230,22 @@ extension PhotoCollectionViewController: UICollectionViewDelegateFlowLayout {
     func collectionView(_ collectionView: UICollectionView,
                         layout collectionViewLayout: UICollectionViewLayout,
                         sizeForItemAt indexPath: IndexPath) -> CGSize {
-
+        
         let itemsPerRow: CGFloat = 4
-        let spacing: CGFloat = 5
-        let totalSpacing = (itemsPerRow - 1) * spacing + 30
+        let spacing: CGFloat = 7
+        let totalSpacing = (itemsPerRow - 1) * spacing + 26
         let width = (collectionView.bounds.width - totalSpacing) / itemsPerRow
         return CGSize(width: width, height: width)
     }
 
+    
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
-        return 5
+        return 10
     }
-
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumInteritemSpacingForSectionAt section: Int) -> CGFloat {
-        return 0
+        return 7
     }
-
-    func collectionView(_ collectionView: UICollectionView,
-                        layout collectionViewLayout: UICollectionViewLayout,
-                        insetForSectionAt section: Int) -> UIEdgeInsets {
-        return UIEdgeInsets(top: 8, left: 15, bottom: 8, right: 15)
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, insetForSectionAt section: Int) -> UIEdgeInsets {
+        return UIEdgeInsets(top: 10, left: 10, bottom: 10, right: 10)
     }
 }
