@@ -41,6 +41,14 @@ class ViewController: UIViewController {
         self.navigationController?.pushViewController(week5VC, animated: true)
     }
     
+    
+    @IBAction func btnFirebase(_ sender: UIButton) {
+        let storyboard = UIStoryboard(name: "FirebaseViewController", bundle: nil)
+        if let apiVC = storyboard.instantiateViewController(withIdentifier: "FirebaseViewController") as? FirebaseViewController
+        {
+            self.navigationController?.pushViewController(apiVC, animated: true)
+        }
+    }
     //    override func viewWillAppear(_ animated: Bool) {
 //        super.viewWillAppear(animated)
 //        print("ViewWillAppear")

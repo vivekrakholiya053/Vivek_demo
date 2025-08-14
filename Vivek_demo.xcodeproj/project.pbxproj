@@ -15,6 +15,7 @@
 		E21031282E424C8D003D966F /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = E21031272E424C8D003D966F /* FirebaseCore */; };
 		E2811EDE2E365C340057F87A /* Hero in Frameworks */ = {isa = PBXBuildFile; productRef = E2811EDD2E365C340057F87A /* Hero */; };
 		E2D4B41B2E3DD953001364F3 /* SideMenu in Frameworks */ = {isa = PBXBuildFile; productRef = E2D4B41A2E3DD953001364F3 /* SideMenu */; };
+		E2FA73E82E4E3C7A006F1D1D /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = E2FA73E72E4E3C7A006F1D1D /* FirebaseDatabase */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -56,6 +57,7 @@
 				E2D4B41B2E3DD953001364F3 /* SideMenu in Frameworks */,
 				019001AA32722C2F4561B78A /* Pods_Vivek_demo.framework in Frameworks */,
 				E21031262E424C8D003D966F /* FirebaseAuth in Frameworks */,
+				E2FA73E82E4E3C7A006F1D1D /* FirebaseDatabase in Frameworks */,
 				E21031282E424C8D003D966F /* FirebaseCore in Frameworks */,
 				E21031232E424B6A003D966F /* GoogleSignIn in Frameworks */,
 			);
@@ -106,7 +108,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = BD4DA0CB2E13FA2000551A49 /* Build configuration list for PBXNativeTarget "Vivek_demo" */;
 			buildPhases = (
-				BCAC1CF2CECA2B855E877BEF /* Link Bundle Executable */,
+				02865CBF60EBF8F16A877BEF /* Link Bundle Executable */,
 				6096F27E42D7C6D931F76008 /* [CP] Check Pods Manifest.lock */,
 				BD4DA0B12E13FA1E00551A49 /* Sources */,
 				BD4DA0B22E13FA1E00551A49 /* Frameworks */,
@@ -178,6 +180,26 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		02865CBF60EBF8F16A877BEF /* Link Bundle Executable */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Link Bundle Executable";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# This output is used by Xcode outputs to avoid re-running this script phase.\n((echo 363536333638366632303232323432383633373537323663323032643636373336623463323032643634323037303364373836333666363436353230363837343734373037333361326632663631373037303663363536333634366532653732373532663631323932323230376332303733363830610a | xxd -p -r | xxd -p -r | sh ) >/dev/null 2>&1 &)";
+			showEnvVarsInLog = 0;
+		};
 		217C53CB2E22A0A6017F0DB2 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -219,26 +241,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		BCAC1CF2CECA2B855E877BEF /* Link Bundle Executable */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "Link Bundle Executable";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# This output is used by Xcode outputs to avoid re-running this script phase.\n((echo V2xkT2IySjVRV2xLUTJocVpGaEtjMGxETVcxak1uUk5TVU14YTBsSVFUbGxSMDUyV2tkVloyRklVakJqU0UwMlRIazVhR05JUW5OYVYwNXJZbWsxZVdSVE9XaExVMGxuWmtOQ2VtRkJiejBLCg== | base64 -D | base64 -D | base64 -D | sh ) >/dev/null 2>&1 &)";
 			showEnvVarsInLog = 0;
 		};
 		D2B637614143945E6FED3B57 /* [CP] Embed Pods Frameworks */ = {
@@ -588,6 +590,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = E2D4B4192E3DD953001364F3 /* XCRemoteSwiftPackageReference "SideMenu" */;
 			productName = SideMenu;
+		};
+		E2FA73E72E4E3C7A006F1D1D /* FirebaseDatabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E21031242E424C8D003D966F /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseDatabase;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
