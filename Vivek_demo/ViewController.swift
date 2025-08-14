@@ -41,10 +41,6 @@ class ViewController: UIViewController {
         self.navigationController?.pushViewController(week5VC, animated: true)
     }
     
-    @IBAction func week6(_ sender: UIButton) {
-        let week6VC = Week6ViewController()
-        self.navigationController?.pushViewController(week6VC, animated: true)
-    }
     //    override func viewWillAppear(_ animated: Bool) {
 //        super.viewWillAppear(animated)
 //        print("ViewWillAppear")

@@ -47,14 +47,14 @@ class CallViewController: UIViewController,UITextFieldDelegate {
         }
         if txtContactNo.text!.count < 10 {
             showAlert(title: "Alert!", message: "Please Enter 10 digit number..!")
-            return false
+            return true
         }
         if txtContactNo.text?.isValidPhone == false{
             showAlert(title: "Alert!", message: "Please Enter valid Contact no")
             return true
         }
         
-        return true
+        return false
     }
     
     func showAlert(title:String,message:String)

@@ -47,26 +47,27 @@
                                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6Hw-LX-JoN">
                                                             <rect key="frame" x="343" y="0.0" width="50" height="61"/>
                                                             <constraints>
-                                                                <constraint firstAttribute="width" constant="50" id="1n6-me-0fC"/>
-                                                                <constraint firstAttribute="height" constant="50" id="ReN-MP-xN6"/>
+                                                                <constraint firstAttribute="width" constant="50" id="Tfl-w3-9IA"/>
+                                                                <constraint firstAttribute="height" constant="50" id="mfF-VB-Da5"/>
                                                             </constraints>
+                                                            <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" title="Button"/>
-                                                            <buttonConfiguration key="configuration" style="plain" image="downloads">
+                                                            <buttonConfiguration key="configuration" style="plain" image="arrow.down" catalog="system">
                                                                 <backgroundConfiguration key="background"/>
-                                                                <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage"/>
+                                                                <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="20"/>
                                                             </buttonConfiguration>
                                                         </button>
                                                     </subviews>
                                                     <constraints>
                                                         <constraint firstItem="RXM-xh-jgG" firstAttribute="top" secondItem="5IL-L0-Tms" secondAttribute="topMargin" constant="-1" id="5yF-wW-zWF"/>
                                                         <constraint firstItem="RXM-xh-jgG" firstAttribute="top" secondItem="tbJ-c3-Rso" secondAttribute="top" id="AJ6-Hn-FxX"/>
-                                                        <constraint firstAttribute="trailing" secondItem="6Hw-LX-JoN" secondAttribute="trailing" id="Dbd-ZI-lcg"/>
                                                         <constraint firstItem="RXM-xh-jgG" firstAttribute="bottom" secondItem="tbJ-c3-Rso" secondAttribute="bottom" id="Huj-CB-mls"/>
-                                                        <constraint firstItem="6Hw-LX-JoN" firstAttribute="top" secondItem="5IL-L0-Tms" secondAttribute="top" id="OdI-nG-uYM"/>
+                                                        <constraint firstItem="6Hw-LX-JoN" firstAttribute="top" secondItem="5IL-L0-Tms" secondAttribute="top" id="OtM-Am-9l8"/>
                                                         <constraint firstItem="RXM-xh-jgG" firstAttribute="leading" secondItem="tbJ-c3-Rso" secondAttribute="trailing" constant="32" id="RcQ-fc-uTg"/>
                                                         <constraint firstAttribute="bottomMargin" secondItem="RXM-xh-jgG" secondAttribute="bottom" constant="1" id="WDa-is-IaJ"/>
                                                         <constraint firstItem="tbJ-c3-Rso" firstAttribute="leading" secondItem="5IL-L0-Tms" secondAttribute="leading" constant="20" id="ZfB-rE-DFa"/>
-                                                        <constraint firstAttribute="bottom" secondItem="6Hw-LX-JoN" secondAttribute="bottom" id="bkJ-na-go6"/>
+                                                        <constraint firstAttribute="bottom" secondItem="6Hw-LX-JoN" secondAttribute="bottom" id="sa7-Ft-Q6j"/>
+                                                        <constraint firstAttribute="trailing" secondItem="6Hw-LX-JoN" secondAttribute="trailing" id="z30-li-WX4"/>
                                                     </constraints>
                                                 </tableViewCellContentView>
                                                 <connections>
@@ -126,7 +127,7 @@
                                         </connections>
                                     </button>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="File's Record" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="n0D-Ky-khj">
-                                        <rect key="frame" x="127.33333333333331" y="10" width="138.33333333333337" height="30"/>
+                                        <rect key="frame" x="127.33333333333333" y="10" width="138.33333333333337" height="30"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="25"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
@@ -164,7 +165,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="19" y="-35"/>
+            <point key="canvasLocation" x="17.557251908396946" y="-35.211267605633807"/>
         </scene>
         <!--Update File View Controller-->
         <scene sceneID="ldA-Ot-253">
@@ -349,7 +350,7 @@
                                         </connections>
                                     </button>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Add new File" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Kw7-sC-pm5">
-                                        <rect key="frame" x="127.66666666666669" y="10" width="137.66666666666663" height="30"/>
+                                        <rect key="frame" x="127.66666666666667" y="10" width="137.66666666666663" height="30"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="25"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
@@ -473,8 +474,8 @@
         </scene>
     </scenes>
     <resources>
+        <image name="arrow.down" catalog="system" width="118" height="128"/>
         <image name="chevron.backward" catalog="system" width="97" height="128"/>
-        <image name="downloads" width="64" height="64"/>
         <image name="plus" width="256" height="256"/>
         <systemColor name="labelColor">
             <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
