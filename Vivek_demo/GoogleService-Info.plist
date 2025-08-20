@@ -3,21 +3,21 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>425401439627-kpgl1bjl5r339hio6gks5buf3v0cidhr.apps.googleusercontent.com</string>
+	<string>651648912729-vvoe53gr0vhfo0nqk9cruejinm5p7snr.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.425401439627-kpgl1bjl5r339hio6gks5buf3v0cidhr</string>
+	<string>com.googleusercontent.apps.651648912729-vvoe53gr0vhfo0nqk9cruejinm5p7snr</string>
 	<key>API_KEY</key>
-	<string>AIzaSyCOICk7zhq3tpqVOfZCWpkSW6G6vXszyUw</string>
+	<string>AIzaSyBhzHnF_SiamZToESjnseMR26v2Utnjpxc</string>
 	<key>GCM_SENDER_ID</key>
-	<string>425401439627</string>
+	<string>651648912729</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
 	<string>com.app.kardder</string>
 	<key>PROJECT_ID</key>
-	<string>firstapp-2778a</string>
+	<string>firstapp-4ffba</string>
 	<key>STORAGE_BUCKET</key>
-	<string>firstapp-2778a.firebasestorage.app</string>
+	<string>firstapp-4ffba.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -29,8 +29,8 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:425401439627:ios:6020f468265201e4bd8b8e</string>
+	<string>1:651648912729:ios:7a93b0085735255b3b9048</string>
 	<key>DATABASE_URL</key>
-	<string>https://firstapp-2778a-default-rtdb.firebaseio.com</string>
+	<string>https://firstapp-4ffba-default-rtdb.firebaseio.com</string>
 </dict>
 </plist>

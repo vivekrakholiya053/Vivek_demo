@@ -49,6 +49,16 @@ class ViewController: UIViewController {
             self.navigationController?.pushViewController(apiVC, animated: true)
         }
     }
+    
+    
+    @IBAction func btnLocalization(_ sender: UIButton) {
+        let storyboard = UIStoryboard(name: "localizationViewController", bundle: nil)
+        if let apiVC = storyboard.instantiateViewController(withIdentifier: "localizationViewController") as? localizationViewController
+        {
+            self.navigationController?.pushViewController(apiVC, animated: true)
+        }
+    }
+    
     //    override func viewWillAppear(_ animated: Bool) {
 //        super.viewWillAppear(animated)
 //        print("ViewWillAppear")

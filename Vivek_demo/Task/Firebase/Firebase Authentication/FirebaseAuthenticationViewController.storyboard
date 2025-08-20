@@ -10,10 +10,10 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--Firebase View Controller-->
+        <!--Firebase Authentication View Controller-->
         <scene sceneID="s0d-6b-0kx">
             <objects>
-                <viewController storyboardIdentifier="FirebaseViewController" id="Y6W-OH-hqX" customClass="FirebaseViewController" customModule="Vivek_demo" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="FirebaseAuthenticationViewController" id="Y6W-OH-hqX" customClass="FirebaseAuthenticationViewController" customModule="Vivek_demo" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -59,7 +59,7 @@
                                 <rect key="frame" x="0.0" y="168" width="393" height="684"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Sxh-cf-o7p">
-                                        <rect key="frame" x="0.0" y="0.0" width="393" height="684"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="480"/>
                                         <subviews>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Email" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ejb-yp-dYB">
                                                 <rect key="frame" x="10" y="10" width="373" height="40"/>
@@ -137,7 +137,7 @@
                                             <constraint firstItem="jrg-Gc-A1F" firstAttribute="top" secondItem="2c3-og-k5m" secondAttribute="bottom" constant="15" id="7Wo-OI-xgM"/>
                                             <constraint firstItem="ejb-yp-dYB" firstAttribute="leading" secondItem="Sxh-cf-o7p" secondAttribute="leading" constant="10" id="EuK-1t-z0O"/>
                                             <constraint firstItem="xtu-Qt-SeD" firstAttribute="top" secondItem="7AC-1Y-fzd" secondAttribute="bottom" constant="20" id="GtG-Dy-pou"/>
-                                            <constraint firstAttribute="height" constant="684" id="Kra-ds-vLM"/>
+                                            <constraint firstAttribute="height" constant="480" id="Kra-ds-vLM"/>
                                             <constraint firstItem="ple-ku-kL8" firstAttribute="trailing" secondItem="2c3-og-k5m" secondAttribute="trailing" id="R4P-WP-iWU"/>
                                             <constraint firstAttribute="trailing" secondItem="0z1-Gj-qbn" secondAttribute="trailing" constant="10" id="Sv2-Ks-4Yt"/>
                                             <constraint firstItem="2c3-og-k5m" firstAttribute="leading" secondItem="Sxh-cf-o7p" secondAttribute="leading" constant="10" id="TPE-jy-bFy"/>

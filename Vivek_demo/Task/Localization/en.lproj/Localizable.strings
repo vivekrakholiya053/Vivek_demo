@@ -1,0 +1,10 @@
+/* 
+  Localizable.strings
+  Vivek_demo
+
+  Created by Rakholiya vivek on 19/08/25.
+  
+*/
+
+"FirstNameKey" = "FirstName";
+"lastNameKey" = "LastName";

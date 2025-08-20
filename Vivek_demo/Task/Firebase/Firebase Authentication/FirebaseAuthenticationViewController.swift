@@ -8,7 +8,7 @@
 import UIKit
 import FirebaseAuth
 
-class FirebaseViewController: UIViewController {
+class FirebaseAuthenticationViewController: UIViewController {
     
     
     @IBOutlet weak var txtPassword: UITextField!
@@ -80,6 +80,5 @@ class FirebaseViewController: UIViewController {
                 print("Email is not registered!")
             }
         }
- 
     }
 }

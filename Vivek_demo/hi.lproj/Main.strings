@@ -1,0 +1,78 @@
+
+/* Class = "UIButton"; configuration.title = "Week 10"; ObjectID = "2EE-rL-rjI"; */
+"2EE-rL-rjI.configuration.title" = "Week 10";
+
+/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "2EE-rL-rjI"; */
+"2EE-rL-rjI.normalTitle" = "Button";
+
+/* Class = "UILabel"; text = "Welcome"; ObjectID = "3RE-9S-PiQ"; */
+"3RE-9S-PiQ.text" = "Welcome";
+
+/* Class = "UIButton"; configuration.title = "Localization"; ObjectID = "7Ei-Rs-Cs7"; */
+"7Ei-Rs-Cs7.configuration.title" = "Localization";
+
+/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "7Ei-Rs-Cs7"; */
+"7Ei-Rs-Cs7.normalTitle" = "Button";
+
+/* Class = "UIButton"; configuration.title = "Week 2"; ObjectID = "Dql-Kt-Mg9"; */
+"Dql-Kt-Mg9.configuration.title" = "Week 2";
+
+/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "Dql-Kt-Mg9"; */
+"Dql-Kt-Mg9.normalTitle" = "Button";
+
+/* Class = "UIButton"; configuration.title = "Week 12"; ObjectID = "GFA-Ap-x77"; */
+"GFA-Ap-x77.configuration.title" = "Week 12";
+
+/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "GFA-Ap-x77"; */
+"GFA-Ap-x77.normalTitle" = "Button";
+
+/* Class = "UIButton"; configuration.title = "Week 11"; ObjectID = "Vgi-fA-IBR"; */
+"Vgi-fA-IBR.configuration.title" = "Week 11";
+
+/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "Vgi-fA-IBR"; */
+"Vgi-fA-IBR.normalTitle" = "Button";
+
+/* Class = "UIButton"; configuration.title = "Week 9"; ObjectID = "ZCt-9V-44V"; */
+"ZCt-9V-44V.configuration.title" = "Week 9";
+
+/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "ZCt-9V-44V"; */
+"ZCt-9V-44V.normalTitle" = "Button";
+
+/* Class = "UIButton"; configuration.title = "Firebase Authentication"; ObjectID = "eJK-5m-6xV"; */
+"eJK-5m-6xV.configuration.title" = "Firebase Authentication";
+
+/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "eJK-5m-6xV"; */
+"eJK-5m-6xV.normalTitle" = "Button";
+
+/* Class = "UILabel"; text = "Demo Application"; ObjectID = "kHb-Dn-kRU"; */
+"kHb-Dn-kRU.text" = "Demo Application";
+
+/* Class = "UIButton"; configuration.title = "Week 3"; ObjectID = "lSV-zL-0ik"; */
+"lSV-zL-0ik.configuration.title" = "Week 3";
+
+/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "lSV-zL-0ik"; */
+"lSV-zL-0ik.normalTitle" = "Button";
+
+/* Class = "UIButton"; configuration.title = "Week 5"; ObjectID = "oy5-Q3-MCI"; */
+"oy5-Q3-MCI.configuration.title" = "Week 5";
+
+/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "oy5-Q3-MCI"; */
+"oy5-Q3-MCI.normalTitle" = "Button";
+
+/* Class = "UIButton"; configuration.title = "Week 1"; ObjectID = "oyX-py-Id5"; */
+"oyX-py-Id5.configuration.title" = "Week 1";
+
+/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "oyX-py-Id5"; */
+"oyX-py-Id5.normalTitle" = "Button";
+
+/* Class = "UIButton"; configuration.title = "Week 8"; ObjectID = "rA3-Rr-gGY"; */
+"rA3-Rr-gGY.configuration.title" = "Week 8";
+
+/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "rA3-Rr-gGY"; */
+"rA3-Rr-gGY.normalTitle" = "Button";
+
+/* Class = "UIButton"; configuration.title = "Week 4"; ObjectID = "vtd-Ea-e27"; */
+"vtd-Ea-e27.configuration.title" = "Week 4";
+
+/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "vtd-Ea-e27"; */
+"vtd-Ea-e27.normalTitle" = "Button";

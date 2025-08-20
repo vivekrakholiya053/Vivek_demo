@@ -134,13 +134,16 @@
                                                             <constraint firstAttribute="height" constant="50" id="Lkx-wv-2py"/>
                                                         </constraints>
                                                         <state key="normal" title="Button"/>
-                                                        <buttonConfiguration key="configuration" style="plain" title="Week 7" cornerStyle="medium">
+                                                        <buttonConfiguration key="configuration" style="plain" title="Localization" cornerStyle="medium">
                                                             <backgroundConfiguration key="background">
                                                                 <color key="backgroundColor" systemColor="systemGray5Color"/>
                                                             </backgroundConfiguration>
                                                             <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
                                                             <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                         </buttonConfiguration>
+                                                        <connections>
+                                                            <action selector="btnLocalization:" destination="BYZ-38-t0r" eventType="touchUpInside" id="2st-v3-jTk"/>
+                                                        </connections>
                                                     </button>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rA3-Rr-gGY">
                                                         <rect key="frame" x="0.0" y="420" width="373" height="50"/>

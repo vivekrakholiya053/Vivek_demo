@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Localnotification View Controller-->
+        <scene sceneID="s0d-6b-0kx">
+            <objects>
+                <viewController storyboardIdentifier="localnotificationViewController" id="Y6W-OH-hqX" customClass="localnotificationViewController" customModule="Vivek_demo" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="6Ec-da-XxW">
+                                <rect key="frame" x="0.0" y="118" width="393" height="50"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PrR-OS-S4u">
+                                        <rect key="frame" x="0.0" y="0.0" width="50" height="50"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="wR6-tt-fyY"/>
+                                            <constraint firstAttribute="width" constant="50" id="x1T-Sq-qH7"/>
+                                        </constraints>
+                                        <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain">
+                                            <imageReference key="image" image="chevron.backward" catalog="system" symbolScale="large"/>
+                                            <backgroundConfiguration key="background"/>
+                                            <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="23"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="btnBack:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="QfY-Mx-fvx"/>
+                                        </connections>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Local Notification" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="NO2-eU-tFl">
+                                        <rect key="frame" x="102.66666666666669" y="10" width="188" height="30"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <viewLayoutGuide key="safeArea" id="FaH-yl-d6R"/>
+                                <constraints>
+                                    <constraint firstItem="FaH-yl-d6R" firstAttribute="bottom" secondItem="NO2-eU-tFl" secondAttribute="bottom" constant="10" id="Mh5-Gg-1FR"/>
+                                    <constraint firstItem="PrR-OS-S4u" firstAttribute="top" secondItem="FaH-yl-d6R" secondAttribute="top" id="NOO-Se-FMt"/>
+                                    <constraint firstItem="NO2-eU-tFl" firstAttribute="top" secondItem="FaH-yl-d6R" secondAttribute="top" constant="10" id="gh6-fM-YKi"/>
+                                    <constraint firstItem="PrR-OS-S4u" firstAttribute="leading" secondItem="FaH-yl-d6R" secondAttribute="leading" id="kGf-bv-a86"/>
+                                    <constraint firstItem="NO2-eU-tFl" firstAttribute="centerX" secondItem="6Ec-da-XxW" secondAttribute="centerX" id="kwa-uP-REF"/>
+                                    <constraint firstItem="PrR-OS-S4u" firstAttribute="bottom" secondItem="FaH-yl-d6R" secondAttribute="bottom" id="qX6-Gu-y2B"/>
+                                </constraints>
+                            </view>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="z1m-lQ-akD">
+                                <rect key="frame" x="10" y="401" width="373" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="38B-bC-yGn"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="local notification"/>
+                                <connections>
+                                    <action selector="btnNotification:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="7eA-tY-Tc2"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="z1m-lQ-akD" firstAttribute="centerX" secondItem="5EZ-qb-Rvc" secondAttribute="centerX" id="8in-Dg-p8O"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="6Ec-da-XxW" secondAttribute="trailing" id="Cu6-wr-6zI"/>
+                            <constraint firstItem="z1m-lQ-akD" firstAttribute="centerY" secondItem="5EZ-qb-Rvc" secondAttribute="centerY" id="GLp-6k-cI8"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="z1m-lQ-akD" secondAttribute="trailing" constant="10" id="MBz-Nh-uu9"/>
+                            <constraint firstItem="z1m-lQ-akD" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="10" id="cum-gZ-esR"/>
+                            <constraint firstItem="6Ec-da-XxW" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" id="sWt-RM-Cfu"/>
+                            <constraint firstItem="6Ec-da-XxW" firstAttribute="leading" secondItem="5EZ-qb-Rvc" secondAttribute="leading" id="uxu-gy-7dC"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="132" y="-27"/>
+        </scene>
+        <!--Notification Page View Controller-->
+        <scene sceneID="8Ub-WI-nPe">
+            <objects>
+                <viewController storyboardIdentifier="NotificationPageViewController" id="T3l-NX-mSu" customClass="NotificationPageViewController" customModule="Vivek_demo" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="2Me-9Z-3fU">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="1hr-i4-ioD">
+                                <rect key="frame" x="0.0" y="118" width="393" height="50"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gqg-I7-Cxg">
+                                        <rect key="frame" x="0.0" y="0.0" width="50" height="50"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="G8I-cS-UkQ"/>
+                                            <constraint firstAttribute="width" constant="50" id="yhO-dx-XWv"/>
+                                        </constraints>
+                                        <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain">
+                                            <imageReference key="image" image="chevron.backward" catalog="system" symbolScale="large"/>
+                                            <backgroundConfiguration key="background"/>
+                                            <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="23"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="btnBack:" destination="T3l-NX-mSu" eventType="touchUpInside" id="gJ2-hq-sDV"/>
+                                            <action selector="btnBack:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="mnE-8s-vT7"/>
+                                        </connections>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Local Notification" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="14z-EO-nht">
+                                        <rect key="frame" x="102.66666666666669" y="10" width="188" height="30"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <viewLayoutGuide key="safeArea" id="oY4-mU-4uT"/>
+                                <constraints>
+                                    <constraint firstItem="gqg-I7-Cxg" firstAttribute="leading" secondItem="oY4-mU-4uT" secondAttribute="leading" id="KXv-KO-6gk"/>
+                                    <constraint firstItem="14z-EO-nht" firstAttribute="top" secondItem="oY4-mU-4uT" secondAttribute="top" constant="10" id="Kw9-Xg-ALO"/>
+                                    <constraint firstItem="14z-EO-nht" firstAttribute="centerX" secondItem="1hr-i4-ioD" secondAttribute="centerX" id="UMk-Bg-Fyh"/>
+                                    <constraint firstItem="oY4-mU-4uT" firstAttribute="bottom" secondItem="14z-EO-nht" secondAttribute="bottom" constant="10" id="ZEm-Pv-2tf"/>
+                                    <constraint firstItem="gqg-I7-Cxg" firstAttribute="top" secondItem="oY4-mU-4uT" secondAttribute="top" id="mLX-6b-kzw"/>
+                                    <constraint firstItem="gqg-I7-Cxg" firstAttribute="bottom" secondItem="oY4-mU-4uT" secondAttribute="bottom" id="ye1-Mr-cJg"/>
+                                </constraints>
+                            </view>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Notification Checked..!" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6lt-Jf-AQi">
+                                <rect key="frame" x="10" y="406" width="373" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="xFX-Sv-aeX"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="LIx-pM-5Yi"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="trailing" secondItem="1hr-i4-ioD" secondAttribute="trailing" id="Cm4-l8-yOn"/>
+                            <constraint firstItem="6lt-Jf-AQi" firstAttribute="leading" secondItem="LIx-pM-5Yi" secondAttribute="leading" constant="10" id="Dfd-OS-qWj"/>
+                            <constraint firstItem="6lt-Jf-AQi" firstAttribute="centerX" secondItem="2Me-9Z-3fU" secondAttribute="centerX" id="Q9v-Fg-b4C"/>
+                            <constraint firstItem="1hr-i4-ioD" firstAttribute="top" secondItem="LIx-pM-5Yi" secondAttribute="top" id="abS-1M-z2e"/>
+                            <constraint firstItem="1hr-i4-ioD" firstAttribute="leading" secondItem="LIx-pM-5Yi" secondAttribute="leading" id="amP-p7-hbG"/>
+                            <constraint firstItem="6lt-Jf-AQi" firstAttribute="centerY" secondItem="2Me-9Z-3fU" secondAttribute="centerY" id="pv8-cD-jtF"/>
+                            <constraint firstItem="LIx-pM-5Yi" firstAttribute="trailing" secondItem="6lt-Jf-AQi" secondAttribute="trailing" constant="10" id="q27-ou-KFS"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="eUx-1O-mxy" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="836" y="-27"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="chevron.backward" catalog="system" width="97" height="128"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

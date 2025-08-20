@@ -56,7 +56,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
        
         FirebaseApp.configure()
         
-        let googleClientID = "425401439627-kpgl1bjl5r339hio6gks5buf3v0cidhr.apps.googleusercontent.com"
+        let googleClientID = "651648912729-vvoe53gr0vhfo0nqk9cruejinm5p7snr.apps.googleusercontent.com"
         let configuration = GIDConfiguration(clientID: googleClientID)
         GIDSignIn.sharedInstance.configuration = configuration
         
