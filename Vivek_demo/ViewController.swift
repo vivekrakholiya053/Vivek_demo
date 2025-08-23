@@ -59,6 +59,14 @@ class ViewController: UIViewController {
         }
     }
     
+    
+    @IBAction func btnFlowLayout(_ sender: UIButton) {
+        let storyboard = UIStoryboard(name: "CollectionFlowLayoutViewController", bundle: nil)
+        if let apiVC = storyboard.instantiateViewController(withIdentifier: "CollectionFlowLayoutViewController") as? CollectionFlowLayoutViewController
+        {
+            self.navigationController?.pushViewController(apiVC, animated: true)
+        }
+    }
     //    override func viewWillAppear(_ animated: Bool) {
 //        super.viewWillAppear(animated)
 //        print("ViewWillAppear")

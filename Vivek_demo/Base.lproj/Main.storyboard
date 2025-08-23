@@ -151,13 +151,16 @@
                                                             <constraint firstAttribute="height" constant="50" id="U3y-vF-Pds"/>
                                                         </constraints>
                                                         <state key="normal" title="Button"/>
-                                                        <buttonConfiguration key="configuration" style="plain" title="Week 8" cornerStyle="medium">
+                                                        <buttonConfiguration key="configuration" style="plain" title="CollectionVIew Flow Layout" cornerStyle="medium">
                                                             <backgroundConfiguration key="background">
                                                                 <color key="backgroundColor" systemColor="systemGray5Color"/>
                                                             </backgroundConfiguration>
                                                             <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
                                                             <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                         </buttonConfiguration>
+                                                        <connections>
+                                                            <action selector="btnFlowLayout:" destination="BYZ-38-t0r" eventType="touchUpInside" id="qoC-9F-XeQ"/>
+                                                        </connections>
                                                     </button>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ZCt-9V-44V">
                                                         <rect key="frame" x="0.0" y="480" width="373" height="50"/>
@@ -332,7 +335,7 @@
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemGray5Color">
-            <color red="0.8980392157" green="0.8980392157" blue="0.91764705879999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.89803921568627454" green="0.89803921568627454" blue="0.91764705882352937" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

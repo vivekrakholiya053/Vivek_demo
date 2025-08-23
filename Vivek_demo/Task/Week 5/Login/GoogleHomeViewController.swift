@@ -31,18 +31,21 @@ class GoogleHomeViewController: UIViewController {
 
     @IBAction func btnLogout(_ sender: UIButton) {
         GIDSignIn.sharedInstance.signOut()
-        guard let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-              let window = windowScene.windows.first else {
-            self.navigationController?.popToRootViewController(animated: true)
-            return
-        }
-
-        let storyboard = UIStoryboard(name: "LoginViewController", bundle: nil)
-        let loginVC = storyboard.instantiateViewController(withIdentifier: "LoginViewController")
-        let navigationController = UINavigationController(rootViewController: loginVC)
+//        guard let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+//              let window = windowScene.windows.first else {
+//            self.navigationController?.popToRootViewController(animated: true)
+//            return
+//        }
+//
+//        let storyboard = UIStoryboard(name: "LoginViewController", bundle: nil)
+//        let loginVC = storyboard.instantiateViewController(withIdentifier: "LoginViewController")
+//        let navigationController = UINavigationController(rootViewController: loginVC)
+//        
+//        window.rootViewController = navigationController
+//        window.makeKeyAndVisible()
         
-        window.rootViewController = navigationController
-        window.makeKeyAndVisible()
+        self.navigationController?.popViewController(animated: true)
+
     }
     
 }
