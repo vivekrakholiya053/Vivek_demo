@@ -21,7 +21,7 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Xwh-Vf-4qd">
-                    <rect key="frame" x="10" y="178" width="373" height="170"/>
+                    <rect key="frame" x="10" y="178" width="373" height="230"/>
                     <subviews>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cqd-Q9-5KJ">
                             <rect key="frame" x="0.0" y="0.0" width="373" height="50"/>
@@ -57,8 +57,25 @@
                                 <action selector="btnLocalDB:" destination="-1" eventType="touchUpInside" id="qMM-W8-t6v"/>
                             </connections>
                         </button>
-                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ikH-XP-fp7">
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="eRM-H9-i7e">
                             <rect key="frame" x="0.0" y="120" width="373" height="50"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="50" id="HQO-43-yjD"/>
+                            </constraints>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain" title="User Defaults" cornerStyle="medium">
+                                <backgroundConfiguration key="background">
+                                    <color key="backgroundColor" systemColor="systemGray5Color"/>
+                                </backgroundConfiguration>
+                                <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
+                                <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </buttonConfiguration>
+                            <connections>
+                                <action selector="btnUserDefaluts:" destination="-1" eventType="touchUpInside" id="cHm-Bm-POg"/>
+                            </connections>
+                        </button>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ikH-XP-fp7">
+                            <rect key="frame" x="0.0" y="180" width="373" height="50"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="50" id="iF0-oN-wQO"/>
                             </constraints>

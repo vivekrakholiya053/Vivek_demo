@@ -17,6 +17,7 @@ class SegueViewController: UIViewController {
     var name : String = ""
     var contactNo : String = ""
     var city : String = ""
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         navigationController?.setNavigationBarHidden(true, animated: true)

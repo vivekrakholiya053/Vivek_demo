@@ -43,4 +43,12 @@ class Week3ViewController: UIViewController {
         }
     }
     
+    @IBAction func btnUserDefaluts(_ sender: UIButton) {
+        let storyboard = UIStoryboard(name: "UserDefaultsViewController", bundle: nil)
+        if let gesVC = storyboard.instantiateViewController(withIdentifier: "UserDefaultsViewController") as? UserDefaultsViewController
+        {
+            self.navigationController?.pushViewController(gesVC, animated: true)
+        }
+    }
+    
 }
