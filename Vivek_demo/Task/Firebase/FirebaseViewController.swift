@@ -49,4 +49,12 @@ class FirebaseViewController: UIViewController {
             self.navigationController?.pushViewController(apiVC, animated: true)
         }
     }
+    
+    @IBAction func btnLocalNotification2(_ sender: UIButton) {
+        let storyboard = UIStoryboard(name: "LocalNotificationTimeSceduleViewController", bundle: nil)
+        if let apiVC = storyboard.instantiateViewController(withIdentifier: "LocalNotificationTimeSceduleViewController") as? LocalNotificationTimeSceduleViewController
+        {
+            self.navigationController?.pushViewController(apiVC, animated: true)
+        }
+    }
 }

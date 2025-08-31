@@ -56,7 +56,7 @@
                                 </constraints>
                             </view>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="PTe-6m-bzg">
-                                <rect key="frame" x="10" y="178" width="373" height="230"/>
+                                <rect key="frame" x="10" y="178" width="373" height="290"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0pa-FI-ymH">
                                         <rect key="frame" x="0.0" y="0.0" width="373" height="50"/>
@@ -124,6 +124,23 @@
                                         </buttonConfiguration>
                                         <connections>
                                             <action selector="btnLocalNotification:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="Wwg-C2-bS5"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="F0B-qL-LEJ">
+                                        <rect key="frame" x="0.0" y="240" width="373" height="50"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="OCM-ge-6fM"/>
+                                        </constraints>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Local Notification Time Scedule" cornerStyle="medium">
+                                            <backgroundConfiguration key="background">
+                                                <color key="backgroundColor" systemColor="systemGray5Color"/>
+                                            </backgroundConfiguration>
+                                            <fontDescription key="titleFontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="20"/>
+                                            <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="btnLocalNotification2:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="7yY-gQ-XIa"/>
                                         </connections>
                                     </button>
                                 </subviews>
